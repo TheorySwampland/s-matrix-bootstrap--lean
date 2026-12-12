@@ -1,6 +1,6 @@
 # 试探球上的双谱反馈
 
-[TrialJump.lean](../draft/TrialJump.lean) 是未编译证明稿。目标是把 [去权反馈](RATE.md#紧转移反馈和拼接) 打包为 `Froissart.Profile.Input`。这里只处理同一个双谱修正的实际转移跳跃。种子项和单谱抬升项在装配时分别加入。文件不导入 `Trial`、`ModelFixed`、`TrialReal` 或 `TrialImag`。
+[TrialJump.lean](../output/Froissart/TrialJump.lean) 已于 05:36:54 UTC 编译通过。它把 [去权反馈](RATE.md#紧转移反馈和拼接) 打包为 `Froissart.Profile.Input`。这里只处理同一个双谱修正的实际转移跳跃。种子项和单谱抬升项在装配时分别加入。文件不导入 `Trial`、`ModelFixed`、`TrialReal` 或 `TrialImag`。
 
 ## 映射
 
@@ -53,4 +53,4 @@ $$
 
 本稿只导入 `Froissart.State` 和 `Froissart.RateSum`。直接复用 [Profile.lean](../output/Froissart/Profile.lean) 的打包、范数、时间坐标及外延相等引理。底层 `PaperLib.LipschitzSum.sub_apply` 来自 [ScalarSum.lean](../output/Froissart/ScalarSum.lean) 中保留的 [GDM PaperLib SumNorm](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/FunctionSpace/LipschitzSpace/SumNorm.lean)，版本和 Apache-2.0 来源见 [SCALAR.md](SCALAR.md)。本地检索没有第二份把 `Rate.sumValue` 接到该双谱试探映射的实现。
 
-2026-12-12 UTC，[Profile 的既有审计](verification/Scalar.log#L68) 中，`Bounds.norm`、`Bounds.unpack`、`read_ext`、`ofTransfer_space`、`ofTransfer_time` 和相关能量变量引理只依赖 `propext`、`Classical.choice`、`Quot.sound`。这份记录未覆盖 `TrialJump`。当前新增证明稿 193 行，含注释及空行。本端按统一调度未运行 Lean、Lake 或 Comparator，不据此声称整题已证明。依赖齐备后应由主端检查 `spatial_sub`、`stronger_sub`、`trialJump_lift`、`trialJump_identifies`、`trialJump_bound`、`trialJump_lip` 和 `trialJump_lip_common` 的类型及传递公理。
+2026-12-12 UTC，[Profile 的既有审计](verification/Scalar.log#L68) 中，`Bounds.norm`、`Bounds.unpack`、`read_ext`、`ofTransfer_space`、`ofTransfer_time` 和相关能量变量引理只依赖 `propext`、`Classical.choice`、`Quot.sound`。新状态上同一闭球内的 `spatial_sub`、`stronger_sub`、`trialJump_lift`、`trialJump_identifies`、`trialJump_bound`、`trialJump_lip` 和 `trialJump_lip_common` 的核验范围见 [统一记录](STATE.md)。

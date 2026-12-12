@@ -130,7 +130,7 @@ theorem Spatial.low_space (h : Spatial f M) (hd : DelayedRows (weighted f) (144/
     (hy : 4 ≤ y) (ht : t ∈ Icc (4:ℝ) 18) (hu : u ∈ Icc (4:ℝ) 18) :
     dist (lowValue f y t) (lowValue f y u) ≤ lowCost * M * |t-u| ^ eighth := by
   rcases le_or_gt y 40 with hv | hv
-  · simpa only [sub_self, abs_zero, max_eq_left (abs_nonneg _)] using
+  · simpa only [sub_self, abs_zero, max_eq_left (abs_nonneg (t-u))] using
       h.low_dist hd ht hu ⟨hy,hv⟩ ⟨hy,hv⟩
   rw [h.low_zero (by linarith : 20 < y), h.low_zero (by linarith : 20 < y), dist_self]
   exact mul_nonneg (mul_nonneg lowCost_nonneg h.nonneg) (by positivity)

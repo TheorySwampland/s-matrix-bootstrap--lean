@@ -130,9 +130,9 @@ theorem filler_bank (hK : MaskBound K) (hδ : δ ∈ Icc (4:ℝ) 8)
     ← intervalIntegral.integral_ofReal,
     intervalIntegral.integral_of_le (by norm_num : (4:ℝ) ≤ 18),
     intervalIntegral.integral_of_le (by norm_num : (282:ℝ)/16 ≤ 18)]
-  simp only [Complex.ofReal_div, Complex.ofReal_sub, div_eq_mul_inv, kernel]
+  simp only [div_eq_mul_inv, kernel, Complex.ofReal_mul, Complex.ofReal_inv, Complex.ofReal_sub]
   refine setIntegral_eq_of_subset_of_forall_sdiff_eq_zero measurableSet_Ioc
-    (Ioc_subset_Ioc (by norm_num) le_rfl) ?_
+    (Ioc_subset_Ioc (by norm_num : (4:ℝ) ≤ 282/16) le_rfl) ?_
   intro x hx
   have hle : x ≤ 282/16 := le_of_not_gt fun h => hx.2 ⟨h,hx.1.2⟩
   rw [filler_zero δ hle, Complex.ofReal_zero, zero_mul]

@@ -2,9 +2,9 @@
 
 ## 接口
 
-[ScalarInputCore.lean](../draft/ScalarInputCore.lean) 在 `Froissart.ScalarInput` 中构造 `U : Scalar.Window.standard.Data →L[ℝ] Profile.Input`。依赖 `Profile`、`Rate`、`ScalarOperator` 和 Mathlib，不依赖试探态、耦合常数、闭锥或双线性核。`weighted_U` 的类型已经展开物理权重。
+[ScalarInputCore.lean](../output/Froissart/ScalarInputCore.lean) 在 `Froissart.ScalarInput` 中构造 `U : Scalar.Window.standard.Data →L[ℝ] Profile.Input`。依赖 `Profile`、`Rate`、`ScalarOperator` 和 Mathlib，不依赖试探态、耦合常数、闭锥或双线性核。`weighted_U` 的类型已经展开物理权重。
 
-[ScalarInput.lean](../draft/ScalarInput.lean) 再导入 [State.lean](../output/Froissart/State.lean)，`lift_U Z x hy` 的目标为
+[ScalarInput.lean](../output/Froissart/ScalarInput.lean) 再导入 [State.lean](../output/Froissart/State.lean)，`lift_U Z x hy` 的目标为
 
 ```lean
 Profile.lift (U Z) x y = transferJump (Scalar.Window.standard.trace Z) x y
@@ -39,4 +39,4 @@ $$
 
 复查了本地 `screen/core.md`、`review/upstream.md` 与共享源码索引。未检到适配本题权重、指定岸和双线性输入的完整算子。直接复用单元内的 [PaperLib 范数代数](SCALAR.md#复用来源)、[TauCeti 扩张及单变量跳跃](CAUCHY.md#源码复用与边界)，无新增移植文件或依赖。紧凸集上的 Lipschitz 估计采用固定 Mathlib [ContDiffOn.exists_lipschitzOnWith](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Analysis/Calculus/ContDiff/RCLike.lean#L163-L167)，反双曲余弦采用 [Real.contDiffAt_arcosh](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Analysis/SpecialFunctions/Arcosh.lean#L169-L176)。
 
-本稿未调用 Lean，尚无类型或传递公理核验结论。先核 `ScalarInputCore`，再在 `State` 可导入时核 `ScalarInput`。建议合审 `ScalarInput.U_norm`、`ScalarInput.weighted_U`、`ScalarInput.lift_U`、`ScalarInput.identifies_sum` 和 `Profile.lift_localInverse_mul`。
+2026-12-12 05:37–05:38 UTC 两个模块均编译通过。独立核验范围见 [进展](STATE.md)，主要接口包括 `ScalarInput.U_norm`、`ScalarInput.weighted_U`、`ScalarInput.lift_U`、`ScalarInput.identifies_sum` 和 `Profile.lift_localInverse_mul`。

@@ -60,6 +60,7 @@ theorem Auxiliary.diff_energy (h : Auxiliary q M) (h' : Auxiliary q' M)
   intro y hy v hv hv' x _
   have hk := zero_le_one.trans hK.one
   have hl := (log_ratio_mem (by linarith : 0 < y) hv hv').1
+  dsimp only
   rw [h.difference h' (hy.trans hv), h.difference h' hy, ← mul_sub, abs_mul,
     abs_of_nonneg (taper_mem x).1]
   apply (mul_le_of_le_one_left (abs_nonneg _) (taper_mem x).2).trans
@@ -109,6 +110,7 @@ theorem Spatial.feedback_sub (h : Spatial f M) (hg : Spatial g N)
   have h₀ := h.single_sub hg hy ht (offset_mem hy' (n := degree y) le_rfl (Nat.le_succ _))
   have h₁ := h.single_sub hg hy ht (offset_mem hy' (n := degree y + 1) (Nat.le_succ _) le_rfl)
   unfold highValue blend
+  dsimp only
   rw [← h₀, ← h₁]
   ring
 

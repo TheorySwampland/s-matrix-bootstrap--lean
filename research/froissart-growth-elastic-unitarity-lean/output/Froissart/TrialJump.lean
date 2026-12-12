@@ -34,6 +34,7 @@ theorem ofTransfer_sub (q q' : State) (y x : ℝ) :
 theorem coreQuarter_sub (q q' : State) :
     Rate.CoreQuarter (fun y x => ofTransfer q y x - ofTransfer q' y x) ‖q-q'‖ := by
   intro y hy v hv hv' x hx
+  dsimp only
   rw [← ofTransfer_sub q q' v x, ← ofTransfer_sub q q' y x]
   exact coreQuarter (q := q-q') le_rfl y hy v hv hv' x hx
 
@@ -133,7 +134,7 @@ theorem trialJump_eq (hc : q ∈ cone) (hq : ‖q‖ ≤ M)
     trialJump M K Λ q = (trialJumpBounds hc hq hK hΛ).pack := by
   classical
   unfold trialJump
-  exact dif_pos (show q ∈ cone ∧ ‖q‖ ≤ M ∧ Rate.MaskBound K ∧ 0 ≤ Λ from ⟨hc,hq,hK,hΛ⟩)
+  exact dite_eq_left (show q ∈ cone ∧ ‖q‖ ≤ M ∧ Rate.MaskBound K ∧ 0 ≤ Λ from ⟨hc,hq,hK,hΛ⟩)
 
 theorem trialJump_read (hc : q ∈ cone) (hq : ‖q‖ ≤ M)
     (hK : Rate.MaskBound K) (hΛ : 0 ≤ Λ) (x : X) (z : Time) :

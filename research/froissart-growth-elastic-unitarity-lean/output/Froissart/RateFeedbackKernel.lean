@@ -141,9 +141,11 @@ theorem Slice.response_space (hg : Slice g C) (ht : t ≤ 18) (hu : u ≤ 18) (n
     rw [← mul_sub, Real.norm_eq_abs, abs_mul]
     exact mul_le_mul (hg.size x hx') (phaseExtra_holder hx' ht hu n) (abs_nonneg _) hg.nonneg
   have he := intervalIntegral.norm_integral_le_of_norm_le_const h
-  rw [intervalIntegral.integral_sub
-    ((hg.continuous.mul (phaseExtra_continuous ht n)).intervalIntegrable_of_Icc (by norm_num))
-    ((hg.continuous.mul (phaseExtra_continuous hu n)).intervalIntegrable_of_Icc (by norm_num)),
+  have h₁ : IntervalIntegrable (fun x => g x * phaseExtra n t x) volume 4 18 :=
+    (hg.continuous.mul (phaseExtra_continuous ht n)).intervalIntegrable_of_Icc (by norm_num)
+  have h₂ : IntervalIntegrable (fun x => g x * phaseExtra n u x) volume 4 18 :=
+    (hg.continuous.mul (phaseExtra_continuous hu n)).intervalIntegrable_of_Icc (by norm_num)
+  rw [intervalIntegral.integral_sub h₁ h₂,
     Real.norm_eq_abs, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 18-4)] at he
   unfold response
   apply (dist_add_add_le _ _ _ _).trans

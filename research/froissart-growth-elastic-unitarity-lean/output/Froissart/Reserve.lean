@@ -78,7 +78,7 @@ theorem sWave_im_upper (h : HasBankValues A B) (hs : 4 < s) {c : ℝ}
   simp_rw [h₀, Complex.ofReal_one, mul_one]
   change 2 / √((s-4)/s) * (↑(√((s-4)/s)/4) * ∫ z in (-1:ℝ)..1, f z : ℂ).im ≤ c
   rw [Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,zero_mul,add_zero,← mul_assoc]
-  rw [show 2 / √((s-4)/s) * (√((s-4)/s)/4) = 1/2 by field_simp]
+  rw [show 2 / √((s-4)/s) * (√((s-4)/s)/4) = 1/2 by field_simp; norm_num]
   linarith
 
 namespace Model

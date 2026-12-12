@@ -310,7 +310,7 @@ $$
 
 ## 固定延拓与相位
 
-本节中 RateSlice、RateExtend 已通过独立检查，其余的状态见 [进展](STATE.md)。它们针对 [原稿的固定球延拓](../input/manuscript/work/coupled-map.md#fixed-ball-majorant-and-buffer) 以及 [相位条件](../input/manuscript/work/elastic-phase.md#filter-boundary-in-a-cauchy-coordinate)。原稿相位单篇以 16 为示例，装配时使用 17。以 $q_y(x)$ 表示已去权的辅助行，$M$ 为事先固定的球半径，包含耦合因子。取
+本节各证明已逐项编译。独立核验见 [进展](STATE.md)。它们针对 [原稿的固定球延拓](../input/manuscript/work/coupled-map.md#fixed-ball-majorant-and-buffer) 以及 [相位条件](../input/manuscript/work/elastic-phase.md#filter-boundary-in-a-cauchy-coordinate)。原稿相位单篇以 16 为示例，装配时使用 17。以 $q_y(x)$ 表示已去权的辅助行，$M$ 为事先固定的球半径，包含耦合因子。取
 
 $$
 S_c=(144/7+560/27)/2,\quad
@@ -328,7 +328,7 @@ $$
 
 辅助核支撑使 $q_y$ 在 $y\le560/27$ 整行消失，所以 $\chi(y)q_y=q_y$。这使实际光滑开关作用于整个括号，过渡区无需除以一个趋零的开关值。`Auxiliary.agree` 在闭核心 $[4,17]$ 上给出逐点相等。`majorant` 在 $[17,35/2]$ 上给出支配关系，包括 $x=17$。`spatial` 及 `extended_quarter` 分别给出空间 $1/8$ 与能量 $1/4$ 的界，常数为 $(2+2K+\Lambda K)M$，后一项使用独立的 `CoreQuarter` 假设。同半径两输入相减，`Auxiliary.difference` 只留下 $\theta(x)$ 乘截断后的输入差。
 
-[RatePhaseCore.lean](../draft/RatePhaseCore.lean) 在原实变量完成 Cauchy 奇点消去。设 $u=r(x)$、$v=r(t)$、$t\le18$，$C_n(x,v)$ 为有限扣除多项式。记
+[RatePhaseCore.lean](../output/Froissart/RatePhaseCore.lean) 在原实变量完成 Cauchy 奇点消去。设 $u=r(x)$、$v=r(t)$、$t\le18$，$C_n(x,v)$ 为有限扣除多项式。记
 
 $$
 A_n(x)=\frac2d u^2\sum_{j<n}u^{2j},\qquad
@@ -348,25 +348,25 @@ E_n(t+i0)=\frac{a r(t)^n}{\pi}
   \left(\operatorname{bank}(L g)(t+i0)+\int_4^{18}g(x)J_n(t,x)\,dx\right).
 $$
 
-[RatePhaseWeight.lean](../draft/RatePhaseWeight.lean) 对两个保留次数都取 $\delta=n-\kappa\log y$，$\beta_\delta(x)=r(x)^{-\delta}$。区间 $4\le\delta\le8$ 也覆盖二倍范围内的邻近能量。$1\le\beta_\delta\le W=r_4^{-8}$，空间 Lipschitz 常数至多 $8W$。上式中取 $a=y^{P_0}(1+\log(y/4))^{-2}\chi(y)$ 和 $g=\beta_\delta(B_y+\Lambda M\psi)$，精确恢复实际 $\sigma$。因 $J_n\in[0,(2/d)/(1-r_{18})^2]$，去除这一公共尺度后，基础部分即使带符号也只造成 $O(M)$ 的误差。
+[RatePhaseWeight.lean](../output/Froissart/RatePhaseWeight.lean) 对两个保留次数都取 $\delta=n-\kappa\log y$，$\beta_\delta(x)=r(x)^{-\delta}$。区间 $4\le\delta\le8$ 也覆盖二倍范围内的邻近能量。$1\le\beta_\delta\le W=r_4^{-8}$，空间 Lipschitz 常数至多 $8W$。上式中取 $a=y^{P_0}(1+\log(y/4))^{-2}\chi(y)$ 和 $g=\beta_\delta(B_y+\Lambda M\psi)$，精确恢复实际 $\sigma$。因 $J_n\in[0,(2/d)/(1-r_{18})^2]$，去除这一公共尺度后，基础部分即使带符号也只造成 $O(M)$ 的误差。
 
-[RateReserve.lean](../draft/RateReserve.lean) 保留缓冲平台的长度 $1/8$ 和核下界 $1/14$，得到实部至少 $1/112$。令 $D\ge0$，$C_{\rm rsp}=C_{1/8}/2+14+14(2/d)/(1-r_{18})^2$，固定
+[RateReserve.lean](../output/Froissart/RateReserve.lean) 保留缓冲平台的长度 $1/8$ 和核下界 $1/14$，得到实部至少 $1/112$。令 $D\ge0$，$C_{\rm rsp}=C_{1/8}/2+14+14(2/d)/(1-r_{18})^2$，固定
 
 $$
 \Lambda=112\left(C_{\rm rsp}\,9W(2+2K)+\pi D W\right).
 $$
 
-于是 [RatePhase.lean](../draft/RatePhase.lean) 的 `Auxiliary.sector` 在闭核心上给出 $\operatorname{Re}E\ge D|\operatorname{Im}E|$，包括 $x=17$ 和开关两端。`feedback_sector` 与 `feedback_quadrant` 对真实 `Froissart.transferJump` 再使用正核心锥，以保证反射行实且非负。这些结论处理 $y>20$ 的双谱项。低转移区的总相位仍要结合种子、单谱抬升及各区间的正性。
+于是 [RatePhase.lean](../output/Froissart/RatePhase.lean) 的 `Auxiliary.sector` 在闭核心上给出 $\operatorname{Re}E\ge D|\operatorname{Im}E|$，包括 $x=17$ 和开关两端。`feedback_sector` 与 `feedback_quadrant` 对真实 `Froissart.transferJump` 再使用正核心锥，以保证反射行实且非负。这些结论处理 $y>20$ 的双谱项。低转移区的总相位仍要结合种子、单谱抬升及各区间的正性。
 
 ## 去权后的高转移反馈
 
-以下是**未编译证明稿**。沿用 [Profile.lean](../output/Froissart/Profile.lean) 的变量次序，$x\in[4,18]$ 是低通道，$y\ge4$ 是转移能量。状态在空间和对数能量分别取指数 $1/8,1/4$，反馈输入两个方向都取 $1/8$。这与 [原稿的权重和正则性讨论](../input/manuscript/work/weighted-regularity.md) 采用的混合范数路线不同。使用单独模估计还需要双线性核将状态的能量指数提升至 $1/4$，该提升不在本节的证明范围内。`physicalWeight y x` 为
+本节的高能反馈和同球差分已编译。沿用 [Profile.lean](../output/Froissart/Profile.lean) 的变量次序，$x\in[4,18]$ 是低通道，$y\ge4$ 是转移能量。状态在空间和对数能量分别取指数 $1/8,1/4$，反馈输入两个方向都取 $1/8$。这与 [原稿的权重和正则性讨论](../input/manuscript/work/weighted-regularity.md) 采用的混合范数路线不同。使用单独模估计还需要双线性核将状态的能量指数提升至 $1/4$，该提升不在本节的证明范围内。`physicalWeight y x` 为
 
 $$
 W(x,y)=y^{p(x)}(1+\log(y/4))^{-2}.
 $$
 
-在 [RateFeedbackWeight.lean](../draft/RateFeedbackWeight.lean) 中，取 $y\le v\le2y$，$h=\log(v/y)$。对两个能量的全部活跃次数 $n$，令 $\delta_y=n-\kappa\log y$，$g_y(x)=\beta_{\delta_y}(x)f_y(x)$。两处偏移量同时属于 $[4,8]$，指数变量的导数满足 $|\partial_\delta\beta_\delta|\le6r_4^{-8}$。若 `Spatial f M`、`LightQuarter f M` 成立，记 $W_*=r_4^{-8}$。则
+在 [RateFeedbackWeight.lean](../output/Froissart/RateFeedbackWeight.lean) 中，取 $y\le v\le2y$，$h=\log(v/y)$。对两个能量的全部活跃次数 $n$，令 $\delta_y=n-\kappa\log y$，$g_y(x)=\beta_{\delta_y}(x)f_y(x)$。两处偏移量同时属于 $[4,8]$，指数变量的导数满足 $|\partial_\delta\beta_\delta|\le6r_4^{-8}$。若 `Spatial f M`、`LightQuarter f M` 成立，记 $W_*=r_4^{-8}$。则
 
 $$
 \|g_v-g_y\|_\infty\le2W_*M h^{1/4},\qquad
@@ -375,7 +375,7 @@ $$
 
 对差的空间变化使用 $\min(h^{1/4},d^{1/8})\le h^{1/8}d^{1/16}$。`Spatial.strip_regular_difference` 对实际零延拓给出空间 $1/16$ 半范数常数 $18W_*M h^{1/8}$。因此前节的响应 $R_{n,y}(t)=\operatorname{bank}(L g_y)(t+i0)+\int g_y(s)J_n(t,s)\,ds$ 在固定次数上满足 $O(M h^{1/8})$ 的能量差估计。每一行单独使用空间指数 $1/8$，所以同一变量上的空间模仍是 $O(M d^{1/8})$，不需要额外假设矩形混合差。
 
-[RateFeedbackKernel.lean](../draft/RateFeedbackKernel.lean) 和 [RateFeedbackMode.lean](../draft/RateFeedbackMode.lean) 处理反射项。令 $u=4-x-y$，$\rho=r(u)/r(x)$。剥除 $W(x,y)$ 后，单个次数的两个实际行组合为
+[RateFeedbackKernel.lean](../output/Froissart/RateFeedbackKernel.lean) 和 [RateFeedbackMode.lean](../output/Froissart/RateFeedbackMode.lean) 处理反射项。令 $u=4-x-y$，$\rho=r(u)/r(x)$。剥除 $W(x,y)$ 后，单个次数的两个实际行组合为
 
 $$
 \frac{R_{n,y}(x)+\rho^n R_{n,y}(u)}{\pi\beta_{\delta_y}(x)}.
@@ -383,15 +383,15 @@ $$
 
 有 $\rho\le r_0/r_4<1$，故对任意次数 $|\rho^n-\rho'^n|\le(1-r_0/r_4)^{-1}|\rho-\rho'|$。同时 $y r(u)\le1$，故 $n\ge1$ 时反射参数变化带来的 $|v-y|^{1/8}$ 由 $\rho(v,x)^n$ 吸收，代价至多 $r_4^{-1}h^{1/8}$。根差用恒等式 $2(t-s)r(s)r(t)=d(r(t)-r(s))(1-r(s)r(t))$ 估计，全程未限制自旋或取高能极限。
 
-[RateFeedback.lean](../draft/RateFeedback.lean) 用同一 $n(y)$、$\theta(y)$ 跨格插值，得到 `highValue f y x`。分段线性插值的换格代价为 $O(Mh)$。若 $v>2y$，由 $\log(v/y)\ge1/2$ 直接使用两行的大小界。`Spatial.high_eq` 在 $y>20$ 给出原题面同一重构跳跃除以 $W$ 的结果。`high_zero` 在密度为零的行消去该贡献。
+[RateFeedback.lean](../output/Froissart/RateFeedback.lean) 用同一 $n(y)$、$\theta(y)$ 跨格插值，得到 `highValue f y x`。分段线性插值的换格代价为 $O(Mh)$。若 $v>2y$，由 $\log(v/y)\ge1/2$ 直接使用两行的大小界。`Spatial.high_eq` 在 $y>20$ 给出原题面同一重构跳跃除以 $W$ 的结果。`high_zero` 在密度为零的行消去该贡献。
 
-[RateDifference.lean](../draft/RateDifference.lean) 在同一球上使用完全相同的 $M,\Lambda$。若两个辅助输入之差只满足带符号的 `Auxiliary` 与 `CoreQuarter`，范数界为 $N$，实际去权延拓之差的 `Spatial` 与 `LightQuarter` 界均为 $(1+K)N$，没有缓冲系数。`Spatial.feedback_sub` 给出高反馈相减的恒等式。
+[RateDifference.lean](../output/Froissart/RateDifference.lean) 在同一球上使用完全相同的 $M,\Lambda$。若两个辅助输入之差只满足带符号的 `Auxiliary` 与 `CoreQuarter`，范数界为 $N$，实际去权延拓之差的 `Spatial` 与 `LightQuarter` 界均为 $(1+K)N$，没有缓冲系数。`Spatial.feedback_sub` 给出高反馈相减的恒等式。
 
 ## 紧转移反馈和拼接
 
-本节仍为**未编译证明稿**。每个积分能量 $b>Y=144/7$ 上，设 $\Delta_b(y)=G_b(+,y)-G_b(-,y)$。取的是完整复值图册的差。当 $y\in[18.5,20]$ 时，跳跃由重根多项式产生，不能替换成轻密度。$y>20$ 时它严格为零。在 $18,18.5,20$ 各端点均使用同一连续模，没有按支撑硬切割。
+本节的紧区及拼接已编译。每个积分能量 $b>Y=144/7$ 上，设 $\Delta_b(y)=G_b(+,y)-G_b(-,y)$。取的是完整复值图册的差。当 $y\in[18.5,20]$ 时，跳跃由重根多项式产生，不能替换成轻密度。$y>20$ 时它严格为零。在 $18,18.5,20$ 各端点均使用同一连续模，没有按支撑硬切割。
 
-[RateLowKernel.lean](../draft/RateLowKernel.lean) 的 `Spatial.real_chart_space` 在实转移上保留原始 $1/8$ 指数。`jump_size` 与 `jump_space` 分别给出 $O(Mb^{7/4})$ 的上确界与空间 $1/8$ 半范数。令 $u=4-x-y$，则去权的平滑核为
+[RateLowKernel.lean](../output/Froissart/RateLowKernel.lean) 的 `Spatial.real_chart_space` 在实转移上保留原始 $1/8$ 指数。`jump_size` 与 `jump_space` 分别给出 $O(Mb^{7/4})$ 的上确界与空间 $1/8$ 半范数。令 $u=4-x-y$，则去权的平滑核为
 
 $$
 P(a,x,y)=W(x,y)^{-1}\left[\frac{x^2}{1-ax}+\frac{u^2}{1-au}\right].
@@ -399,16 +399,16 @@ $$
 
 在 $a\in[0,1/20]$、$x\in[4,18]$、$y\in[4,40]$ 上两个分母至少为 $1/10,1$。`lowKernel_smooth` 和 Mathlib 的 `ContDiffOn.exists_lipschitzOnWith` 给出该紧盒上的统一上界和 Hölder 界。$y$ 的上端特意取到 40，使 $y\le20<v\le2y$ 时能在同一闭盒内比较。
 
-[RateLowIdentity.lean](../draft/RateLowIdentity.lean) 用 `BoundaryEnergy` 中的 `Family.feedback`、`OffSpectrum.of_gap` 和 `Density.energy_of_offSpectrum` 得出
+[RateLowIdentity.lean](../output/Froissart/RateLowIdentity.lean) 用 `BoundaryEnergy` 中的 `Family.feedback`、`OffSpectrum.of_gap` 和 `Density.energy_of_offSpectrum` 得出
 
 $$
 \operatorname{lowValue}(f,y,x)=
  \frac{1}{2i\pi}\int_{b>Y} b^{-3}P(1/b,x,y)\,\Delta_b(y)\,db.
 $$
 
-其中 $b^{-3}$ 来自二次扣除。由 $b^{-3} b^{7/4}=b^{-5/4}$，[RateLow.lean](../draft/RateLow.lean) 用统一可积函数给出其上界和两个方向的差估计。若 $y\le v\le2y$ 且 $y\le20$，则 $v-y\le40\log(v/y)$。若 $y>20$，两处同时为零。大于两倍的能量比用上确界估计。
+其中 $b^{-3}$ 来自二次扣除。由 $b^{-3} b^{7/4}=b^{-5/4}$，[RateLow.lean](../output/Froissart/RateLow.lean) 用统一可积函数给出其上界和两个方向的差估计。若 $y\le v\le2y$ 且 $y\le20$，则 $v-y\le40\log(v/y)$。若 $y>20$，两处同时为零。大于两倍的能量比用上确界估计。
 
-记 $Q_y(x)=\operatorname{sumValue}(f,y,x)=\operatorname{highValue}(f,y,x)+\operatorname{lowValue}(f,y,x)$。[RateSum.lean](../draft/RateSum.lean) 的接口与 [State.lean](../output/Froissart/State.lean) 所需反馈量的关系为
+记 $Q_y(x)=\operatorname{sumValue}(f,y,x)=\operatorname{highValue}(f,y,x)+\operatorname{lowValue}(f,y,x)$。[RateSum.lean](../output/Froissart/RateSum.lean) 的接口与 [State.lean](../output/Froissart/State.lean) 所需反馈量的关系为
 
 $$
 \operatorname{transferJump}(\operatorname{filteredBanks}(\operatorname{weighted} f),x,y)
@@ -432,10 +432,10 @@ $$
 
 解析延伸证明稿的依赖顺序为 `BoundarySeed` 与 `RateFilter` 之后的 `RateAnalytic`，随后 `RateInterpolation`。`RateWeight` 及 `RateCauchy` 为两个独立分支，后者还需 `CauchyJump`。`RateReconstruction` 需 `RateCauchy` 和 `BoundaryEnergy`。五个模块在 05:02–05:08 UTC 已编译，传递公理及类型见 [Rapidity](verification/Rapidity.log)。两分支汇合后按 `RateGlobalLight`、`RateGlobalMoment`、`RateGlobalModes`、`RateGlobal` 的顺序推进。四个全图册模块于 05:10–05:12 UTC 已逐项编译。另有 [独立核验](verification/Kernel.log) 覆盖上述全图册模块及 `RateSlice`、`RateExtend`。上述证明稿都没有替代题面的 `exists_froissart_amplitude`。
 
-后续证明稿的依赖顺序为
+后续反馈模块的依赖顺序为
 
 1. `RateGlobal → RateSlice → RateExtend → RatePhaseCore → RatePhaseWeight → RateReserve → RatePhase`，末项另依赖 `Projection`。
 2. `RatePhase → RateFeedbackWeight → RateFeedbackKernel → RateFeedbackMode → RateFeedback → RateDifference`。
 3. `RateDifference → RateLowKernel → RateLowIdentity → RateLow → RateSum`。
 
-截至 04:54 UTC，`draft/` 下这条路线共有 24 份未编译 Lean 模块草稿，合计 5420 行，含空行和注释，不计 5 份独立审计脚本。这里的数量只说明未核验源码规模。后续应按上述顺序核对类型与公理，重点包括 `bank_cancel`、`Auxiliary.feedback_quadrant`、`Spatial.strip_regular_difference`、`Spatial.high_eq`、`Spatial.sum_eq` 和 `Spatial.sum_sub`。未运行 Comparator，不能把这些引理计为整题核验。
+05:36 UTC 上述三个阶段的模块均已在原锁版项目中逐项编译。核查清单包括 `bank_cancel`、`Auxiliary.feedback_quadrant`、`Spatial.strip_regular_difference`、`Spatial.high_eq`、`Spatial.sum_eq` 和 `Spatial.sum_sub`。这些结果在同一状态与延拓下成立。它们没有给出原题种子，不能计为整题核验。

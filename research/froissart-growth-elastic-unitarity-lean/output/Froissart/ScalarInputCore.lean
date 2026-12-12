@@ -60,7 +60,7 @@ private theorem smooth_power (x : ℝ) (hx : x ≤ 35 / 2) : ContDiffAt ℝ 1 Ra
     rw [show Rate.φ = fun t ↦ arcosh (Rate.c / Rate.d) - arcosh ((Rate.c - t) / Rate.d)
       from funext Rate.φ_eq]
     exact (contDiffAt_const (c := arcosh (Rate.c / Rate.d))).sub
-      ((Real.contDiffAt_arcosh hu).comp x hr)
+      ((Real.contDiffAt_arcosh hu).comp (g := Real.arcosh) (f := fun t ↦ (Rate.c - t) / Rate.d) x hr)
   exact (contDiffAt_const (c := Rate.q₀)).add ((contDiffAt_const (c := Rate.κ)).mul hφ)
 
 theorem smooth_inverseFactor :
@@ -136,7 +136,7 @@ theorem localInverse_cancel (x : X) {y : ℝ} (hy : 4 ≤ y) (hy' : y ≤ 20) :
   dsimp only [inverseFactor]
   rw [hs, Real.exp_neg, ← Real.rpow_def_of_pos hy₀]
   have hp := (Real.rpow_pos_of_pos hy₀ (Rate.p x.val)).ne'
-  rw [mul_mul_mul_comm, mul_inv_cancel₀ hp, ← inv_pow,
+  rw [mul_mul_mul_comm, mul_inv_cancel₀ hp, inv_pow,
     inv_mul_cancel₀ (pow_ne_zero 2 hn), one_mul]
 
 end Froissart.Profile
@@ -264,7 +264,7 @@ theorem cost_nonneg : 0 ≤ cost := by
   unfold cost
   positivity
 
-private theorem product_norm (Z : standard.Data) :
+theorem product_norm (Z : standard.Data) :
     ‖localInverse * signal Z‖ ≤ cost * ‖Z‖ :=
   (norm_mul_le _ _).trans ((mul_le_mul_of_nonneg_left (signal_norm Z)
     (norm_nonneg localInverse)).trans_eq (by unfold cost; ring))

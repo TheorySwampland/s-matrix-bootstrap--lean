@@ -1,6 +1,6 @@
 # 试探双谱项的零波虚部
 
-[TrialImag](../draft/TrialImag.lean) 和 [TrialImagState](../draft/TrialImagState.lean) 是未编译证明稿。它们构造 [ModelFixed](../draft/ModelFixed.lean) 中 `Trial.d` 所需的标量函数。取值用实际双谱上边值的零波虚部确定。两稿均位于 `Froissart.Model.TrialImag`，不导入 `ModelFixed`。本节对应 [原稿的耦合映射](../input/manuscript/work/coupled-map.md) 和 [低波减除公式](../input/manuscript/work/elastic-low-wave.md)。
+[TrialImag](../output/Froissart/TrialImag.lean) 和 [TrialImagState](../output/Froissart/TrialImagState.lean) 已于 05:38 UTC 逐项编译通过。它们构造 [ModelFixed](../draft/ModelFixed.lean) 中 `Trial.d` 所需的标量函数。取值用实际双谱上边值的零波虚部确定。两稿均位于 `Froissart.Model.TrialImag`，不导入 `ModelFixed`。本节对应 [原稿的耦合映射](../input/manuscript/work/coupled-map.md) 和 [低波减除公式](../input/manuscript/work/elastic-low-wave.md)。
 
 ## 对应关系
 
@@ -69,7 +69,7 @@ $$
 
 `data_sub` 在能量积分前作差，利用权重对谱线性和 `RowBound.profile_sub` 得到 $d_f-d_g=d_{f-g}$。若 $f-g$ 具有 `Spatial` 常数 $L$，则 `sub_bound` 给出 $\|d_f-d_g\|\le C_d L$。`wave_sub` 的左端取两个原始边值函数之差的真实偏波。
 
-设两个输入属于同一个支撑锥与半径 $M$ 的闭球。固定 $K$ 为 `Rate.MaskBound` 的常数，$\Lambda\ge0$ 为同一个缓冲系数。用 [TrialJump](../draft/TrialJump.lean) 的 `Profile.spatial_sub` 以及 [RateDifference](../draft/RateDifference.lean) 的 `Auxiliary.diff_spatial`，两个试探态的固定缓冲项在作差时完全消去。写 $d(q)=\operatorname{trial}(M,\Lambda,q)$，则
+设两个输入属于同一个支撑锥与半径 $M$ 的闭球。固定 $K$ 为 `Rate.MaskBound` 的常数，$\Lambda\ge0$ 为同一个缓冲系数。用 [TrialJump](../output/Froissart/TrialJump.lean) 的 `Profile.spatial_sub` 以及 [RateDifference](../output/Froissart/RateDifference.lean) 的 `Auxiliary.diff_spatial`，两个试探态的固定缓冲项在作差时完全消去。写 $d(q)=\operatorname{trial}(M,\Lambda,q)$，则
 
 $$
 \|d(q)\|\le C_d\operatorname{extensionCost}(K,\Lambda) M,
@@ -89,6 +89,4 @@ $$
 
 ## 核验与缺口
 
-截至 2026-12-12 05:10 UTC，本端遵照主端调度要求未启动 Lean、Lake 或 Comparator。仅进行了源码和接口核对。[既有标量核验记录](verification/Scalar.log#L287) 列出 `RowBound.profile_norm`、`profile_zero`、`profile_sub` 和 `im_profile` 的真实类型，[其传递公理记录](verification/Scalar.log#L354) 仅列 `propext`、`Classical.choice` 和 `Quot.sound`。这些记录不覆盖新稿。
-
-先需核验 `RateGlobal` 及其依赖，再核验 `TrialImag`。状态接口另依赖 `TrialJump`。两份稿件进入输出树后，[TrialImagCheck](../draft/TrialImagCheck.lean) 可核查 24 个主要类型和 33 个公开定理的传递公理。该检查尚未运行。新稿未建立独立的背景实部、种子保留项、其余试探数据、非线性核映射或整题存在性。
+[标量核验记录](verification/Scalar.log#L287) 列出 `RowBound.profile_norm`、`profile_zero`、`profile_sub` 和 `im_profile` 的真实类型。[试探虚部检查脚本](../draft/TrialImagCheck.lean) 单列 24 个主要类型和 33 个传递公理请求。实际检查由主端统一进行，覆盖范围见 [记录](STATE.md)。这里的输入仍有种子的保留项、闭球和谱行条件。

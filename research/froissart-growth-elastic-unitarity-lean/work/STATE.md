@@ -99,3 +99,11 @@
 * `Kernel.exists_realization` 无前提构造 [具有物理对角值的有界双线性算子](PROFILE.md)。新证明使用 [双快度 Jacobian](KERNEL-PHYSICAL.md)、[参数控制](KERNEL-PARAMETER.md)、[两个复输入的归一化](KERNEL-PACKET.md) 和先前的精确平移界。包括 $x=4$ 的阈值、所有 $4<x\le35/2$、$y\ge4$ 的物理积分和全正象限绝对可积性。
 * `Rate.Spatial.family` 已在给定去权数据的有界性和 Hölder 前提下得到完整重构。`Profile.Realizes.maps`、`Profile.Realizes.fixed` 仍需真实转移跳跃和相位锥的条件。`Model.Input.coupled` 将双谱及标量方程送入先前的酉性证明。
 * [试探数据合成稿](TRIAL-BRIDGE.md) 已改为调用无条件的核存在定理。该归约稿待验。延迟种子、其正则性及剩余反馈和椭圆合成仍是实质工作，不是原题验收。未运行整题 Comparator。
+
+## 正锥、去权反馈与零波数据
+
+05:26–05:40 UTC。新增 20 份已编证明，累计 106 个本地模块 25,035 行，保守净新增 22,780 行。[统一类型与公理记录](verification/Feedback.log) 新增 296 项，七份主审计合计 1,092 个不同声明，均只用标准三公理。第 137 行的 `RateFeedbackMode` 和 `TrialImag`、`TrialReal` 有旧名或简写警告。`RatePhaseCore` 有一次策略建议，退出码均为零。
+
+* [光谱行](RATE.md) 现已逐项得到相位扇区、实际高能和低能反馈、同一缓冲下的差分。紧转移的实际跳跃经 [TrialJump](TRIAL-JUMP.md) 进入半条带，包含 $x=4$、$y=4$ 两个边界。高能部分不代替重区 $[18.5,20]$ 的边值差。
+* [ScalarInput](SCALAR-INPUT.md) 实现固定线性映射 $U$，与试探跳跃相加时还原实物。零波的 [实部](TRIAL-REAL.md) 和 [虚部](TRIAL-IMAG.md) 分别由角平均和二次减除核给出，固定指数 $1/8$。保留阈值处函数值。与未缩放种子合成的 `TrialRealModel` 属后续模块。
+* [Reserve](../output/Froissart/Reserve.lean) 对同一能量核的两项进行物理区间与正转移比较。当前还须核实椭圆、相位和整组小参数合成，并构造实际种子。未运行原题 Comparator。

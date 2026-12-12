@@ -62,6 +62,7 @@ theorem chartRow_im {μ C : ℝ} (hσ : Regular (light σ) μ C) (ht : t ∈ Icc
   have hπ := Real.pi_ne_zero
   have he := hσ.bank_im (light_real σ) t
   rw [light, indicator_of_mem ht', Complex.ofReal_re] at he
+  change (bank (light σ) true t).im = π * σ t at he
   rw [chartRow, conformal_real true (show t < c-d by unfold c d; linarith [ht.2]), modeMix,
     seriesValue_integral hc n t, seriesValue_integral hc (n+1) t]
   simp only [Complex.mul_im, Complex.sub_im, Complex.add_im, Complex.ofReal_re,
@@ -156,7 +157,6 @@ theorem Auxiliary.feedback_quadrant (h : Auxiliary q M) (hK : MaskBound K) (hD :
       (filteredBanks (weighted (extended q M (bufferSize K D)))) t y
     0 ≤ Z.re ∧ 0 ≤ Z.im := by
   refine ⟨(h.feedback_sector hK hD hq hy ht).re_nonneg hD, ?_⟩
-  dsimp only
   rw [h.feedback_im hK hD hy ht, weighted_eq _ (by linarith : 4 ≤ y)]
   have hy' : 0 < y := by linarith
   exact mul_nonneg (by positivity) (hq y (by linarith) t ht)

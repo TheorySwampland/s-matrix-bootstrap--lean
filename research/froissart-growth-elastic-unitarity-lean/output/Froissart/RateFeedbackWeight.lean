@@ -59,7 +59,7 @@ theorem phaseWeight_offset (hx : x ∈ Icc (4:ℝ) 18)
     have h := Real.log_le_log (inv_pos.mpr (r_pos x)) (inv_anti₀ (r_pos 0) h₀)
     have hP := P₀_lt
     unfold P₀ q₀ κ at hP
-    rw [one_div] at hP
+    rw [one_div (r 0)] at hP
     exact h.trans (by linarith)
   let G := fun s => exp (a*s)
   let G' := fun s => G s * a
@@ -200,8 +200,11 @@ theorem extraIntegral_difference {g g' : ℝ → ℝ} {C : ℝ}
     rw [Real.norm_eq_abs, ← sub_mul, abs_mul, abs_of_nonneg hp.1]
     exact mul_le_mul (h _ hx') hp.2 hp.1 hC
   have hi := intervalIntegral.norm_integral_le_of_norm_le_const hb
-  rw [intervalIntegral.integral_sub ((hg.mul hc).intervalIntegrable_of_Icc (by norm_num))
-    ((hg'.mul hc).intervalIntegrable_of_Icc (by norm_num)), Real.norm_eq_abs,
+  have h₁ : IntervalIntegrable (fun x => g x * phaseExtra n t x) volume 4 18 :=
+    (hg.mul hc).intervalIntegrable_of_Icc (by norm_num)
+  have h₂ : IntervalIntegrable (fun x => g' x * phaseExtra n t x) volume 4 18 :=
+    (hg'.mul hc).intervalIntegrable_of_Icc (by norm_num)
+  rw [intervalIntegral.integral_sub h₁ h₂,Real.norm_eq_abs,
     abs_of_nonneg (by norm_num : (0:ℝ) ≤ 18-4)] at hi
   exact hi.trans_eq (by ring)
 

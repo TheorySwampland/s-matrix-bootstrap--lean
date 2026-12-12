@@ -96,8 +96,7 @@ theorem coefficient_identity (hx : x ∈ Icc (4:ℝ) 18) (n : ℕ) :
   have hp : u ^ n * (u⁻¹ ^ (n+1) - u ^ (n+1)) = u⁻¹ * (1-(u^2)^(n+1)) := by
     rw [inv_pow, he, pow_succ u n]
     field_simp
-    <;> ring
-  have hq : u⁻¹ - u = u⁻¹ * (1-u^2) := by field_simp; ring
+  have hq : u⁻¹ - u = u⁻¹ * (1-u^2) := by field_simp
   have hsum : 1-(u^2)^(n+1) =
       (∑ j ∈ Finset.range (n+1), (u^2)^j) * (1-u^2) :=
     (geom_sum_mul_neg (u^2) (n+1)).symm
@@ -106,7 +105,6 @@ theorem coefficient_identity (hx : x ∈ Icc (4:ℝ) 18) (n : ℕ) :
       change u ^ n * (2 / d / (u⁻¹-u) * (u⁻¹ ^ (n+1) - u ^ (n+1))) = _
       rw [mul_left_comm, hp, hsum, hq]
       field_simp
-      <;> ring
     _ = _ := by
       rw [Finset.sum_range_succ']
       simp only [pow_succ', pow_zero, ← Finset.mul_sum]
@@ -136,7 +134,13 @@ theorem phase_step (hx : x ∈ Icc (4:ℝ) 18) (ht : t ≤ 18) (n : ℕ) :
   have hg := phase_denominator_pos hx ht
   have he := r_diff (light_support hx).2.le (show t ≤ c-d by unfold c d; linarith)
   rw [phaseExtra, phaseExtra, tailCoeff_step]
-  field_simp
+  have h₁ : r x * (2/d + tailCoeff n x) * r t +
+      r t * (r x ^ 2 * (2/d + tailCoeff n x) * r t / (1-r t*r x)) -
+      r x * (tailCoeff n x * r t / (1-r t*r x)) =
+      2 * r t * r x / (d * (1-r t*r x)) := by
+    simp only [div_eq_mul_inv,mul_inv]
+    linear_combination -(r x*r t*(2*d⁻¹ + tailCoeff n x)) * (mul_inv_cancel₀ hg.ne')
+  rw [h₁,← mul_div_assoc,eq_div_iff (mul_pos hd hg).ne']
   linear_combination -he
 
 /-- Clearing the singular denominator gives a polynomial identity, including
@@ -178,7 +182,7 @@ theorem seriesValue_integral {σ : ℝ → ℝ} (hσ : ContinuousOn σ (Icc 4 18
 theorem integral_light (g : ℝ → ℝ) :
     (∫ x, light g x) = ((∫ x in (4:ℝ)..18, g x : ℝ) : ℂ) := by
   rw [light, integral_indicator measurableSet_Icc, integral_Icc_eq_integral_Ioc,
-    intervalIntegral.integral_of_le (by norm_num : (4:ℝ) ≤ 18), ← intervalIntegral.integral_ofReal]
+    ← intervalIntegral.integral_ofReal, intervalIntegral.integral_of_le (by norm_num : (4:ℝ) ≤ 18)]
 
 def extraIntegral (g : ℝ → ℝ) (n : ℕ) (t : ℝ) : ℝ :=
   ∫ x in (4:ℝ)..18, g x * phaseExtra n t x
@@ -213,9 +217,11 @@ theorem chartRow_phase {σ g : ℝ → ℝ} {μ M C a : ℝ} {n : ℕ}
   have hsum : (∫ x in (4:ℝ)..18, H x) =
       (∫ x in (4:ℝ)..18, σ x * seriesValue n t x) + a * r t ^ n * extraIntegral g n t := by
     unfold H extraIntegral
-    rw [intervalIntegral.integral_add (hH₁.intervalIntegrable_of_Icc (by norm_num))
-      ((continuousOn_const.mul hH₂).intervalIntegrable_of_Icc (by norm_num)),
-      intervalIntegral.integral_const_mul]
+    have hI : IntervalIntegrable (fun x => σ x * seriesValue n t x) volume 4 18 :=
+      hH₁.intervalIntegrable_of_Icc (by norm_num)
+    have hJ : IntervalIntegrable (fun x => (a * r t ^ n) * (g x * phaseExtra n t x)) volume 4 18 :=
+      (continuousOn_const.mul hH₂).intervalIntegrable_of_Icc (by norm_num)
+    rw [intervalIntegral.integral_add hI hJ, intervalIntegral.integral_const_mul]
   rw [hsum, Complex.ofReal_add, Complex.ofReal_mul (a * r t ^ n),
     ← seriesValue_integral hc n t] at hp
   rw [chartRow, conformal_real true (show t < c-d by unfold c d; linarith)]

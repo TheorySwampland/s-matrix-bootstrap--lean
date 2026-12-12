@@ -147,9 +147,11 @@ theorem Spatial.chart_sub (h : Spatial f M) (hg : Spatial g N)
     have hp := continuousOn_coefficient j
     have hb' := zero_lt_one.trans_le hb
     unfold moment q
-    rw [← intervalIntegral.integral_sub
-      (((h.regularRows.continuousOn hb').mul hp).intervalIntegrable_of_Icc (by norm_num))
-      (((hg.regularRows.continuousOn hb').mul hp).intervalIntegrable_of_Icc (by norm_num))]
+    have h₁ : IntervalIntegrable (fun x => weighted f b x * coefficient j x) volume 4 18 :=
+      ((h.regularRows.continuousOn hb').mul hp).intervalIntegrable_of_Icc (by norm_num)
+    have h₂ : IntervalIntegrable (fun x => weighted g b x * coefficient j x) volume 4 18 :=
+      ((hg.regularRows.continuousOn hb').mul hp).intervalIntegrable_of_Icc (by norm_num)
+    rw [← intervalIntegral.integral_sub h₁ h₂]
     simp only [weighted_sub, sub_mul]
   have hp (n : ℕ) : modes (weighted q b) n (conformal e z) =
       modes (weighted f b) n (conformal e z) - modes (weighted g b) n (conformal e z) := by

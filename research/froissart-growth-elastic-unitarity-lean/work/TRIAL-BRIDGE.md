@@ -31,13 +31,13 @@
 
 令 $f_q=$ `Model.profile Q r J ε q`，$\sigma_q=$ `Rate.weighted f_q`。对任意同球同锥输入，`SeedRegular.trial` 在仅需种子 `HasBankValues` 的层次构造 [ModelFixed](../draft/ModelFixed.lean) 所用的全部字段。
 
-* [TrialRealModel](../draft/TrialRealModel.lean) 给出 $b_q=\varepsilon b+\operatorname{TrialReal.b}(f_q)$，并控制 $b_q-\mathcal T d_q$。[TrialImagState](../draft/TrialImagState.lean) 给出 $d_q=\operatorname{TrialImag.data}(f_q)$。用 `reserve_smul` 和 `trialReal_background` 得
+* [TrialRealModel](../draft/TrialRealModel.lean) 给出 $b_q=\varepsilon b+\operatorname{TrialReal.b}(f_q)$，并控制 $b_q-\mathcal T d_q$。[TrialImagState](../output/Froissart/TrialImagState.lean) 给出 $d_q=\operatorname{TrialImag.data}(f_q)$。用 `reserve_smul` 和 `trialReal_background` 得
   $$
   a_0[\varepsilon B+\operatorname{filteredBanks}(\sigma_q)]
    =v b_q+i v^2(\varepsilon e+d_q).
   $$
-* [TrialJump](../draft/TrialJump.lean) 给出 $G_q=$ `Profile.trialJump M J Λ q`。基础输入为 $\varepsilon F+G_q$，范数至多 $r\varepsilon+L\varepsilon^2$。种子在两状态的差中精确消去。
-* [ScalarInput](../draft/ScalarInput.lean) 的固定有界算子 $U$ 与 `identifies_sum` 对每个 $Z$ 将 $\varepsilon F+G_q+UZ$ 识别为 $\varepsilon B+\operatorname{Model.trace}(\sigma_q,Z)$ 的去权转移跳跃。标量修正进入同一振幅及其二次更新。
+* [TrialJump](../output/Froissart/TrialJump.lean) 给出 $G_q=$ `Profile.trialJump M J Λ q`。基础输入为 $\varepsilon F+G_q$，范数至多 $r\varepsilon+L\varepsilon^2$。种子在两状态的差中精确消去。
+* [ScalarInput](../output/Froissart/ScalarInput.lean) 的固定有界算子 $U$ 与 `identifies_sum` 对每个 $Z$ 将 $\varepsilon F+G_q+UZ$ 识别为 $\varepsilon B+\operatorname{Model.trace}(\sigma_q,Z)$ 的去权转移跳跃。标量修正进入同一振幅及其二次更新。
 
 由此直接给 `exists_of_trials` 的 `hT` 传入这族构造。该步骤无需另给试探族、锥不变性或固定点。具体种子及其正则数据仍须构造并验证。
 
