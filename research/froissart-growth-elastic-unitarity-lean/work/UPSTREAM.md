@@ -12,3 +12,9 @@
 * [Atlas 最新条目](https://github.com/chimingchang/theoretical-physics-research-atlas/blob/a722fedb9ed234a86b93970e30ffcc32a6a0c9f5/research/problems/61-froissart-growth-elastic-unitarity.md) 与 `c239c9d` 的源文件 Git 对象相同。锁定题面并未要求 16 以上立即出现严格吸收，原稿延至 17 与之相容。
 * [Kupsch](https://arxiv.org/abs/0801.4871v3) §2 确定归一化。已有增长构造与弹性构造分属不同结果，参见 [Martin–Richard](https://arxiv.org/abs/hep-ph/0103283) 与 [原稿的外部来源核对](../input/manuscript/work/source-update.md)。[Correia、Georgoudis 与 Guerrieri](https://arxiv.org/abs/2506.04313v1) 处理有限能量积分及数值极值振幅，无法由这些结论推出同一极限振幅的逐点渐近与所有偏波的精确弹性。[近期筛查所列 Ghosh–Sarkar](https://arxiv.org/pdf/2612.00234v1#page=17) §3.2 的能量积分抵消与本题逐点条件有别。
 * [原稿](../input/manuscript/output/existence-proof.md) 给出的是待独立复核的解析构造。需要证明的包括固定点、投影乘积公式、双割线任意趋近、相位及整体一致估计。正向普通极限强于题面。局部构造不包含全多粒子散射矩阵或局域量子场论重建。
+
+## 已采用的源码
+
+* [TauCeti 第二类函数](https://github.com/TauCetiProject/TauCeti/blob/e0c9948c9a026d0ec4127fb1b9869c43aac2c83c/TauCeti/Analysis/SpecialFunctions/Legendre/SecondKind.lean#L112-L469) 第 112–203、286–469 行移入 [Heine.lean](../output/Froissart/Heine.lean)，保留作者、[许可](../output/vendor/TauCeti.LICENSE)和原声明。删去超几何函数、ODE 与复次数微分部分及相应依赖，用 `cosh_eq` 展开一次替代外部不等式。原版此文件的 SHA-256 为 `e9d21db64996ecccd4818c57bd4a2147fb611bdf908f16820bd0247ba1f93086`。实变量 $x>1$，Heine 复次积分要求 $\operatorname{Re}\nu>-1$，递推要求 $\operatorname{Re}\nu>0$。整数阶在新证明中逐项转为实函数。
+* [Neumann.lean](../output/Froissart/Neumann.lean) 直接定义 [lean-DLMF 整数阶积分等式](https://github.com/bjbraams/lean-DLMF/blob/6f0bc49410a9759d879c784235b5f5af2c80f52a/DLMF/Legendre/IntegerSecondKind.lean#L462-L466) 的右端，使用 Atlas 的多项式。原版 Q 的定义涉及复阶超几何函数。将 DLMF 源码依赖按模块名对新 TauCeti 匹配会引入数百个文件并有已迁移的导入名，因此保留所需等式在本题上的直接证明。DLMF 的 `analyticLegendreCoefficient` 比裸积分多 $n+1/2$，投影时须消去这个因子。
+* 取自 [Ghosh–Sarkar v1](https://arxiv.org/abs/2612.00234v1) 的作者源码亦已核对。第 3.2 节在局域性生成函数框架下要求有补偿的谱支撑。$\lambda\phi^4$ 例中交叉代表的能量约为 $28.32M^2$。未由此得到本题在 $16<s\le17$ 上的逐点严格不等式。

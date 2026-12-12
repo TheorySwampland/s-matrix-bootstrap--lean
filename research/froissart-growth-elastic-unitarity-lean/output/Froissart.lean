@@ -1,3 +1,4 @@
 module
 
-public import ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Definition
+public import Froissart.Landau
+public import Froissart.Neumann
