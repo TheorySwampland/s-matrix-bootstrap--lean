@@ -46,3 +46,11 @@
 * `resolvent_pair` 给出精确等式 $\tfrac12\int_{-1}^1P_k P_l/(y-z)\,dz=P_{\min(k,l)}(y)Q_{\max(k,l)}(y)$，要求 $y>1$。`light_resolvent_lower` 由此保证 RateFilter 需要的核界，代价为把 $4.1$ 换到 $4.15$ 并乘 $\operatorname{arcosh}(201/200)$。该步骤未假设振幅或高能近似。
 * `forward_limit_of_mass` 用同一条固定高度椭圆控制前向修正。要给出修正项的椭圆积分估计、解析性与边值以及种子正极限。它不证明具体滤波行满足该估计。
 * 本阶段的传递公理汇总待核。整题条件组装、Froissart–Gribov 反演、具体种子、混合余量估计、耦合谱固定点及相位控制还不能作为已核定理引用。
+
+## 归一化投影与条件合成
+
+04:11 UTC，`Projection` 通过。04:14 UTC，[独立导入](verification/README.md) 通过。45 个本地模块共 9,475 行，扣除 8 个有裁剪或改编的完整文件后净增 7,556 行。[源码检查](source.py) 可逐字核对题面与第三方依赖，输出导入闭包和行数。已补 [传递依赖许可](../output/vendor/README.md)。
+
+* [条件定理对照表](ASSEMBLY.md) 及 [Lean 原始类型](verification/Core.log#L999) 列出全部前提。经文本核对，`exists_of_estimates` 的存在结论逐字等于锁定题面，证明中使用同一个耦合常数、内部函数和全套边值。输入仍需构造，原题未证，未运行 Comparator。
+* `weightQ_mul`、`weightQ_exchange`、`quadratic_projection`、`integrable_transferJump`、`higher_defect` 已通过核验。只有把偏波认作真实跳跃的积分投影时才需要 `Inversion`。二次核的精确归一化、换序与下端支撑均有独立证明。
+* 184 次 `#print axioms` 覆盖 177 个不同声明，全部仅含 `propext`、`Classical.choice`、`Quot.sound`。此次导入与本阶段入口相同的模块列表。伞模块本身和 `Ellipse` 第 237 行去除冗余的 `<;>` 后的版本待单项检查。

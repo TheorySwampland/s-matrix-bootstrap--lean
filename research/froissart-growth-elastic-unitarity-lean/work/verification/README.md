@@ -1,0 +1,17 @@
+# Independent import audit
+
+[Core.lean](Core.lean) imports the entry modules of the first 45-file core. [Core.log](Core.log) is the complete standard output and error stream of the Lean command. The run completed with status 0 on 2026-12-12 at 04:14:19 UTC. It used the pinned toolchain and Mathlib and existing compiled imports. The 184 invocations of `#print axioms` cover 177 distinct declarations. Each invocation returned exactly `propext`, `Classical.choice` and `Quot.sound`. This includes the original-source adaptations on the paths used by these theorems.
+
+* [Condition types](Core.log#L512) include the choice of a single seed, all light-band conditions, the compact input, and the precise tail hypotheses.
+* [Quadratic projection](Core.log#L872) is a kernel identity with explicit measurability and integrability assumptions.
+* [Conditional existence](Core.log#L999) gives all real energies and angular degrees for one amplitude. Its analytic and spectral inputs remain explicit. Its existential conclusion agrees verbatim with the pinned Challenge, whose name and proof are absent from these imports.
+
+[Build.tsv](Build.tsv) contains successful first-stage per-module commands from the local checker. Durations include queue waits after the local ticket was granted. This is an incremental build record, not a replay from empty dependencies. The 27 identical modules shared with lean-102 were reused from the pinned compilation. The other two TauCeti files were built here. The original build of Ellipse preceded a tactic-only cleanup on line 237. See the [current record](../STATE.md) for subsequent checks.
+
+From the unit directory, after compiling the necessary imports, the checker can be invoked as follows.
+
+```sh
+uv run --no-project work/check.py ../work/verification/Core.lean
+```
+
+[Source validation](../source.py) checks the pinned definition, local import closure, and hashes of the vendored polynomial modules. It can print the build order with `--order`. It never invokes a compiler.

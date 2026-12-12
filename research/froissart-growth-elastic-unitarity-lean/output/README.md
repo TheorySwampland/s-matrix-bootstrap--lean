@@ -23,5 +23,5 @@ The local research machine uses the serial [incremental checker](../work/check.p
 ## Verification
 
 * The [definition](ResearchAtlas/Atlas0061FroissartGrowthElasticUnitarity/Definition.lean) is identical to the fixed input, SHA-256 `3716bf8158169aa813ed1ea9b17e4764f88d9032194f547780aaf32eac42b407`. The challenge is outside the Lean project and is never imported.
-* The [state](../work/STATE.md) distinguishes compiled statements and assumptions from the missing construction. The [product proof](../work/PRODUCT.md) gives the kernel normalization. [S-wave notes](../work/SCALAR.md) specify the small-data assumptions.
+* The [conditional assembly](../work/ASSEMBLY.md), [independent import audit](../work/verification/README.md) and [state](../work/STATE.md) distinguish compiled statements and assumptions from the missing construction. The [product proof](../work/PRODUCT.md) gives the kernel normalization. [S-wave notes](../work/SCALAR.md) specify the small-data assumptions.
 * [Source record](../work/UPSTREAM.md) and [third-party license files](vendor/) document the imports and adaptations. The licenses apply to the respective upstream portions. No public release of the private research inputs is authorized.

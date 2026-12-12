@@ -1,0 +1,19 @@
+# Pinned dependency license
+
+The [manifest](../lake-manifest.json) fixes each Git revision. This table points to the license text in that exact tree. The project uses Lake packages from their respective repositories. The table was generated after checking each Git HEAD and reading its tracked license.
+
+| Package | Revision | License | License SHA-256 |
+| --- | --- | --- | --- |
+| mathlib | [`31ce06eaadf4`](https://github.com/leanprover-community/mathlib4/tree/31ce06eaadf4a200c0e1407c5f10953cf606b8f8) | [Apache-2.0](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/LICENSE) | `b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1` |
+| plausible | [`0d8633efc105`](https://github.com/leanprover-community/plausible/tree/0d8633efc105d6b15b59a8103614ae0291ee8827) | [Apache-2.0](https://github.com/leanprover-community/plausible/blob/0d8633efc105d6b15b59a8103614ae0291ee8827/LICENSE) | `c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4` |
+| LeanSearchClient | [`146200e1ecbf`](https://github.com/leanprover-community/LeanSearchClient/tree/146200e1ecbf7397e361475b5c0905adc5fe0670) | [Apache-2.0](https://github.com/leanprover-community/LeanSearchClient/blob/146200e1ecbf7397e361475b5c0905adc5fe0670/LICENSE) | `c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4` |
+| importGraph | [`cf947504529b`](https://github.com/leanprover-community/import-graph/tree/cf947504529b8e2ee114e852133d13e4ac923e9b) | [Apache-2.0](https://github.com/leanprover-community/import-graph/blob/cf947504529b8e2ee114e852133d13e4ac923e9b/LICENSE) | `c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4` |
+| proofwidgets | [`197b8bdfd8bb`](https://github.com/leanprover-community/ProofWidgets4/tree/197b8bdfd8bbfea6dff6ac04170a710b231c3aaa) | [Apache-2.0](https://github.com/leanprover-community/ProofWidgets4/blob/197b8bdfd8bbfea6dff6ac04170a710b231c3aaa/LICENSE) | `c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4` |
+| aesop | [`637fdbb8689a`](https://github.com/leanprover-community/aesop/tree/637fdbb8689a3387a82568b07355231f892144d7) | [Apache-2.0](https://github.com/leanprover-community/aesop/blob/637fdbb8689a3387a82568b07355231f892144d7/LICENSE) | `c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4` |
+| Qq | [`ad0c9f87cfe7`](https://github.com/leanprover-community/quote4/tree/ad0c9f87cfe7b41b93446472004724a1646a22f4) | [Apache-2.0](https://github.com/leanprover-community/quote4/blob/ad0c9f87cfe7b41b93446472004724a1646a22f4/LICENSE) | `c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4` |
+| batteries | [`87486d547af6`](https://github.com/leanprover-community/batteries/tree/87486d547af639cb39c01f0d2f8025aa47d7dde1) | [Apache-2.0](https://github.com/leanprover-community/batteries/blob/87486d547af639cb39c01f0d2f8025aa47d7dde1/LICENSE) | `c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4` |
+| Cli | [`c830de39b67d`](https://github.com/leanprover/lean4-cli/tree/c830de39b67d5d447d854a4e390fff9bb0a9c897) | [MIT](https://github.com/leanprover/lean4-cli/blob/c830de39b67d5d447d854a4e390fff9bb0a9c897/LICENSE) | `f7e95706807e931782b6efd9a9d2789508a52423ad67b56ee7e5e324362d4aac` |
+
+[Mathlib](mathlib.LICENSE) and [Cli](Cli.LICENSE) have local license copies. See [the source record](../../work/UPSTREAM.md) for the exact versions of the adapted or vendored [TauCeti](TauCeti.LICENSE), [lean-DLMF](DLMF.LICENSE) and [PaperLib](PaperLib.LICENSE) sources. Their original attribution and modification notes are kept in the files or in that record.
+
+The locked [Lean toolchain](../lean-toolchain) is supplied separately through elan. Its [source license](https://github.com/leanprover/lean4/blob/v4.37.0-rc1/LICENSE) is provided by the toolchain authors. No license for a dependency grants permission to distribute the private manuscript or local research unit.

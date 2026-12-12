@@ -1,0 +1,1029 @@
+common_approach_path : ∀ (b : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank)
+  (p : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point),
+  ∃ f,
+    ∀ (b' : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank),
+      (∀ (j : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Channel),
+          ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.OnCut
+              (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.coordinate j p) →
+            4 < (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.coordinate j p).re → b j = b' j) →
+        Filter.Tendsto f (nhdsWithin 0 (Set.Ioi 0))
+          (nhdsWithin p (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.approachSet b' p))
+'Froissart.common_approach_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.approach_neBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.bank_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.upperTrace_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@partialWave_odd : ∀ {A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B :
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ},
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues A B →
+    (∀ p ∈ ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain,
+        A p =
+          A
+            (p.1,
+              ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.coordinate
+                ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Channel.u p)) →
+      ∀ {n : ℕ}, Odd n → ∀ {s : ℝ}, 4 ≤ s → ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B n s = 0
+'Froissart.partialWave_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@partialWave_threshold : ∀ {A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B :
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ},
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues A B →
+    ∀ (l : ℕ),
+      Filter.Tendsto (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l) (nhdsWithin 4 (Set.Ioi 4))
+          (nhds 0) ∧
+        ContinuousAt (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l) 16
+'Froissart.partialWave_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.continuousOn_partialWave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SlitBlock.channelSumBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SlitBlock.channelProductBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.channelSum_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.channelProduct_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@analyticOnNhd_bankSlice : ∀ {A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B :
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ},
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues A B →
+    DifferentiableOn ℂ A ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain →
+      ∀ (b : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank) {s : ℝ},
+        4 ≤ s → AnalyticOnNhd ℂ (bankSlice B b s) (transferDomain s)
+'Froissart.analyticOnNhd_bankSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.tendsto_bankSlice_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@partialWave_eq_ellipseIntegral : ∀ {A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B :
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ},
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues A B →
+    DifferentiableOn ℂ A ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain →
+      ∀ {s r : ℝ},
+        4 < s →
+          1 < r →
+            ellipseVertex s r < 4 →
+              ∀ (n : ℕ),
+                ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B n s =
+                  1 / (2 * ↑Real.pi * Complex.I * ↑√(s * (s - 4))) *
+                    ∫ (θ : ℝ) in 0..2 * Real.pi,
+                      bankSlice B (fun x => true) s (ellipseTransfer s r θ) * neumannQ n (ellipsePath r θ) *
+                        deriv (ellipseTransfer s r) θ
+'Froissart.partialWave_eq_ellipseIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.neumannQ_mul_poly_of_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.abs_legendre_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.integral_mul_legendre_zero_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.integral_mul_legendre_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.legP_mul_legP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.shiftedLegendre_eval₂_succ_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex.norm_legP_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.approx_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.pair_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rate.uniform_fixed : ∀ (C R M N A : ℝ) {c' : ℝ},
+  0 < c' →
+    ∀ᶠ (s : ℝ) in Filter.atTop,
+      ∀ ε ∈ Set.Icc 0 R,
+        ∀ (l : ℕ) (z : ℂ),
+          ‖z‖ ≤ C * ε ^ 2 * Real.log s ^ M * s ^ (Rate.p Rate.τ - 1) * Real.exp (-↑l * Rate.α s Rate.τ) →
+            c' * ε ^ 2 * Real.log s ^ N * s ^ (-Rate.κ * Rate.φ Rate.b) *
+                  Real.exp (-(↑l + A * √(s * Real.log s) + 1) * Rate.α s Rate.b') ≤
+                z.im →
+              ‖z‖ ^ 2 ≤ z.im / 4
+'Froissart.Rate.uniform_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex.integrableOn_legendreQ_integrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex.add_one_mul_legendreQ_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex.legendreQ_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex.legendreQ_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.qLeg_mul_rapidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.integrableOn_qLeg_rapidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.qLeg_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.neumannQ_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Froissart.qLeg_mul_rapidity : ∀ {x y : ℝ} (n : ℕ),
+  1 < x →
+    1 < y →
+      Froissart.qLeg n x * Froissart.qLeg n y = ∫ (u : ℝ) in Set.Ioi 0, Froissart.qLeg n (Froissart.rapidity x y u)
+'Froissart.qLeg_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.integrableOn_qLeg_landau' depends on axioms: [propext, Classical.choice, Quot.sound]
+Froissart.qLeg_mul : ∀ (n : ℕ) {x y : ℝ},
+  1 < x →
+    1 < y →
+      Froissart.qLeg n x * Froissart.qLeg n y =
+        ∫ (z : ℝ) in Set.Ioi (x * y + Froissart.radial x * Froissart.radial y),
+          Froissart.qLeg n z * Froissart.landauDensity (x * y) (Froissart.radial x * Froissart.radial y) z
+Froissart.integrableOn_qLeg_landau : ∀ (n : ℕ) {x y : ℝ},
+  1 < x →
+    1 < y →
+      MeasureTheory.IntegrableOn
+        (fun z => Froissart.qLeg n z * Froissart.landauDensity (x * y) (Froissart.radial x * Froissart.radial y) z)
+        (Set.Ioi (x * y + Froissart.radial x * Froissart.radial y)) MeasureTheory.volume
+@cauchy_integral_ellipse : ∀ {r : ℝ},
+  1 < r →
+    ∀ {f : ℂ → ℂ},
+      AnalyticOnNhd ℂ f {w | ellipseRadius w ≤ r + r⁻¹} →
+        ∀ {z : ℂ},
+          ellipseRadius z < r + r⁻¹ →
+            ∫ (t : ℝ) in 0..2 * Real.pi, deriv (ellipsePath r) t * (f (ellipsePath r t) / (ellipsePath r t - z)) =
+              2 * ↑Real.pi * Complex.I * f z
+'Froissart.ellipsePath_cosh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipsePath_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipsePath_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipseRadius_joukowski' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipseRadius_ellipsePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipseRadius_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipse_sum_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipse_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipse_sum_gt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipsePath_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipsePath_ne_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.deriv_ellipsePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.continuous_ellipsePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.continuous_deriv_ellipsePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.integral_ellipse_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.exists_ellipse_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.integral_ellipse_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.cauchy_integral_ellipse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@analyticOnNhd_bankSlice : ∀ {A : Point → ℂ} {B : Bank → Point → ℂ},
+  HasBankValues A B →
+    DifferentiableOn ℂ A domain → ∀ (b : Bank) {s : ℝ}, 4 ≤ s → AnalyticOnNhd ℂ (bankSlice B b s) (transferDomain s)
+@tendsto_bankSlice_transfer : ∀ {A : Point → ℂ} {B : Bank → Point → ℂ},
+  HasBankValues A B →
+    ∀ (b : Bank) {s : ℝ},
+      4 ≤ s →
+        ∀ (z : ℂ), Filter.Tendsto (bankSlice B b s) (nhdsWithin z (transferApproach b s z)) (nhds (bankSlice B b s z))
+@bank_poly_bound : ∀ {A : Point → ℂ} {B : Bank → Point → ℂ},
+  HasBankValues A B →
+    ∀ (b : Bank) {p : Point},
+      p ∉ domain →
+        ∀ {C n : ℝ}, (∀ q ∈ domain, ‖A q‖ ≤ C * (1 + ‖q.1‖ + ‖q.2‖) ^ n) → ‖B b p‖ ≤ C * (1 + ‖p.1‖ + ‖p.2‖) ^ n
+'Froissart.isOpen_transferDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.continuous_bankEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.bankEnergy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.bankEnergy_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.eventually_bankPoint_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.tendsto_bankSlice_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.tendsto_bankSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.tendstoLocallyUniformlyOn_bankSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.analyticOnNhd_bankSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.tendsto_bankSlice_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.bank_le_of_continuous_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.bank_poly_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ellipseProjection : ∀ {f : ℂ → ℂ} {r : ℝ},
+  1 < r →
+    AnalyticOnNhd ℂ f {z | ellipseRadius z ≤ r + r⁻¹} →
+      ∀ (n : ℕ),
+        ∫ (t : ℝ) in 0..2 * Real.pi, f (ellipsePath r t) * neumannQ n (ellipsePath r t) * deriv (ellipsePath r) t =
+          ↑Real.pi * Complex.I * ∫ (x : ℝ) in -1..1, f ↑x * ↑(legendre n x)
+'Froissart.ellipseProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@partialWave_eq_ellipseIntegral : ∀ {A : Point → ℂ} {B : Bank → Point → ℂ},
+  HasBankValues A B →
+    DifferentiableOn ℂ A domain →
+      ∀ {s r : ℝ},
+        4 < s →
+          1 < r →
+            ellipseVertex s r < 4 →
+              ∀ (n : ℕ),
+                partialWave B n s =
+                  1 / (2 * ↑Real.pi * Complex.I * ↑√(s * (s - 4))) *
+                    ∫ (θ : ℝ) in 0..2 * Real.pi,
+                      bankSlice B (fun x => true) s (ellipseTransfer s r θ) * neumannQ n (ellipsePath r θ) *
+                        deriv (ellipseTransfer s r) θ
+'Froissart.transferOfCos_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.transferOfCos_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.transferOfCos_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.one_lt_ellipseScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipseVertex_ellipseScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.deriv_ellipseTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipseVertex_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.mapsTo_transferOfCos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.analyticOnNhd_bankSlice_ellipse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.partialWave_eq_ellipseProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.partialWave_eq_ellipseIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipse_clearance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.integral_inv_clearance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.norm_half_cauchy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.neumannQ_mul_poly_of_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.norm_chebyshev_real_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.exp_le_norm_chebyshev_ellipse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@neumannQ_mul_poly : ∀ {n : ℕ} {z : ℂ},
+  (∀ x ∈ Set.Icc (-1) 1, z ≠ ↑x) →
+    ∀ {p : Polynomial ℂ},
+      p.degree ≤ ↑n →
+        Polynomial.eval z p * neumannQ n z =
+          1 / 2 * ∫ (x : ℝ) in -1..1, Polynomial.eval (↑x) p * ↑(legendre n x) / (z - ↑x)
+@norm_neumannQ_ellipse : ∀ {α d : ℝ},
+  0 < α →
+    0 < d →
+      d ≤ Real.cosh α - 1 →
+        ∀ (n : ℕ) (t : ℝ), ‖neumannQ n (ellipsePath (Real.exp α) t)‖ ≤ 6 * Real.log (1 + 2 / d) * Real.exp (-↑n * α)
+@partialWave_le_integrated : ∀ {A : Point → ℂ} {B : Bank → Point → ℂ},
+  HasBankValues A B →
+    DifferentiableOn ℂ A domain →
+      ∀ {s τ : ℝ},
+        16 ≤ s →
+          1 ≤ τ →
+            τ < 4 →
+              ∀ (n : ℕ),
+                ‖partialWave B n s‖ ≤
+                  2 / s * Real.log s * Real.exp (-↑n * Real.arcosh (1 + 2 * τ / (s - 4))) *
+                    contourMass B s (ellipseScale s τ)
+'Froissart.neumannQ_mul_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.norm_neumannQ_ellipse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.norm_neumannQ_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.contourMass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.continuous_bank_ellipse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.continuous_deriv_ellipseTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.partialWave_le_contourMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.partialWave_le_integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Froissart.Cauchy.Regular.{u_1} {E : Type u_1} [NormedAddCommGroup E] (f : ℝ → E) (μ C : ℝ) : Prop
+number of parameters: 5
+fields:
+  Froissart.Cauchy.Regular.pos : 0 < μ
+  Froissart.Cauchy.Regular.lt_one : μ < 1
+  Froissart.Cauchy.Regular.nonneg : 0 ≤ C
+  Froissart.Cauchy.Regular.integral : MeasureTheory.Integrable f MeasureTheory.volume
+  Froissart.Cauchy.Regular.holder : ∀ (x y : ℝ), dist (f x) (f y) ≤ C * dist x y ^ μ
+constructor:
+  Froissart.Cauchy.Regular.mk.{u_1} {E : Type u_1} [NormedAddCommGroup E] {f : ℝ → E} {μ C : ℝ} (pos : 0 < μ)
+    (lt_one : μ < 1) (nonneg : 0 ≤ C) (integral : MeasureTheory.Integrable f MeasureTheory.volume)
+    (holder : ∀ (x y : ℝ), dist (f x) (f y) ≤ C * dist x y ^ μ) : Regular f μ C
+@integral_kernel_sub : ∀ {z w : ℂ}, 0 < z.im * w.im → ∫ (x : ℝ), kernel z x - kernel w x = 0
+@hasDerivAt_transform : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {f : ℝ → E} {z : ℂ},
+  MeasureTheory.Integrable f MeasureTheory.volume →
+    ∀ {r : ℝ},
+      0 < r → (∀ (x : ℝ), f x ≠ 0 → r ≤ ‖↑x - z‖) → HasDerivAt (transform f) (∫ (x : ℝ), kernel z x ^ 2 • f x) z
+@transform_holder : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {μ C : ℝ} {f : ℝ → E}
+  {z w : ℂ} [CompleteSpace E],
+  0 < μ →
+    μ < 1 →
+      0 ≤ C →
+        MeasureTheory.Integrable f MeasureTheory.volume →
+          (∀ (x y : ℝ), dist (f x) (f y) ≤ C * dist x y ^ μ) →
+            0 < z.im * w.im → dist (transform f z) (transform f w) ≤ factor μ * C * dist z w ^ μ
+@Regular.limit : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {f : ℝ → E} {μ C : ℝ} {z : ℂ}
+  [CompleteSpace E],
+  Regular f μ C →
+    ∀ (b : Bool),
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.OnSide b z →
+        Filter.Tendsto (transform f) (nhdsWithin z (openHalf b)) (nhds (bank f b z))
+@Regular.bank_holder : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {f : ℝ → E} {μ C : ℝ}
+  [CompleteSpace E],
+  Regular f μ C →
+    ∀ (b : Bool) (z : ℂ),
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.OnSide b z →
+        ∀ (w : ℂ),
+          ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.OnSide b w →
+            dist (bank f b z) (bank f b w) ≤ factor μ * C * dist z w ^ μ
+@Regular.map_bank : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {f : ℝ → E} {μ C : ℝ}
+  [CompleteSpace E] {G : Type u_2} [inst_3 : NormedAddCommGroup G] [inst_4 : NormedSpace ℂ G] [CompleteSpace G]
+  (L : E →L[ℂ] G), Regular f μ C → ∀ (b : Bool) (x : ℝ), L (bank f b ↑x) = bank (⇑L ∘ f) b ↑x
+@Regular.poisson_error : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E]
+  {f : ℝ → E} {μ C : ℝ},
+  Regular f μ C →
+    ∀ (x y : ℝ),
+      ‖(∫ (u : ℝ), (1 + u ^ 2)⁻¹ • f (x + y * u)) - Real.pi • f x‖ ≤ C * |y| ^ μ * 2 * ∫ (u : ℝ), envelope μ u
+@Regular.bank_jump : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E]
+  {f : ℝ → E} {μ C : ℝ}, Regular f μ C → ∀ (x : ℝ), bank f true ↑x - bank f false ↑x = (2 * ↑Real.pi * Complex.I) • f x
+@Regular.bank_im : ∀ {μ C : ℝ} {g : ℝ → ℂ},
+  Regular g μ C → (∀ (x : ℝ), star (g x) = g x) → ∀ (x : ℝ), (bank g true ↑x).im = Real.pi * (g x).re
+'Froissart.Cauchy.integral_kernel_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Cauchy.hasDerivAt_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Cauchy.differentiableAt_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Cauchy.integrable_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Cauchy.transform_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Cauchy.transform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Cauchy.holder_extendFrom_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Cauchy.bank_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Cauchy.Regular.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Cauchy.Regular.bank_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Cauchy.Regular.bank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Cauchy.Regular.bank_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Cauchy.Regular.bank_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Cauchy.Regular.map_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Cauchy.Regular.poisson_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Cauchy.Regular.bank_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Cauchy.transform_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Cauchy.Regular.bank_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Cauchy.Regular.bank_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.legP_mul_legP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.legendre_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.hasDerivAt_legendre_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.markov_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.approx_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.approx_pow_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.approx_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.pair_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.PosLimit.geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.tail_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.moment_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.resolvent_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.tail_projection_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.tail_projection_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.rowProjection_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.rowProjection_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.rowProjection_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.partialWave_im_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.partialWave_im_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.uniform_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Froissart.Rate.moment_lower : ∀ {s H F : ℝ} {n : ℕ} {g : ℝ → ℝ},
+  4 < s →
+    0 < H →
+      0 ≤ F →
+        4 * s * ↑n ≤ H ^ 2 →
+          ContinuousOn g (Set.Icc (-1) 1) →
+            (∀ (k : ℕ), 0 ≤ Froissart.Rate.pair (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.legendre k) g) →
+              (∀ (k : ℕ),
+                  ↑k ≤ H →
+                    F ≤ Froissart.Rate.pair (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.legendre k) g) →
+                F * Froissart.Rate.r 0 ^ n / 2 ≤
+                  Froissart.Rate.pair (fun z => Froissart.Rate.r ((s - 4) / 2 * (z - 1)) ^ n) g
+@Froissart.Rate.resolvent_lower : ∀ {s A c' x : ℝ} {n : ℕ},
+  4 < s →
+    0 < A →
+      0 ≤ c' →
+        1 < x →
+          ↑n ≤ A ^ 2 / 4 * Real.log s →
+            ∀ (l : ℕ),
+              (∀ (k : ℕ),
+                  c' * Real.exp (-(↑(max l k) + 1) * Froissart.Rate.α s Froissart.Rate.b') ≤
+                    1 / 2 *
+                      ∫ (t : ℝ) in -1..1,
+                        ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.legendre k t *
+                            ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.legendre l t /
+                          (x - t)) →
+                c' * Real.exp (-(↑l + A * √(s * Real.log s) + 1) * Froissart.Rate.α s Froissart.Rate.b') *
+                      Froissart.Rate.r 0 ^ n /
+                    2 ≤
+                  1 / 2 *
+                    ∫ (t : ℝ) in -1..1,
+                      Froissart.Rate.r ((s - 4) / 2 * (t - 1)) ^ n *
+                          ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.legendre l t /
+                        (x - t)
+@Froissart.Rate.tail_factor : ∀ {x t : ℝ} (n : ℕ),
+  t < x →
+    x < Froissart.Rate.c - Froissart.Rate.d →
+      Froissart.Rate.tail n x t =
+        (Froissart.Rate.r t / Froissart.Rate.r x) ^ n *
+          ((x - t)⁻¹ +
+            Froissart.Rate.tailCoeff n x * Froissart.Rate.r t * (1 - Froissart.Rate.r t * Froissart.Rate.r x)⁻¹)
+@Froissart.Rate.tail_projection_nonneg : ∀ {s x : ℝ},
+  4 < s → x ∈ Set.Ioo 0 (Froissart.Rate.c - Froissart.Rate.d) → ∀ (n l : ℕ), 0 ≤ Froissart.Rate.tailProjection s n l x
+@Froissart.Rate.rowProjection_lower : ∀ {s θ : ℝ} {σ : ℝ → ℝ} {m A c' : ℝ} {n l : ℕ},
+  4 < s →
+    ContinuousOn σ (Set.Icc 4 18) →
+      (∀ x ∈ Set.Icc 4 18, 0 ≤ σ x) →
+        θ ∈ Set.Icc 0 1 →
+          (∀ x ∈ Set.Icc (81 / 20) Froissart.Rate.b, m ≤ σ x) →
+            0 < A →
+              0 ≤ c' →
+                ↑n + 1 ≤ A ^ 2 / 4 * Real.log s →
+                  Froissart.Rate.ResolventBound s c' l →
+                    m *
+                          (c' * Real.exp (-(↑l + A * √(s * Real.log s) + 1) * Froissart.Rate.α s Froissart.Rate.b') /
+                              (s - 4) *
+                            (Froissart.Rate.r 0 / Froissart.Rate.r Froissart.Rate.b) ^ (n + 1)) /
+                        (20 * Real.pi) ≤
+                      Froissart.Rate.rowProjection s σ n l θ
+@Froissart.Rate.partialWave_im_row : ∀ {s θ : ℝ} {σ : ℝ → ℝ}
+  {A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B :
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {n l : ℕ},
+  4 < s →
+    Even l →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues A B →
+        ContinuousOn σ (Set.Icc 4 18) →
+          (∀ t ∈ Set.Icc (4 - s) 0,
+              (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.upperTrace B s t).im =
+                Froissart.Rate.row σ n θ t + Froissart.Rate.row σ n θ (4 - s - t)) →
+            (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l s).im =
+              √((s - 4) / s) * Froissart.Rate.rowProjection s σ n l θ
+@Froissart.Rate.partialWave_im_lower : ∀ {s θ : ℝ} {σ : ℝ → ℝ}
+  {A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B :
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {n l : ℕ} {m c' R₀ : ℝ},
+  16 ≤ s →
+    Even l →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues A B →
+        ContinuousOn σ (Set.Icc 4 18) →
+          (∀ x ∈ Set.Icc 4 18, 0 ≤ σ x) →
+            θ ∈ Set.Icc 0 1 →
+              0 ≤ m →
+                0 ≤ c' →
+                  (∀ x ∈ Set.Icc (81 / 20) Froissart.Rate.b, m * s ≤ σ x) →
+                    ↑n + 1 ≤ Froissart.Rate.κ * Real.log s + R₀ →
+                      Froissart.Rate.κ * Real.log s + R₀ ≤ Real.log s →
+                        Froissart.Rate.ResolventBound s c' l →
+                          (∀ t ∈ Set.Icc (4 - s) 0,
+                              (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.upperTrace B s t).im =
+                                Froissart.Rate.row σ n θ t + Froissart.Rate.row σ n θ (4 - s - t)) →
+                            m * c' * Real.exp (-R₀ * Froissart.Rate.φ Froissart.Rate.b) / (40 * Real.pi) *
+                                  s ^ (-Froissart.Rate.κ * Froissart.Rate.φ Froissart.Rate.b) *
+                                Real.exp (-(↑l + 2 * √(s * Real.log s) + 1) * Froissart.Rate.α s Froissart.Rate.b') ≤
+                              (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l s).im
+Froissart.Rate.uniform_row : ∀ (C R M R₀ : ℝ) {m c' : ℝ},
+  0 < m →
+    0 < c' →
+      (∀ (s : ℝ), 4 < s → ∀ (l : ℕ), Froissart.Rate.ResolventBound s c' l) →
+        ∀ᶠ (s : ℝ) in Filter.atTop,
+          ∀ ε ∈ Set.Icc 0 R,
+            ∀ (n : ℕ),
+              ↑n + 1 ≤ Froissart.Rate.κ * Real.log s + R₀ →
+                ∀ θ ∈ Set.Icc 0 1,
+                  ∀ (σ : ℝ → ℝ),
+                    ContinuousOn σ (Set.Icc 4 18) →
+                      (∀ x ∈ Set.Icc 4 18, 0 ≤ σ x) →
+                        (∀ x ∈ Set.Icc (81 / 20) Froissart.Rate.b, m * ε ^ 2 * s ≤ σ x) →
+                          ∀ (A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ)
+                            (B :
+                              ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+                                ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ),
+                            ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues A B →
+                              (∀ t ∈ Set.Icc (4 - s) 0,
+                                  (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.upperTrace B s t).im =
+                                    Froissart.Rate.row σ n θ t + Froissart.Rate.row σ n θ (4 - s - t)) →
+                                ∀ (l : ℕ),
+                                  Even l →
+                                    ‖ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l s‖ ≤
+                                        C * ε ^ 2 * Real.log s ^ M * s ^ (Froissart.Rate.p Froissart.Rate.τ - 1) *
+                                          Real.exp (-↑l * Froissart.Rate.α s Froissart.Rate.τ) →
+                                      ‖ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l s‖ ^ 2 ≤
+                                        (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l s).im /
+                                          4
+@exists_unique : ∀ {E : Type u_1} [inst : NormedCommRing E] [inst_1 : NormedAlgebra ℝ E] {T : E →L[ℝ] E} {V B e : E}
+  {δ : ℝ} [CompleteSpace E], ‖B‖ ≤ δ → ‖e‖ ≤ δ → δ ≤ threshold T V → ∃! W, SmallSolution T V B e δ W
+@solve_sub_le : ∀ {E : Type u_1} [inst : NormedCommRing E] [inst_1 : NormedAlgebra ℝ E] {T : E →L[ℝ] E}
+  {V B e B' e' : E} {δ : ℝ} [inst_2 : CompleteSpace E] (hB : ‖B‖ ≤ δ) (he : ‖e‖ ≤ δ) (hB' : ‖B'‖ ≤ δ) (he' : ‖e'‖ ≤ δ)
+  (hδ : δ ≤ threshold T V), ‖solve hB he hδ - solve hB' he' hδ‖ ≤ 8 * δ * (‖B - B'‖ + ‖V‖ * ‖e - e'‖)
+@exists_lift : ∀ {E : Type u_1} [inst : NormedCommRing E] [inst_1 : NormedAlgebra ℝ E] {T : E →L[ℝ] E} {V e : E} {δ : ℝ}
+  [CompleteSpace E] {b d : E},
+  ‖b - T d‖ ≤ δ →
+    ‖e‖ ≤ δ → δ ≤ threshold T V → ∃! Z, ‖d + Z‖ ≤ radius V δ ∧ d + Z = (b + T Z) ^ 2 + V * (e + (d + Z)) ^ 2
+@lift_sub_le_of_le : ∀ {E : Type u_1} [inst : NormedCommRing E] [inst_1 : NormedAlgebra ℝ E] {T : E →L[ℝ] E} {V e : E}
+  {δ : ℝ} [inst_2 : CompleteSpace E] {b d b' d' : E} {L D : ℝ} (hb : ‖b - T d‖ ≤ δ) (hb' : ‖b' - T d'‖ ≤ δ)
+  (he : ‖e‖ ≤ δ) (hδ : δ ≤ threshold T V),
+  ‖b - b'‖ ≤ L * D → ‖d - d'‖ ≤ L * D → ‖lift hb he hδ - lift hb' he hδ‖ ≤ 2 * L * D
+@lift_defect : ∀ {μ : ↑HolderExponent} {H : ℝ} {T : Profile μ H →L[ℝ] Profile μ H} {b d e : Profile μ H} {δ : ℝ}
+  (hb : ‖b - T d‖ ≤ δ) (he : ‖e‖ ≤ δ) (hδ : δ ≤ threshold T (weight μ H)) (s : ↑(Band H)) (a : ℂ),
+  a.re = √((↑s - 4) / ↑s) * BoundedHolder.value (b + T (lift hb he hδ)) s →
+    a.im = phaseSq ↑s * BoundedHolder.value (e + (d + lift hb he hδ)) s →
+      a.im - ‖a‖ ^ 2 = phaseSq ↑s * BoundedHolder.value e s
+'PaperLib.LipschitzSum.instCompleteSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperLib.LipschitzSum.instNormedCommRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperLib.LipschitzSum.instNormedAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.BoundedHolder.mixed_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.weight_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.threshold_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.solve_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.tendsto_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.exists_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.lift_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.lift_sub_le_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.solve_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.lift_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Density.bank_zero : ∀ {f : ℝ → ℂ} {μ C : ℝ},
+  Density f μ C → ∀ (b : Bool), Froissart.Cauchy.bank f b 0 = Froissart.Cauchy.transform f 0
+@Density.norm_twiceBank_le : ∀ {f : ℝ → ℂ} {μ C : ℝ},
+  Density f μ C →
+    ∀ {b : Bool} {s : ℂ},
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.OnSide b s →
+        ‖twiceBank f b s‖ ≤ Froissart.Cauchy.factor μ * C * ‖s‖ ^ (2 - μ)
+@TailEstimate.density : ∀ {f : ℝ → ℂ} {μ C : ℝ}, TailEstimate f μ C → Density (compress f) μ (4 * C)
+@Rows.reconstruct : ∀ {μ C : ℝ} {D : ℂ → ℝ → ℂ} {E : Bool → ℂ → ℝ → ℂ},
+  Rows D E μ C → Froissart.AnalyticBlock (2 - μ) (reconstructed D) (reconstructedBanks E)
+'Froissart.Reconstruction.Density.bank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Density.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Density.agree_of_offSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Density.integral_of_offSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Density.twice_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Density.norm_twiceBank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Density.twiceBank_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.twiceBank_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.differentiableOn_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.star_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.reconstructed_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.TailEstimate.raised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.TailEstimate.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Froissart.AnalyticBlock (n : ℝ) (A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ)
+  (B :
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ) :
+  Prop
+number of parameters: 3
+fields:
+  Froissart.AnalyticBlock.holomorphic : DifferentiableOn ℂ A
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain
+  Froissart.AnalyticBlock.hermitian : ∀ p ∈ ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain,
+      A (star p.1, star p.2) = star (A p)
+  Froissart.AnalyticBlock.growth : ∃ C,
+      0 ≤ C ∧ ∀ p ∈ ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain, ‖A p‖ ≤ C * (1 + ‖p.1‖ + ‖p.2‖) ^ n
+  Froissart.AnalyticBlock.boundary : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues A B
+constructor:
+  Froissart.AnalyticBlock.mk {n : ℝ} {A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+    {B :
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+        ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+    (holomorphic : DifferentiableOn ℂ A ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain)
+    (hermitian :
+      ∀ p ∈ ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain, A (star p.1, star p.2) = star (A p))
+    (growth :
+      ∃ C,
+        0 ≤ C ∧
+          ∀ p ∈ ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain, ‖A p‖ ≤ C * (1 + ‖p.1‖ + ‖p.2‖) ^ n)
+    (boundary : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues A B) : AnalyticBlock n A B
+structure Froissart.Amplitude (p : ℝ) (A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ)
+  (B :
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ) :
+  Prop
+number of parameters: 3
+parents:
+  Froissart.Amplitude.toAnalyticBlock : AnalyticBlock p A B
+fields:
+  Froissart.AnalyticBlock.holomorphic : DifferentiableOn ℂ A
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain
+  Froissart.AnalyticBlock.hermitian : ∀ p ∈ ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain,
+      A (star p.1, star p.2) = star (A p)
+  Froissart.AnalyticBlock.growth : ∃ C,
+      0 ≤ C ∧
+        ∀ p_1 ∈ ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain, ‖A p_1‖ ≤ C * (1 + ‖p_1.1‖ + ‖p_1.2‖) ^ p
+  Froissart.AnalyticBlock.boundary : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues A B
+  Froissart.Amplitude.crossing : ∀ q ∈ ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain,
+      A q = A (q.2, q.1) ∧
+        A q =
+          A
+            (q.1,
+              ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.coordinate
+                ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Channel.u q)
+constructor:
+  Froissart.Amplitude.mk {p : ℝ} {A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+    {B :
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+        ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+    (toAnalyticBlock : AnalyticBlock p A B)
+    (crossing :
+      ∀ q ∈ ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain,
+        A q = A (q.2, q.1) ∧
+          A q =
+            A
+              (q.1,
+                ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.coordinate
+                  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Channel.u q)) :
+    Amplitude p A B
+field notation resolution order:
+  Froissart.Amplitude, Froissart.AnalyticBlock
+structure Froissart.SeedInput (B : Trace) (K : ℝ) : Prop
+number of parameters: 2
+fields:
+  Froissart.SeedInput.real : ∀ s ∈ Set.Ioc 4 17,
+      ∀ (n : ℕ), Even n → (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B n s).im = 0
+  Froissart.SeedInput.positive : ∀ (s : ℝ),
+      17 < s → ∀ (n : ℕ), Even n → 0 ≤ (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B n s).im
+  Froissart.SeedInput.sector : ∀ (s : ℝ),
+      35 / 2 < s →
+        ∀ (n : ℕ),
+          Even n →
+            ‖ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B n s‖ ^ 2 ≤
+              K * (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B n s).im
+constructor:
+  Froissart.SeedInput.mk {B : Trace} {K : ℝ}
+    (real :
+      ∀ s ∈ Set.Ioc 4 17,
+        ∀ (n : ℕ), Even n → (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B n s).im = 0)
+    (positive :
+      ∀ (s : ℝ),
+        17 < s → ∀ (n : ℕ), Even n → 0 ≤ (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B n s).im)
+    (sector :
+      ∀ (s : ℝ),
+        35 / 2 < s →
+          ∀ (n : ℕ),
+            Even n →
+              ‖ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B n s‖ ^ 2 ≤
+                K * (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B n s).im) :
+    SeedInput B K
+structure Froissart.LowInput (B D : Trace) (ε : ℝ) : Prop
+number of parameters: 3
+fields:
+  Froissart.LowInput.scalar : ∀ s ∈ Set.Ioc 4 (35 / 2),
+      (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (ε • B + D) 0 s).im -
+          ‖ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (ε • B + D) 0 s‖ ^ 2 =
+        ε * (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B 0 s).im
+  Froissart.LowInput.dispersion : ∀ s ∈ Set.Ioc 4 (35 / 2),
+      ∀ (n : ℕ), Even n → 2 ≤ n → Inversion (ε • B + D) s n ∧ Inversion D s n
+  Froissart.LowInput.matched : ∀ s ∈ Set.Ioc 4 17, ∀ (t : ℝ), 4 < t → difference ε B D s t = 0
+  Froissart.LowInput.dominates : ∀ s ∈ Set.Ioc 17 (35 / 2), ∀ (t : ℝ), 4 < t → 0 ≤ difference ε B D s t
+constructor:
+  Froissart.LowInput.mk {B D : Trace} {ε : ℝ}
+    (scalar :
+      ∀ s ∈ Set.Ioc 4 (35 / 2),
+        (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (ε • B + D) 0 s).im -
+            ‖ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (ε • B + D) 0 s‖ ^ 2 =
+          ε * (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B 0 s).im)
+    (dispersion : ∀ s ∈ Set.Ioc 4 (35 / 2), ∀ (n : ℕ), Even n → 2 ≤ n → Inversion (ε • B + D) s n ∧ Inversion D s n)
+    (matched : ∀ s ∈ Set.Ioc 4 17, ∀ (t : ℝ), 4 < t → difference ε B D s t = 0)
+    (dominates : ∀ s ∈ Set.Ioc 17 (35 / 2), ∀ (t : ℝ), 4 < t → 0 ≤ difference ε B D s t) : LowInput B D ε
+def Froissart.Inversion : (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ) →
+  ℝ → ℕ → Prop :=
+fun B s n => ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B n s = fg s n (transferJump B s)
+def Froissart.difference : ℝ →
+  (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ) →
+    (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+        ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ) →
+      ℝ → ℝ → ℝ :=
+fun ε B D s t => (transferJump D s t).im - quadratic s (transferJump (ε • B + D) s) t
+def Froissart.CompactInput : Trace → (ℝ → Trace) → Prop :=
+fun B D =>
+  ∀ (S : ℝ),
+    22 ≤ S →
+      ∃ L,
+        ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+          ∀ s ∈ Set.Ioc (35 / 2) S,
+            ∀ (n : ℕ),
+              Even n →
+                4 * ‖ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (D ε) n s‖ ^ 2 ≤
+                  (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (D ε) n s).im +
+                    L * ε ^ 2 * (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B n s).im
+structure Froissart.TailInput (D : Trace) (ε s C M c N a : ℝ) : Prop
+number of parameters: 8
+fields:
+  Froissart.TailInput.mass : contourMass D s (ellipseScale s Rate.τ) ≤ C * ε ^ 2 * Real.log s ^ M * s ^ Rate.p Rate.τ
+  Froissart.TailInput.floor : ∀ (l : ℕ),
+      Even l →
+        c * ε ^ 2 * Real.log s ^ N * s ^ (-Rate.κ * Rate.φ Rate.b) *
+            Real.exp (-(↑l + a * √(s * Real.log s) + 1) * Rate.α s Rate.b') ≤
+          (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave D l s).im
+constructor:
+  Froissart.TailInput.mk {D : Trace} {ε s C M c N a : ℝ}
+    (mass : contourMass D s (ellipseScale s Rate.τ) ≤ C * ε ^ 2 * Real.log s ^ M * s ^ Rate.p Rate.τ)
+    (floor :
+      ∀ (l : ℕ),
+        Even l →
+          c * ε ^ 2 * Real.log s ^ N * s ^ (-Rate.κ * Rate.φ Rate.b) *
+              Real.exp (-(↑l + a * √(s * Real.log s) + 1) * Rate.α s Rate.b') ≤
+            (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave D l s).im) :
+    TailInput D ε s C M c N a
+structure ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible
+  (A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ)
+  (B :
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ) :
+  Prop
+number of parameters: 2
+fields:
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.holomorphic : DifferentiableOn ℂ A
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.hermitian : ∀
+      p ∈ ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain, A (star p.1, star p.2) = star (A p)
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.crossing : ∀
+      p ∈ ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain,
+      A p = A (p.2, p.1) ∧
+        A p =
+          A
+            (p.1,
+              ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.coordinate
+                ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Channel.u p)
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.polynomialBound : ∃ C n,
+      0 < C ∧
+        0 < n ∧ ∀ p ∈ ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain, ‖A p‖ ≤ C * (1 + ‖p.1‖ + ‖p.2‖) ^ n
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.boundary : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues
+      A B
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.elastic : ∀ (l : ℕ) (s : ℝ),
+      4 < s →
+        s ≤ 16 →
+          (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l s).im =
+            ‖ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l s‖ ^ 2
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.inelastic : ∀ (l : ℕ) (s : ℝ),
+      16 < s →
+        ‖ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l s‖ ^ 2 ≤
+            (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l s).im ∧
+          (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l s).im ≤ 1
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.threshold : ∀ (l : ℕ),
+      Filter.Tendsto (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l) (nhdsWithin 4 (Set.Ioi 4))
+          (nhds 0) ∧
+        ContinuousAt (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l) 16
+constructor:
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.mk
+    {A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+    {B :
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+        ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+    (holomorphic : DifferentiableOn ℂ A ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain)
+    (hermitian :
+      ∀ p ∈ ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain, A (star p.1, star p.2) = star (A p))
+    (crossing :
+      ∀ p ∈ ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain,
+        A p = A (p.2, p.1) ∧
+          A p =
+            A
+              (p.1,
+                ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.coordinate
+                  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Channel.u p))
+    (polynomialBound :
+      ∃ C n,
+        0 < C ∧
+          0 < n ∧
+            ∀ p ∈ ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain, ‖A p‖ ≤ C * (1 + ‖p.1‖ + ‖p.2‖) ^ n)
+    (boundary : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues A B)
+    (elastic :
+      ∀ (l : ℕ) (s : ℝ),
+        4 < s →
+          s ≤ 16 →
+            (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l s).im =
+              ‖ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l s‖ ^ 2)
+    (inelastic :
+      ∀ (l : ℕ) (s : ℝ),
+        16 < s →
+          ‖ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l s‖ ^ 2 ≤
+              (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l s).im ∧
+            (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l s).im ≤ 1)
+    (threshold :
+      ∀ (l : ℕ),
+        Filter.Tendsto (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l)
+            (nhdsWithin 4 (Set.Ioi 4)) (nhds 0) ∧
+          ContinuousAt (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l) 16) :
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible A B
+legendre_recurrence : ∀ (n : ℕ) (x : ℝ),
+  (↑n + 2) * ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.legendre (n + 2) x =
+    (2 * ↑n + 3) * x * ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.legendre (n + 1) x -
+      (↑n + 1) * ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.legendre n x
+'Froissart.legendre_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+qLeg_eq_integral : ∀ (n : ℕ) {x : ℝ},
+  1 < x →
+    qLeg n x = 1 / 2 * ∫ (t : ℝ) in -1..1, ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.legendre n t / (x - t)
+'Froissart.qLeg_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@legendre_step : ∀ {x : ℝ},
+  1 ≤ x →
+    ∀ (n : ℕ),
+      1 ≤ ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.legendre n x ∧
+        ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.legendre n x ≤
+          ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.legendre (n + 1) x
+'Froissart.legendre_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@qLeg_lower : ∀ {x y c : ℝ},
+  1 < x →
+    x ≤ y → 1 < c → radial x * c ≤ radial y → ∀ (n : ℕ), Real.arcosh c * Real.exp (-(↑n + 1) * Real.arcosh y) ≤ qLeg n x
+'Froissart.qLeg_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@scaled_qLeg_lower : ∀ {d b b' c : ℝ},
+  0 < d →
+    0 < b →
+      1 < c →
+        c ^ 2 * b ≤ b' →
+          ∀ (n : ℕ), Real.arcosh c * Real.exp (-(↑n + 1) * Real.arcosh (1 + 2 * b' / d)) ≤ qLeg n (1 + 2 * b / d)
+'Froissart.scaled_qLeg_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@qLeg_light_lower : ∀ {s : ℝ},
+  4 < s →
+    ∀ (n : ℕ), Real.arcosh (201 / 200) * Real.exp (-(↑n + 1) * Rate.α s Rate.b') ≤ qLeg n (1 + 2 * Rate.b / (s - 4))
+'Froissart.qLeg_light_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@resolvent_pair : ∀ {x : ℝ},
+  1 < x →
+    ∀ (k l : ℕ),
+      1 / 2 *
+          ∫ (t : ℝ) in -1..1,
+            ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.legendre k t *
+                ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.legendre l t /
+              (x - t) =
+        ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.legendre (min k l) x * qLeg (max l k) x
+'Froissart.resolvent_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@light_resolvent_lower : ∀ {s : ℝ},
+  4 < s →
+    ∀ (l k : ℕ),
+      Real.arcosh (201 / 200) * Real.exp (-(↑(max l k) + 1) * Rate.α s Rate.b') ≤
+        1 / 2 *
+          ∫ (t : ℝ) in -1..1,
+            ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.legendre k t *
+                ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.legendre l t /
+              (1 + 2 * Rate.b / (s - 4) - t)
+'Froissart.light_resolvent_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Amplitude.admissible : ∀ {A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B :
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {p : ℝ},
+  Amplitude p A B →
+    ∀ {T : ℝ},
+      16 ≤ T →
+        (∀ (l : ℕ),
+            Even l →
+              ∀ (u : ℝ),
+                4 < u →
+                  u ≤ T →
+                    (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l u).im =
+                      ‖ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l u‖ ^ 2) →
+          (∀ (l : ℕ),
+              Even l →
+                ∀ (u : ℝ),
+                  T < u →
+                    ‖ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l u‖ ^ 2 ≤
+                      (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B l u).im) →
+            ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible A B
+'Froissart.Amplitude.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@partialWave_scale_add : ∀ {A A' : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B B' :
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {s : ℝ},
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues A B →
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues A' B' →
+      ∀ (r : ℝ) (n : ℕ),
+        4 ≤ s →
+          ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (r • B + B') n s =
+            ↑r * ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B n s +
+              ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B' n s
+'Froissart.partialWave_scale_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@forward_limit_of_mass : ∀ {A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B S :
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ},
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues A B →
+    DifferentiableOn ℂ A ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.domain →
+      ∀ {C M c : ℝ} (ε : ℝ),
+        Filter.Tendsto
+            (fun s => ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.crossSection S s / Real.log s ^ 2)
+            Filter.atTop (nhds c) →
+          (∀ᶠ (s : ℝ) in Filter.atTop,
+              contourMass B s (ellipseScale s Rate.τ) ≤ C * Real.log s ^ M * s ^ Rate.p Rate.τ) →
+            Filter.Tendsto
+              (fun s =>
+                ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.crossSection (ε • S + B) s / Real.log s ^ 2)
+              Filter.atTop (nhds (ε * c))
+'Froissart.forward_limit_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@weightQ_mul : ∀ {s x y : ℝ} (n : ℕ),
+  4 < s → 4 ≤ x → 4 ≤ y → ∫ (t : ℝ) in Set.Ioi 4, weightQ s n t * mandelstam s x y t = weightQ s n x * weightQ s n y
+'Froissart.weightQ_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@weightQ_exchange : ∀ {s : ℝ},
+  4 < s →
+    ∀ (n : ℕ) {a : ℝ × ℝ → ℝ},
+      Measurable a →
+        MeasureTheory.Integrable (fun p => weightQ s n p.1 * weightQ s n p.2 * a p)
+            (Froissart.spectrum.prod Froissart.spectrum) →
+          (∀ᵐ (t : ℝ) ∂Froissart.spectrum,
+              MeasureTheory.Integrable (fun p => mandelstam s p.1 p.2 t * a p)
+                (Froissart.spectrum.prod Froissart.spectrum)) ∧
+            MeasureTheory.Integrable (fun t => weightQ s n t * integratePair s a t) Froissart.spectrum ∧
+              ∫ (t : ℝ), weightQ s n t * integratePair s a t ∂Froissart.spectrum =
+                ∫ (p : ℝ × ℝ), weightQ s n p.1 * weightQ s n p.2 * a p ∂Froissart.spectrum.prod Froissart.spectrum
+'Froissart.weightQ_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+@quadratic_projection : ∀ {s : ℝ},
+  4 < s →
+    ∀ (n : ℕ) {f : ℝ → ℂ},
+      Measurable f →
+        MeasureTheory.Integrable (fun t => ↑(weightQ s n t) * f t) Froissart.spectrum →
+          (∀ᵐ (t : ℝ) ∂Froissart.spectrum,
+              MeasureTheory.Integrable (fun p => mandelstam s p.1 p.2 t * phasePair f p)
+                (Froissart.spectrum.prod Froissart.spectrum)) ∧
+            MeasureTheory.Integrable (fun t => weightQ s n t * quadratic s f t) Froissart.spectrum ∧
+              projectionFactor s * ∫ (t : ℝ), weightQ s n t * quadratic s f t ∂Froissart.spectrum = ‖fg s n f‖ ^ 2
+'Froissart.quadratic_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@quadratic_vanish : ∀ {s t : ℝ}, 4 < s → t ≤ 16 * s / (s - 4) → ∀ (f : ℝ → ℂ), quadratic s f t = 0
+'Froissart.quadratic_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+@integrable_transferJump : ∀ {s p : ℝ} {n : ℕ} {A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B :
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ},
+  AnalyticBlock p A B →
+    0 ≤ p →
+      p < 2 →
+        4 < s → 2 ≤ n → MeasureTheory.Integrable (fun t => ↑(weightQ s n t) * transferJump B s t) Froissart.spectrum
+'Froissart.integrable_transferJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+@higher_defect : ∀ {p ε s : ℝ} {n : ℕ} {A C : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B D :
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ},
+  Amplitude p A B →
+    Amplitude p C D →
+      0 ≤ p →
+        p < 2 →
+          4 < s →
+            2 ≤ n →
+              Inversion (ε • B + D) s n →
+                Inversion D s n →
+                  (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (ε • B + D) n s).im -
+                      ‖ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (ε • B + D) n s‖ ^ 2 =
+                    ε * (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B n s).im +
+                      projectionFactor s * ∫ (t : ℝ), weightQ s n t * difference ε B D s t ∂Froissart.spectrum
+'Froissart.higher_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@higher_elastic : ∀ {p ε s : ℝ} {n : ℕ} {A C : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B D :
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ},
+  Amplitude p A B →
+    Amplitude p C D →
+      0 ≤ p →
+        p < 2 →
+          4 < s →
+            2 ≤ n →
+              Inversion (ε • B + D) s n →
+                Inversion D s n →
+                  (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B n s).im = 0 →
+                    (∀ (t : ℝ), 4 < t → difference ε B D s t = 0) →
+                      (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (ε • B + D) n s).im =
+                        ‖ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (ε • B + D) n s‖ ^ 2
+'Froissart.higher_elastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@higher_disk : ∀ {p ε s : ℝ} {n : ℕ} {A C : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B D :
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ},
+  Amplitude p A B →
+    Amplitude p C D →
+      0 ≤ p →
+        p < 2 →
+          4 < s →
+            2 ≤ n →
+              Inversion (ε • B + D) s n →
+                Inversion D s n →
+                  0 ≤ ε →
+                    0 ≤ (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B n s).im →
+                      (∀ (t : ℝ), 4 < t → 0 ≤ difference ε B D s t) →
+                        ‖ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (ε • B + D) n s‖ ^ 2 ≤
+                          (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (ε • B + D) n s).im
+'Froissart.higher_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LowInput.low_waves : ∀ {p K : ℝ} {A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ} {B : Trace}
+  {A' : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ} {B' : Trace} {ε : ℝ},
+  LowInput B B' ε →
+    0 < ε →
+      0 ≤ p →
+        p < 2 →
+          Amplitude p A B →
+            Amplitude p A' B' →
+              SeedInput B K →
+                (∀ (n : ℕ),
+                    Even n →
+                      ∀ (s : ℝ),
+                        4 < s →
+                          s ≤ 17 →
+                            (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (ε • B + B') n s).im =
+                              ‖ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (ε • B + B') n s‖ ^
+                                2) ∧
+                  ∀ (n : ℕ),
+                    Even n →
+                      ∀ (s : ℝ),
+                        17 < s →
+                          s ≤ 35 / 2 →
+                            ‖ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (ε • B + B') n s‖ ^ 2 ≤
+                              (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (ε • B + B') n s).im
+'Froissart.LowInput.low_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+@large_energy : ∀ {p R C M c N a : ℝ} {D : ℝ → Trace},
+  0 < c →
+    (∀ᶠ (s : ℝ) in Filter.atTop, ∀ ε ∈ Set.Ioc 0 R, TailInput (D ε) ε s C M c N a) →
+      ∃ S,
+        22 ≤ S ∧
+          ∀ s ≥ S,
+            ∀ ε ∈ Set.Ioc 0 R,
+              ∀ {F' : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ},
+                Amplitude p F' (D ε) →
+                  ∀ (n : ℕ),
+                    Even n →
+                      ‖ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (D ε) n s‖ ^ 2 ≤
+                        (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (D ε) n s).im / 4
+'Froissart.large_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@eventually_admissible : ∀ {p K R C M c N a : ℝ} {A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B : Trace} {F : ℝ → ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ} {D : ℝ → Trace},
+  0 ≤ p →
+    p < 2 →
+      0 < R →
+        0 < c →
+          Amplitude p A B →
+            SeedInput B K →
+              (∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0), Amplitude p (F ε) (D ε) ∧ LowInput B (D ε) ε) →
+                CompactInput B D →
+                  (∀ᶠ (s : ℝ) in Filter.atTop, ∀ ε ∈ Set.Ioc 0 R, TailInput (D ε) ε s C M c N a) →
+                    ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+                      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible (ε • A + F ε) (ε • B + D ε)
+'Froissart.eventually_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exists_of_estimates : ∀ {p K R C M c N a : ℝ} {A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B : Trace} {F : ℝ → ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ} {D : ℝ → Trace},
+  0 ≤ p →
+    p < 2 →
+      0 < R →
+        0 < c →
+          Amplitude p A B →
+            SeedInput B K →
+              ∀ {cB : ℝ},
+                0 < cB →
+                  Filter.Tendsto
+                      (fun s =>
+                        ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.crossSection B s / Real.log s ^ 2)
+                      Filter.atTop (nhds cB) →
+                    (∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0), Amplitude p (F ε) (D ε) ∧ LowInput B (D ε) ε) →
+                      CompactInput B D →
+                        (∀ᶠ (s : ℝ) in Filter.atTop, ∀ ε ∈ Set.Ioc 0 R, TailInput (D ε) ε s C M c N a) →
+                          ∃ A B,
+                            ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible A B ∧
+                              ∃ cLower cUpper s₀,
+                                0 < cLower ∧
+                                  cLower ≤ cUpper ∧
+                                    16 < s₀ ∧
+                                      ∀ s ≥ s₀,
+                                        cLower ≤
+                                            ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.crossSection B s /
+                                              Real.log s ^ 2 ∧
+                                          ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.crossSection B s /
+                                              Real.log s ^ 2 ≤
+                                            cUpper
+'Froissart.exists_of_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
