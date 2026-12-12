@@ -22,3 +22,4 @@ public import Froissart.Resolvent
 public import Froissart.BoundaryDensity
 public import Froissart.CauchyJump
 public import Froissart.RateFilter
+public import Froissart.Wave

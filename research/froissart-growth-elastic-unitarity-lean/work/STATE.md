@@ -37,3 +37,12 @@
 * [BoundaryDensity](../output/Froissart/BoundaryDensity.lean) 的 `Reconstruction.Rows.reconstruct` 将满足逐行解析、边值匹配、归一化 Hölder 及混合差分估计的倒能量密度变为六项重构的 `AnalyticBlock (2 - μ)`。交叉置换另证，具体行满足这些条件还须证明。
 * [RateMoment](../output/Froissart/RateMoment.lean) 与 [RateFilter](../output/Froissart/RateFilter.lean) 中的 `Rate.partialWave_im_lower` 对任意偶自旋、连续非负轻密度及相邻次数混合成立。要求给出轻区间下界、次数界、实轴行表示和明确的混合 Legendre 核界。上述三组尚待独立打印传递公理。早先八个边界模块的 [44 条独立检查](../draft/BoundaryAudit.log) 已留档。
 * 03:50 UTC 收到 Owner 调整。撤回未启动的四项旧排位，没有中止运行中的编译。子代理不再排队。当前 [检查入口](check.py) 在本端锁内仅申请 `ising.lock`，用 `nice -n 12`、单线程。只安排交付所需的短检查，暂缓大构建和整套重放。常规阶段交付与恢复点只报 t147，整题突破及需决策事项直报 t13y。
+
+## 同一振幅和核下界
+
+04:02 UTC。[Wave](../output/Froissart/Wave.lean) 独立编译成功，单项耗时含队列 635.23 秒。累计 44 个模块 8,773 行，净新增 6,854 行。锁定的原稿 `24a73e0` 尚未发现已确认的数学勘误。未完成的解析连接不构成反例或独立验证。
+
+* `Amplitude.admissible` 由解析块和两种交叉对称推到题面条件，仍以同一振幅的全部非负偶自旋满足分段标量关系为前提。奇自旋、阈值、酉性圆盘蕴含的虚部上界已推出。
+* `resolvent_pair` 给出精确等式 $\tfrac12\int_{-1}^1P_k P_l/(y-z)\,dz=P_{\min(k,l)}(y)Q_{\max(k,l)}(y)$，要求 $y>1$。`light_resolvent_lower` 由此保证 RateFilter 需要的核界，代价为把 $4.1$ 换到 $4.15$ 并乘 $\operatorname{arcosh}(201/200)$。该步骤未假设振幅或高能近似。
+* `forward_limit_of_mass` 用同一条固定高度椭圆控制前向修正。要给出修正项的椭圆积分估计、解析性与边值以及种子正极限。它不证明具体滤波行满足该估计。
+* 本阶段的传递公理汇总待核。整题条件组装、Froissart–Gribov 反演、具体种子、混合余量估计、耦合谱固定点及相位控制还不能作为已核定理引用。
