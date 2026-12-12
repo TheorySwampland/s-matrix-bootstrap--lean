@@ -62,3 +62,7 @@ end_utc	exit	wall_seconds_including_shared_wait	source_relative_to_output
 2026-12-12T04:24:10Z	0	122.71	Froissart/Inversion.lean
 2026-12-12T04:31:20Z	0	241.72	Froissart/Floor.lean
 2026-12-12T04:32:38Z	0	63.44	../work/verification/Transfer.lean
+2026-12-12T04:33:43Z	0	59.44	Froissart/EllipseIntegrated.lean
+2026-12-12T04:35:46Z	0	72.01	Froissart/RateCompact.lean
+2026-12-12T04:38:26Z	0	60.15	Froissart/Compact.lean
+2026-12-12T04:39:28Z	0	54.94	Froissart/Signed.lean

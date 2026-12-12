@@ -65,3 +65,7 @@
 
 * `light_floor`、`compact_floor` 从两个不同的矩形区域及双谱关系导出逐点密度下界。通过连续性消去 Fubini 例外集。见 [推导及量词](FLOOR.md)。
 * `exists_of_filtered` 给出同一振幅、全能区、全部偏波的原始存在结论。它仍要求种子、耦合修正族、物理滤波行、相位与前向比较、紧能区和椭圆质量估计。未给出全部输入的见证。后续核验按单项排队，整题 Comparator 仍不适用。
+
+## 固定紧区间与重谱控制
+
+04:33–04:39 UTC。`EllipseIntegrated`、`RateCompact`、`Compact` 和 `Signed` 已逐个无警告编译。51 个模块 12,024 行，保守净新增 10,105 行。详见 [紧能区说明](COMPACT.md)。`compact_of_bands` 与 `exists_of_bands` 在显式早期和晚期输入下成立。`signed_transfer_bound` 另将高阶有符号误差降到跳跃的轻区非负性和重区幂界。这些证明不假设有限自旋截断。全题缺具体实例。新四模块的独立公理审计待运行。

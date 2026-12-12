@@ -7,7 +7,9 @@ public import Froissart.BoundaryPair
 public import Froissart.BoundaryParametric
 public import Froissart.CauchyBank
 public import Froissart.CauchyJump
+public import Froissart.Compact
 public import Froissart.EllipseBound
+public import Froissart.EllipseIntegrated
 public import Froissart.EllipseKernel
 public import Froissart.EllipseWave
 public import Froissart.Floor
@@ -17,6 +19,7 @@ public import Froissart.Odd
 public import Froissart.Orthogonal
 public import Froissart.Projection
 public import Froissart.RateClosure
+public import Froissart.RateCompact
 public import Froissart.RateFactor
 public import Froissart.RateFilter
 public import Froissart.RateFixed
@@ -25,4 +28,5 @@ public import Froissart.RatePair
 public import Froissart.RatePositive
 public import Froissart.Resolvent
 public import Froissart.ScalarHolder
+public import Froissart.Signed
 public import Froissart.Wave
