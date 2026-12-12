@@ -71,13 +71,13 @@ theorem liftSize_nonneg (hL : 0 < L) : 0 ≤ liftSize L := by unfold liftSize; p
 
 theorem coreSize_nonneg (Q : Kernel) (r : ℝ) (hJ : Rate.MaskBound J) : 0 ≤ coreSize Q r J := by
   have h₀ := hJ.extensionCost_ge (Rate.bufferSize_nonneg hJ le_rfl)
-  exact mul_nonneg (by linarith) (by unfold ballCoeff; positivity)
+  exact mul_nonneg (by linarith [Rate.bufferSize_nonneg hJ (le_refl 0)]) (by unfold ballCoeff; positivity)
 
 theorem Trial.control (h : Trial B Q U r J L ε) (hJ : Rate.MaskBound J)
     (hq : q ∈ region Q r ε cone)
     (hZ : SmallLift standard.T W (h.b q) (h.d q) h.e (L*ε) Z) :
     Controlled (profile Q r J ε q) Z (coreSize Q r J) (liftSize L) ε := by
-  have hq₀ := Metric.mem_closedBall_zero_iff.mp hq.2
+  have hq₀ := mem_closedBall_zero_iff.mp hq.2
   have hΛ := Rate.bufferSize_nonneg hJ (le_refl 0)
   have hs := Profile.spatial hq.1 hq₀ hJ hΛ
   rw [← mul_assoc] at hs
@@ -122,19 +122,19 @@ theorem exists_of_trials (a : Seed A H B K c b) (hQ : Profile.Realizes Q)
         ∀ s ≥ s₀, cLower ≤ crossSection B s / (Real.log s) ^ 2 ∧
           crossSection B s / (Real.log s) ^ 2 ≤ cUpper := by
   obtain ⟨R₁,hR₁,hphase⟩ := phase_interval a.amplitude a.input a.extension
-    (fun s hs => a.strict s hs 0 even_zero) (coreSize Q r J) (liftSize L)
-  let R := min R₀ (min R₁ (cutoff standard.T W U Q r L))
+    (fun s hs => a.strict s hs 0 ⟨0,rfl⟩) (coreSize Q r J) (liftSize L)
+  let R := min R₀ (min R₁ (Scalar.Coupled.cutoff standard.T W U Q r L))
   have hR : 0 < R := lt_min hR₀ (lt_min hR₁ (cutoff_pos standard.T W U Q hr hL))
   refine exists_of_spectra a hR (coreSize_nonneg Q r hJ) (liftSize_nonneg hL) ?_
   intro ε he
-  obtain ⟨he₀,he₁,hc⟩ := (show ε ≤ R₀ ∧ ε ≤ R₁ ∧ ε ≤ cutoff standard.T W U Q r L by
+  obtain ⟨he₀,he₁,hc⟩ := (show ε ≤ R₀ ∧ ε ≤ R₁ ∧ ε ≤ Scalar.Coupled.cutoff standard.T W U Q r L by
     simpa only [R,le_min_iff] using he.2)
   obtain ⟨h⟩ := hT ε ⟨he.1,he₀⟩
   have hδ : L*ε ≤ Scalar.threshold standard.T W := by
     rw [mul_comm]
     exact (le_div_iff₀ hL).mp (hc.trans (min_le_left _ _))
   have high (q : State) (hq : q ∈ region Q r ε cone) : UpperSigns (profile Q r J ε q) :=
-    Profile.upperSigns hq.1 (Metric.mem_closedBall_zero_iff.mp hq.2) hJ (le_refl 0)
+    Profile.upperSigns hq.1 (mem_closedBall_zero_iff.mp hq.2) hJ (le_refl 0)
   have signs (q : State) (hq : q ∈ region Q r ε cone) (Z : standard.Data)
       (hZ : SmallLift standard.T W (h.b q) (h.d q) h.e (L*ε) Z) :=
     hphase ε ⟨he.1,he₁⟩ _ _ (h.control hJ hq hZ) (high q hq) (h.defect a hJ hδ hq hZ)
@@ -143,7 +143,7 @@ theorem exists_of_trials (a : Seed A H B K c b) (hQ : Profile.Realizes Q)
     h.e_bound h.b_bound h.d_bound h.base_bound h.lip
     (fun q hq Z hZ => hQ.maps (h.identifies q hq Z) (signs q hq Z hZ))
   refine ⟨profile Q r J ε q,Z,h.control hJ hq hZ,high q hq,?_,h.defect a hJ hδ hq hZ⟩
-  exact hQ.fixed (Λ := Rate.bufferSize J 0) hq.1 (Metric.mem_closedBall_zero_iff.mp hq.2)
+  exact hQ.fixed (Λ := Rate.bufferSize J 0) hq.1 (mem_closedBall_zero_iff.mp hq.2)
     hfix (h.identifies q hq Z) (signs q hq Z hZ)
 
 end Froissart.Model

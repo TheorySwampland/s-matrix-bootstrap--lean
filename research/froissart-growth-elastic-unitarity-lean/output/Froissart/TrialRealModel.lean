@@ -110,7 +110,7 @@ theorem trialRealCost_nonneg (Z : standard.Data) (Q : Kernel) (r : ℝ)
 /-- Keep the quadratic coupling factor visible until the final estimate. -/
 theorem trialReal_correction (hJ : Rate.MaskBound J) (hq : q ∈ region Q r ε cone) :
     ‖TrialReal.b (profile Q r J ε q)‖ ≤ TrialReal.cost * coreSize Q r J * ε ^ 2 := by
-  have hn := Metric.mem_closedBall_zero_iff.mp hq.2
+  have hn := mem_closedBall_zero_iff.mp hq.2
   have hΛ := Rate.bufferSize_nonneg hJ (le_refl 0)
   exact (TrialReal.trial_bound hq.1 hn hJ hΛ).trans_eq
     (by unfold TrialReal.trialCost coreSize; ring)
@@ -133,7 +133,7 @@ theorem trialReal_bound (Z : standard.Data) (hJ : Rate.MaskBound J)
     ‖trialReal Z Q r J ε q - standard.T (TrialImag.data (profile Q r J ε q))‖ ≤
       trialRealCost Z Q r J * ε :=
   TrialImag.center_bound (M := ballCoeff Q r) (ε := ε) hq.1
-    (Metric.mem_closedBall_zero_iff.mp hq.2) hJ (Rate.bufferSize_nonneg hJ le_rfl)
+    (mem_closedBall_zero_iff.mp hq.2) hJ (Rate.bufferSize_nonneg hJ le_rfl)
     (by unfold ballCoeff; positivity) hε (trialReal_norm Z hJ hε hq)
 
 /-- The common seed profile drops out. No factor from the fixed buffer
@@ -142,8 +142,8 @@ theorem trialReal_lip (Z : standard.Data) (hJ : Rate.MaskBound J)
     (hq : q ∈ region Q r ε cone) (hq' : q' ∈ region Q r ε cone) :
     ‖trialReal Z Q r J ε q - trialReal Z Q r J ε q'‖ ≤ TrialReal.trialLip J * ‖q - q'‖ := by
   rw [trialReal, trialReal, add_sub_add_left_eq_sub]
-  exact TrialReal.trial_lip hq.1 (Metric.mem_closedBall_zero_iff.mp hq.2)
-    hq'.1 (Metric.mem_closedBall_zero_iff.mp hq'.2) hJ (Rate.bufferSize_nonneg hJ le_rfl)
+  exact TrialReal.trial_lip hq.1 (mem_closedBall_zero_iff.mp hq.2)
+    hq'.1 (mem_closedBall_zero_iff.mp hq'.2) hJ (Rate.bufferSize_nonneg hJ le_rfl)
 
 theorem trialReal_wave_re (hB : HasBankValues A B)
     (hZ : ∀ s : Scalar.Band standard.H,
@@ -151,7 +151,7 @@ theorem trialReal_wave_re (hB : HasBankValues A B)
     (hJ : Rate.MaskBound J) (hq : q ∈ region Q r ε cone) (s : Scalar.Band standard.H) :
     (partialWave (ε • B + Rate.filteredBanks (σ Q r J ε q)) 0 s.val).re =
       Real.sqrt ((s.val - 4) / s.val) * value (trialReal Z Q r J ε q) s := by
-  have hn := Metric.mem_closedBall_zero_iff.mp hq.2
+  have hn := mem_closedBall_zero_iff.mp hq.2
   have hΛ := Rate.bufferSize_nonneg hJ (le_refl 0)
   have hf : Rate.Spatial (profile Q r J ε q) (coreSize Q r J * ε ^ 2) := by
     have h := Profile.spatial hq.1 hn hJ hΛ
@@ -177,7 +177,7 @@ theorem trialReal_background (hB : HasBankValues A B)
       ε * (partialWave B 0 s.val).im) :
     standard.Background (ε • B + Rate.filteredBanks (σ Q r J ε q))
       (trialReal Z Q r J ε q) (TrialImag.data (profile Q r J ε q)) e :=
-  TrialImag.background hB (Profile.spatial hq.1 (Metric.mem_closedBall_zero_iff.mp hq.2)
+  TrialImag.background hB (Profile.spatial hq.1 (mem_closedBall_zero_iff.mp hq.2)
     hJ (Rate.bufferSize_nonneg hJ le_rfl))
     (Rate.delay_target (Profile.ofTransfer q) (ballCoeff Q r * ε ^ 2) (Rate.bufferSize J 0))
     he (trialReal_wave_re hB hZ hJ hq)

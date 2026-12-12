@@ -1,6 +1,6 @@
 # 双谱试探项的 S 波实部
 
-[TrialReal.lean](../output/Froissart/TrialReal.lean) 538 行，05:39:16 UTC 编译通过。[TrialRealModel.lean](../draft/TrialRealModel.lean) 接入试探函数，仍待核验。
+[TrialReal.lean](../output/Froissart/TrialReal.lean) 538 行，05:39:16 UTC 编译通过。[TrialRealModel.lean](../output/Froissart/TrialRealModel.lean) 接入试探函数。05:46:37 UTC 已编译，见 [核验记录](verification/SeedReduction.log)。
 
 ## 对应的数学步骤
 
@@ -37,8 +37,8 @@ $$
 | --- | --- | --- |
 | [TrialReal](../output/Froissart/TrialReal.lean)，`Froissart.TrialReal` | `b`、`wave_re`、`b_threshold`、`norm_le`、`exists_profile` | 只用同一 `Spatial` 输入和谱延迟，输出固定 $1/8$ 空间上的同一实部函数与范数界 |
 | 同上 | `b_sub`、`sub_norm_le`、`wave_sub` | 分别为函数的精确差、范数界、差分边值的原偏波实部 |
-| [TrialRealModel](../draft/TrialRealModel.lean)，`Froissart.TrialReal` | `trial`、`trial_bound`、`trial_lip`、`trial_wave` | 输入 [State](../output/Froissart/State.lean) 的 $q$，共用球半径 $M$ 和缓冲参数 $\Lambda$。由 [TrialJump](../output/Froissart/TrialJump.lean) 的 `Profile.spatial_sub` 和 [RateDifference](../output/Froissart/RateDifference.lean) 的 `Auxiliary.diff_spatial`，得到与 $\Lambda,M$ 无关的常数 `trialLip J = cost * (1 + J)` |
-| 同文件，`Froissart.Model` | `trialReal Z Q r J ε q` | [ModelFixed](../draft/ModelFixed.lean) 中拟采用的 $b(q)=\varepsilon Z+b_{\mathrm{profile}(q)}$。$Z$ 是未乘 $\varepsilon$ 的种子实部数据 |
+| [TrialRealModel](../output/Froissart/TrialRealModel.lean)，`Froissart.TrialReal` | `trial`、`trial_bound`、`trial_lip`、`trial_wave` | 输入 [State](../output/Froissart/State.lean) 的 $q$，共用球半径 $M$ 和缓冲参数 $\Lambda$。由 [TrialJump](../output/Froissart/TrialJump.lean) 的 `Profile.spatial_sub` 和 [RateDifference](../output/Froissart/RateDifference.lean) 的 `Auxiliary.diff_spatial`，得到与 $\Lambda,M$ 无关的常数 `trialLip J = cost * (1 + J)` |
+| 同文件，`Froissart.Model` | `trialReal Z Q r J ε q` | [ModelFixed](../output/Froissart/ModelFixed.lean) 中拟采用的 $b(q)=\varepsilon Z+b_{\mathrm{profile}(q)}$。$Z$ 是未乘 $\varepsilon$ 的种子实部数据 |
 | 同上 | `trialReal_bound Z hJ hε hq`、`trialReal_lip Z hJ hq hq'` | 在 $0\le\varepsilon\le1$ 上用 [TrialImagState](../output/Froissart/TrialImagState.lean) 的 `center_bound` 控制 $\|b(q)-T d(q)\|$。同球差分中种子与固定缓冲均消去 |
 | 同上 | `trialReal_background hB hZ hJ hq he` | 复用 [TrialImag](../output/Froissart/TrialImag.lean) 的 `background`，以 `TrialImag.data (profile Q r J ε q)` 为 $d(q)$，在真实组合迹 $\varepsilon B+B_{\mathrm{profile}(q)}$ 上给出实部、虚部两项 |
 

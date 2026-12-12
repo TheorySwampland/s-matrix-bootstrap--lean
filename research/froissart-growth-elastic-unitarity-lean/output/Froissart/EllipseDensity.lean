@@ -22,7 +22,7 @@ noncomputable section
 
 namespace Froissart.Reconstruction
 
-open Set Filter MeasureTheory Cauchy
+open Set Filter MeasureTheory Froissart.Cauchy
 open scoped Real Topology
 open ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity
 
@@ -37,6 +37,7 @@ private theorem transform_mul_id (hg : Integrable g) (hfg : ∀ x, f x = (x : �
   rw [← integral_const_mul, ← integral_add hg (hi.const_mul z)]
   apply integral_congr_ae
   exact Eventually.of_forall fun x => by
+    dsimp only
     rw [hfg, kernel]
     field_simp [denom_ne hz x]
     <;> ring
@@ -63,7 +64,7 @@ theorem twiceBank_mul_id (hf : Regular f μ C) (hg : Regular g δ D)
   by_cases hn : z = 0
   · simp [hn]
   field_simp
-  <;> ring
+  ring
 
 /-- The reciprocal endpoint value is controlled by the same constant
 as the one-sided Hölder seminorm. -/
@@ -87,7 +88,7 @@ theorem twiceBank_add_linear_le (hf : Regular f μ C) (hg : Density g δ D)
       z * (transform g 0 - bank g (!b) z⁻¹) by ring, norm_mul]
   by_cases hn : z = 0
   · rw [hn, norm_zero, zero_mul]
-    exact mul_nonneg (mul_nonneg (factor_nonneg _) hg.nonneg) (Real.rpow_nonneg (norm_nonneg _) _)
+    exact mul_nonneg (mul_nonneg (factor_nonneg _) hg.nonneg) (Real.rpow_nonneg (le_refl (0:ℝ)) _)
   have h := hg.toRegular.bank_holder (!b) 0 (side_of_real _ rfl) z⁻¹ (side_inv hz)
   rw [hg.bank_zero, dist_eq_norm, dist_zero_left, norm_inv] at h
   refine (mul_le_mul_of_nonneg_left h (norm_nonneg _)).trans_eq ?_
@@ -119,7 +120,7 @@ theorem directPair_bound (hf : Regular f μ C) {s p K : ℝ} {t u : ℂ} (hs : 1
     exact h.trans (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (norm_nonneg _) hu hp) hd)
   have h₃ : ‖(4 - t) * transform g 0‖ ≤ (4 + ‖t‖) * d := by
     rw [norm_mul]
-    exact mul_le_mul (by simpa only [norm_ofNat] using norm_sub_le (4 : ℂ) t)
+    exact mul_le_mul (by simpa only [Complex.norm_ofNat] using norm_sub_le (4 : ℂ) t)
       hg.norm_transform_zero_le (norm_nonneg _) (by positivity)
   have hx : 1 ≤ s ^ p := Real.one_le_rpow hs hp
   calc
@@ -131,7 +132,7 @@ theorem directPair_bound (hf : Regular f μ C) {s p K : ℝ} {t u : ℂ} (hs : 1
       have h₄ := le_mul_of_one_le_right hd hx
       have h₅ := mul_le_mul_of_nonneg_left h₄ (norm_nonneg t)
       linarith only [h₄, h₅, mul_nonneg (norm_nonneg t) hd]
-    _ = _ := by unfold d; field_simp; ring
+    _ = _ := by unfold d; field_simp
 
 theorem crossedTerm_bound {s K : ℝ} {t : ℂ} {b : Bool} (hs : 1 ≤ s)
     (ht : ‖t‖ ≤ s) (hb : OnSide b t) (h : Density f μ (K / s ^ 3)) :

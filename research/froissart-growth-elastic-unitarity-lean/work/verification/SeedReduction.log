@@ -1,0 +1,1246 @@
+@Reconstruction.bank_mul_id : ∀ {f g : ℝ → ℂ} {μ δ C D : ℝ},
+  Cauchy.Regular f μ C →
+    Cauchy.Regular g δ D →
+      (∀ (x : ℝ), f x = ↑x * g x) →
+        ∀ {b : Bool} {z : ℂ}, OnSide b z → Cauchy.bank f b z = (∫ (x : ℝ), g x) + z * Cauchy.bank g b z
+@Reconstruction.twiceBank_mul_id : ∀ {f g : ℝ → ℂ} {μ δ C D : ℝ},
+  Cauchy.Regular f μ C →
+    Cauchy.Regular g δ D →
+      (∀ (x : ℝ), f x = ↑x * g x) →
+        ∀ {b : Bool} {z : ℂ}, OnSide b z → Reconstruction.twiceBank f b z = -z * Cauchy.bank g (!b) z⁻¹
+@Reconstruction.Density.norm_transform_zero_le : ∀ {g : ℝ → ℂ} {δ D : ℝ},
+  Reconstruction.Density g δ D → ‖Cauchy.transform g 0‖ ≤ Cauchy.factor δ * D
+@Reconstruction.twiceBank_add_linear_le : ∀ {f g : ℝ → ℂ} {μ δ C D : ℝ},
+  Cauchy.Regular f μ C →
+    Reconstruction.Density g δ D →
+      (∀ (x : ℝ), f x = ↑x * g x) →
+        ∀ {b : Bool} {z : ℂ},
+          OnSide b z → ‖Reconstruction.twiceBank f b z + z * Cauchy.transform g 0‖ ≤ Cauchy.factor δ * D * ‖z‖ ^ (1 - δ)
+@Reconstruction.directPair_bound : ∀ {f : ℝ → ℂ} {μ C : ℝ},
+  Cauchy.Regular f μ C →
+    ∀ {s p K : ℝ} {t u : ℂ},
+      1 ≤ s →
+        0 ≤ K →
+          ‖u‖ ≤ s →
+            ↑s + u = 4 - t →
+              Reconstruction.LocalizedRow f p K t →
+                ∀ (a : Bool) {b : Bool},
+                  OnSide b u →
+                    ‖Reconstruction.twiceBank f a ↑s + Reconstruction.twiceBank f b u‖ ≤
+                      6 * Cauchy.factor (1 - p) * K * s ^ p * (1 / (1 + ‖t‖) ^ 2)
+@Reconstruction.crossedTerm_bound : ∀ {f : ℝ → ℂ} {μ s K : ℝ} {t : ℂ} {b : Bool},
+  1 ≤ s →
+    ‖t‖ ≤ s →
+      OnSide b t → Reconstruction.Density f μ (K / s ^ 3) → ‖Reconstruction.twiceBank f b t‖ ≤ Cauchy.factor μ * K / s
+@Reconstruction.localizedRow_compress : ∀ {f : ℝ → ℂ} {p K : ℝ} {t : ℂ},
+  0 < p →
+    p < 1 →
+      0 ≤ K →
+        (∀ (y : ℝ), 0 < y → y < 4 → f y = 0) →
+          (∀ (y : ℝ), 0 < y → ‖f y‖ ≤ K / (1 + ‖t‖) ^ 3 / 16 * y ^ p) →
+            (∀ (y : ℝ),
+                0 < y →
+                  ∀ (w : ℝ),
+                    y ≤ w →
+                      w ≤ 2 * y → dist (f w) (f y) ≤ K / (1 + ‖t‖) ^ 3 / 16 * y ^ p * Real.log (w / y) ^ (1 - p)) →
+              Reconstruction.LocalizedRow (Reconstruction.compress f) p K t
+@Reconstruction.density_compress_crossed : ∀ {f : ℝ → ℂ} {μ s K : ℝ},
+  Reconstruction.TailEstimate f μ (K / s ^ 3 / 4) → Reconstruction.Density (Reconstruction.compress f) μ (K / s ^ 3)
+structure Froissart.Reconstruction.TransferEstimate (f : ℝ → ℂ) (p K : ℝ) (z : ℂ) : Prop
+number of parameters: 4
+fields:
+  Froissart.Reconstruction.TransferEstimate.low : ∀ (y : ℝ), 0 < y → y < 4 → f y = 0
+  Froissart.Reconstruction.TransferEstimate.size : ∀ (y : ℝ), 0 < y → ‖f y‖ ≤ K * y ^ p / (1 + ‖z‖) ^ 3
+  Froissart.Reconstruction.TransferEstimate.relative : ∀ (y : ℝ),
+      0 < y → ∀ (w : ℝ), y ≤ w → w ≤ 2 * y → dist (f w) (f y) ≤ K * y ^ p / (1 + ‖z‖) ^ 3 * Real.log (w / y) ^ (1 - p)
+constructor:
+  Froissart.Reconstruction.TransferEstimate.mk {f : ℝ → ℂ} {p K : ℝ} {z : ℂ} (low : ∀ (y : ℝ), 0 < y → y < 4 → f y = 0)
+    (size : ∀ (y : ℝ), 0 < y → ‖f y‖ ≤ K * y ^ p / (1 + ‖z‖) ^ 3)
+    (relative :
+      ∀ (y : ℝ),
+        0 < y →
+          ∀ (w : ℝ), y ≤ w → w ≤ 2 * y → dist (f w) (f y) ≤ K * y ^ p / (1 + ‖z‖) ^ 3 * Real.log (w / y) ^ (1 - p)) :
+    Reconstruction.TransferEstimate f p K z
+@Reconstruction.TransferEstimate.localized : ∀ {f : ℝ → ℂ} {p K : ℝ} {t : ℂ},
+  Reconstruction.TransferEstimate f p K t →
+    0 < p → p < 1 → 0 ≤ K → Reconstruction.LocalizedRow (Reconstruction.compress f) p (16 * K) t
+@Reconstruction.TransferEstimate.crossed : ∀ {f : ℝ → ℂ} {p K s : ℝ},
+  Reconstruction.TransferEstimate f p K ↑s →
+    0 < p → p < 1 → 0 ≤ K → 0 < s → Reconstruction.Density (Reconstruction.compress f) (1 - p) (16 * K / s ^ 3)
+Reconstruction.reconstructionCost_nonneg : ∀ (μ p : ℝ) {K : ℝ}, 0 ≤ K → 0 ≤ Reconstruction.reconstructionCost μ p K
+@Reconstruction.Rows.bankSlice_eq : ∀ {μ C : ℝ} {R : ℂ → ℝ → ℂ} {E : Bool → ℂ → ℝ → ℂ},
+  Reconstruction.Rows R E μ C →
+    ∀ {s : ℝ} {t u : ℂ},
+      4 - ↑s - t = u →
+        ¬OnCut t →
+          ¬OnCut u →
+            bankSlice (Reconstruction.reconstructedBanks E) (fun x => true) s t =
+              Real.pi⁻¹ •
+                (Reconstruction.twiceBank (R t) true ↑s + Reconstruction.twiceBank (R t) (chartSign true u) u +
+                    (Reconstruction.twiceBank (R u) true ↑s + Reconstruction.twiceBank (R u) (chartSign true t) t) +
+                  (Reconstruction.twiceBank (E true ↑s) (chartSign true t) t +
+                    Reconstruction.twiceBank (E true ↑s) (chartSign true u) u))
+@Reconstruction.Rows.norm_bankSlice_le : ∀ {μ C : ℝ} {R : ℂ → ℝ → ℂ} {E : Bool → ℂ → ℝ → ℂ},
+  Reconstruction.Rows R E μ C →
+    ∀ {s p K ν : ℝ} {t u : ℂ},
+      1 ≤ s →
+        0 ≤ K →
+          4 - ↑s - t = u →
+            ¬OnCut t →
+              ¬OnCut u →
+                ‖t‖ ≤ s →
+                  ‖u‖ ≤ s →
+                    Reconstruction.LocalizedRow (R t) p K t →
+                      Reconstruction.LocalizedRow (R u) p K u →
+                        Reconstruction.Density (E true ↑s) ν (K / s ^ 3) →
+                          ‖bankSlice (Reconstruction.reconstructedBanks E) (fun x => true) s t‖ ≤
+                            Reconstruction.reconstructionCost ν p K * (s ^ p * endpointEnvelope 2 s t + 1 / s)
+@Reconstruction.Rows.norm_ellipse_le : ∀ {μ C : ℝ} {R : ℂ → ℝ → ℂ} {E : Bool → ℂ → ℝ → ℂ},
+  Reconstruction.Rows R E μ C →
+    ∀ {s r p K ν : ℝ},
+      4 ≤ s →
+        1 < r →
+          ellipseVertex s r < 4 →
+            0 ≤ K →
+              (∀ (t : ℂ), t.re ≤ ellipseVertex s r → Reconstruction.LocalizedRow (R t) p K t) →
+                Reconstruction.Density (E true ↑s) ν (K / s ^ 3) →
+                  ∀ (θ : ℝ),
+                    ‖bankSlice (Reconstruction.reconstructedBanks E) (fun x => true) s (ellipseTransfer s r θ)‖ ≤
+                      Reconstruction.reconstructionCost ν p K *
+                        (s ^ p * endpointEnvelope 2 s (ellipseTransfer s r θ) + 1 / s)
+@Reconstruction.Rows.contourMass_le : ∀ {μ C : ℝ} {R : ℂ → ℝ → ℂ} {E : Bool → ℂ → ℝ → ℂ},
+  Reconstruction.Rows R E μ C →
+    ∀ {s r p K ν : ℝ},
+      16 ≤ s →
+        1 < r →
+          ellipseVertex s r < 4 →
+            0 ≤ p →
+              0 ≤ K →
+                (∀ (t : ℂ), t.re ≤ ellipseVertex s r → Reconstruction.LocalizedRow (R t) p K t) →
+                  Reconstruction.Density (E true ↑s) ν (K / s ^ 3) →
+                    contourMass (Reconstruction.reconstructedBanks E) s r ≤
+                      Reconstruction.reconstructionCost ν p K * ((4 * Real.pi ^ 2 + 18 * Real.pi) * Real.log s * s ^ p)
+'Froissart.Reconstruction.bank_mul_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.twiceBank_mul_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Density.norm_transform_zero_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.twiceBank_add_linear_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.directPair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.crossedTerm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.localizedRow_compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.density_compress_crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.TransferEstimate.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.TransferEstimate.crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.reconstructionCost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.bankSlice_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.norm_bankSlice_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.norm_ellipse_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.contourMass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Scalar.Window.traceDecay_nonneg : ∀ (D : Scalar.Window), 0 ≤ D.traceDecay
+Scalar.Window.lips_decay : ∀ (D : Scalar.Window) (Z : D.Data) (b : Bool) (z : ℂ),
+  ‖D.lips Z b z‖ ≤ D.traceDecay * ‖Z‖ / (1 + ‖z‖)
+Scalar.Window.norm_trace_slice_le : ∀ (D : Scalar.Window) (Z : D.Data) {s : ℝ},
+  0 < s → ∀ (t : ℂ), ‖bankSlice (D.trace Z) (fun x => true) s t‖ ≤ D.traceDecay * ‖Z‖ * (endpointEnvelope 1 s t + 1 / s)
+Scalar.Window.contourMass_trace_le : ∀ (D : Scalar.Window) (Z : D.Data) {s r : ℝ},
+  16 ≤ s →
+    1 < r →
+      ellipseVertex s r < 4 →
+        contourMass (D.trace Z) s r ≤ D.traceDecay * ‖Z‖ * ((4 * Real.pi ^ 2 + 18 * Real.pi) * Real.log s)
+Reconstruction.correctionCost_nonneg : ∀ (D : Scalar.Window) (μ p : ℝ) {K L : ℝ},
+  0 ≤ K → 0 ≤ L → 0 ≤ Reconstruction.correctionCost D μ p K L
+@Reconstruction.Rows.correction_mass : ∀ {R : ℂ → ℝ → ℂ} {E : Bool → ℂ → ℝ → ℂ} {μ C : ℝ},
+  Reconstruction.Rows R E μ C →
+    ∀ (D : Scalar.Window) (Z : D.Data) {s r p K ν : ℝ},
+      16 ≤ s →
+        1 < r →
+          ellipseVertex s r < 4 →
+            0 ≤ p →
+              0 ≤ K →
+                (∀ (t : ℂ), t.re ≤ ellipseVertex s r → Reconstruction.LocalizedRow (R t) p K t) →
+                  Reconstruction.Density (E true ↑s) ν (K / s ^ 3) →
+                    contourMass (Reconstruction.reconstructedBanks E + D.trace Z) s r ≤
+                      (Reconstruction.reconstructionCost ν p K + D.traceDecay * ‖Z‖) *
+                        ((4 * Real.pi ^ 2 + 18 * Real.pi) * Real.log s * s ^ p)
+@Reconstruction.Rows.correction_contourMass : ∀ {R : ℂ → ℝ → ℂ} {E : Bool → ℂ → ℝ → ℂ} {μ C : ℝ},
+  Reconstruction.Rows R E μ C →
+    ∀ (D : Scalar.Window) (Z : D.Data) {s τ p K L M ε ν : ℝ},
+      16 ≤ s →
+        0 < τ →
+          τ < 4 →
+            0 ≤ p →
+              0 ≤ K →
+                (∀ (t : ℂ), t.re ≤ τ → Reconstruction.LocalizedRow (R t) p (K * ε ^ 2 * Real.log s ^ M) t) →
+                  Reconstruction.Density (E true ↑s) ν (K * ε ^ 2 * Real.log s ^ M / s ^ 3) →
+                    ‖Z‖ ≤ L * ε ^ 2 * Real.log s ^ M →
+                      contourMass (Reconstruction.reconstructedBanks E + D.trace Z) s (ellipseScale s τ) ≤
+                        Reconstruction.correctionCost D ν p K L * ε ^ 2 * Real.log s ^ (M + 1) * s ^ p
+@Reconstruction.Rows.correction_mass_of_profile : ∀ {R : ℂ → ℝ → ℂ} {E : Bool → ℂ → ℝ → ℂ} {μ C : ℝ},
+  Reconstruction.Rows R E μ C →
+    ∀ (D : Scalar.Window) (Z : D.Data) {s τ p K L ε : ℝ},
+      16 ≤ s →
+        0 < τ →
+          τ < 4 →
+            0 < p →
+              p < 1 →
+                0 ≤ K →
+                  (∀ (z : ℂ),
+                      z.re ≤ τ ∨ z = ↑s →
+                        ∃ f,
+                          E (chartSign true z) z = Reconstruction.compress f ∧
+                            Reconstruction.TransferEstimate f p (K * ε ^ 2) z) →
+                    ‖Z‖ ≤ L * ε ^ 2 →
+                      contourMass (Reconstruction.reconstructedBanks E + D.trace Z) s (ellipseScale s τ) ≤
+                        Reconstruction.correctionCost D (1 - p) p (16 * K) L * ε ^ 2 * Real.log s * s ^ p
+@Reconstruction.Rows.norm_reconstructedBanks_le : ∀ {R : ℂ → ℝ → ℂ} {E : Bool → ℂ → ℝ → ℂ} {μ C : ℝ},
+  Reconstruction.Rows R E μ C →
+    ∀ {S : ℝ},
+      1 ≤ S →
+        ∀ (b : Bank) (p : Point),
+          (∀ (j : Channel), ‖coordinate j p‖ ≤ S) →
+            ‖Reconstruction.reconstructedBanks E b p‖ ≤ 6 * (Cauchy.factor μ * C * S ^ 2)
+Reconstruction.compactMaximum_nonneg : ∀ (D : Scalar.Window) (μ S : ℝ) {K L : ℝ},
+  0 ≤ K → 0 ≤ L → 0 ≤ Reconstruction.compactMaximum D μ K L S
+@Reconstruction.Rows.correction_maximum : ∀ {R : ℂ → ℝ → ℂ} {E : Bool → ℂ → ℝ → ℂ} {μ C : ℝ},
+  Reconstruction.Rows R E μ C →
+    ∀ (D : Scalar.Window) (Z : D.Data) {S K L ε : ℝ},
+      1 ≤ S →
+        C ≤ K * ε ^ 2 →
+          ‖Z‖ ≤ L * ε ^ 2 →
+            ∀ (b : Bank) (p : Point),
+              (∀ (j : Channel), ‖coordinate j p‖ ≤ S) →
+                ‖(Reconstruction.reconstructedBanks E + D.trace Z) b p‖ ≤
+                  Reconstruction.compactMaximum D μ K L S * ε ^ 2
+@Reconstruction.Rows.correction_compact : ∀ {R : ℂ → ℝ → ℂ} {E : Bool → ℂ → ℝ → ℂ} {μ C : ℝ},
+  Reconstruction.Rows R E μ C →
+    ∀ (D : Scalar.Window) (Z : D.Data) {s S τ K L ε : ℝ},
+      4 < s →
+        s ≤ S →
+          0 < τ →
+            τ < 4 →
+              0 ≤ K →
+                0 ≤ L →
+                  C ≤ K * ε ^ 2 →
+                    ‖Z‖ ≤ L * ε ^ 2 →
+                      ∀ (n : ℕ),
+                        ‖partialWave (Reconstruction.reconstructedBanks E + D.trace Z) n s‖ ≤
+                          6 * Reconstruction.compactMaximum D μ K L S * S / τ * ε ^ 2 *
+                            Real.exp (-↑n * Real.arcosh (1 + 2 * τ / (s - 4)))
+'Froissart.Scalar.Window.traceDecay_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.lips_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.norm_trace_slice_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.contourMass_trace_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.correctionCost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.correction_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.correction_contourMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.correction_mass_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.norm_reconstructedBanks_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.compactMaximum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.correction_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.correction_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Rate.LightFamily.transferEstimate : ∀ {σ : ℝ → ℝ → ℝ} {t M : ℝ} {z : ℂ} {e : Bool},
+  Rate.LightFamily σ (1 - Rate.p t) M →
+    t ∈ Set.Icc 0 2 →
+      OnSide e z →
+        z.re ≤ t ∨ 2 * Rate.c - t ≤ z.re →
+          Reconstruction.TransferEstimate (Rate.profile σ (Rate.conformal e z)) (Rate.p t) (Rate.transferCost M) z
+@Reconstruction.Rows.matched_mass : ∀ {R : ℂ → ℝ → ℂ} {E : Bool → ℂ → ℝ → ℂ} {μ C : ℝ} {σ : ℝ → ℝ → ℝ},
+  Reconstruction.Rows R E μ C →
+    ∀ (D : Scalar.Window) (Z : D.Data) {s t M L ε : ℝ},
+      t ∈ Set.Ioc 0 2 →
+        2 * Rate.c - t ≤ s →
+          0 ≤ M →
+            Rate.LightFamily σ (1 - Rate.p t) (M * ε ^ 2) →
+              Reconstruction.MatchesFilter E σ t →
+                ‖Z‖ ≤ L * ε ^ 2 →
+                  contourMass (Reconstruction.reconstructedBanks E + D.trace Z) s (ellipseScale s t) ≤
+                    Reconstruction.correctionCost D (1 - Rate.p t) (Rate.p t) (16 * Rate.transferCost M) L * ε ^ 2 *
+                        Real.log s *
+                      s ^ Rate.p t
+Reconstruction.filterMassCost_nonneg : ∀ (D : Scalar.Window) {M L : ℝ},
+  0 ≤ M → 0 ≤ L → 0 ≤ Reconstruction.filterMassCost D M L
+@Reconstruction.Rows.deweighted_mass : ∀ {R : ℂ → ℝ → ℂ} {E : Bool → ℂ → ℝ → ℂ} {μ C : ℝ} {f : ℝ → ℝ → ℝ},
+  Reconstruction.Rows R E μ C →
+    ∀ (D : Scalar.Window) (Z : D.Data) {s M L ε : ℝ},
+      2 * Rate.c - Rate.τ ≤ s →
+        0 ≤ M →
+          Rate.Deweighted f (M * ε ^ 2) →
+            Reconstruction.MatchesFilter E (Rate.weighted f) Rate.τ →
+              ‖Z‖ ≤ L * ε ^ 2 →
+                contourMass (Reconstruction.reconstructedBanks E + D.trace Z) s (ellipseScale s Rate.τ) ≤
+                  Reconstruction.filterMassCost D M L * ε ^ 2 * Real.log s * s ^ Rate.p Rate.τ
+@Reconstruction.Rows.deweighted_wave : ∀ {R : ℂ → ℝ → ℂ} {E : Bool → ℂ → ℝ → ℂ} {μ C : ℝ} {f : ℝ → ℝ → ℝ},
+  Reconstruction.Rows R E μ C →
+    ∀ (D : Scalar.Window) (Z : D.Data) {s M L ε : ℝ},
+      2 * Rate.c - Rate.τ ≤ s →
+        0 ≤ M →
+          Rate.Deweighted f (M * ε ^ 2) →
+            Reconstruction.MatchesFilter E (Rate.weighted f) Rate.τ →
+              ‖Z‖ ≤ L * ε ^ 2 →
+                ∀ (n : ℕ),
+                  ‖partialWave (Reconstruction.reconstructedBanks E + D.trace Z) n s‖ ≤
+                    2 * Reconstruction.filterMassCost D M L * ε ^ 2 * Real.log s ^ 2 * s ^ (Rate.p Rate.τ - 1) *
+                      Real.exp (-↑n * Rate.α s Rate.τ)
+@Reconstruction.Family.filtered_mass : ∀ {μ C : ℝ} {f : ℝ → ℝ → ℝ},
+  Reconstruction.Family (Rate.filtered (Rate.weighted f)) (Rate.filteredChart (Rate.weighted f)) μ C →
+    Rate.RegularRows (Rate.weighted f) →
+      ∀ (D : Scalar.Window) (Z : D.Data) {s M L ε : ℝ},
+        2 * Rate.c - Rate.τ ≤ s →
+          0 ≤ M →
+            Rate.Deweighted f (M * ε ^ 2) →
+              ‖Z‖ ≤ L * ε ^ 2 →
+                contourMass (Rate.filteredBanks (Rate.weighted f) + D.trace Z) s (ellipseScale s Rate.τ) ≤
+                  Reconstruction.filterMassCost D M L * ε ^ 2 * Real.log s * s ^ Rate.p Rate.τ
+@Reconstruction.Family.filtered_wave : ∀ {μ C : ℝ} {f : ℝ → ℝ → ℝ},
+  Reconstruction.Family (Rate.filtered (Rate.weighted f)) (Rate.filteredChart (Rate.weighted f)) μ C →
+    Rate.RegularRows (Rate.weighted f) →
+      ∀ (D : Scalar.Window) (Z : D.Data) {s M L ε : ℝ},
+        2 * Rate.c - Rate.τ ≤ s →
+          0 ≤ M →
+            Rate.Deweighted f (M * ε ^ 2) →
+              ‖Z‖ ≤ L * ε ^ 2 →
+                ∀ (n : ℕ),
+                  ‖partialWave (Rate.filteredBanks (Rate.weighted f) + D.trace Z) n s‖ ≤
+                    2 * Reconstruction.filterMassCost D M L * ε ^ 2 * Real.log s ^ 2 * s ^ (Rate.p Rate.τ - 1) *
+                      Real.exp (-↑n * Rate.α s Rate.τ)
+@Reconstruction.Family.filtered_compact : ∀ {μ C : ℝ} {ρ : ℝ → ℝ → ℝ},
+  Reconstruction.Family (Rate.filtered ρ) (Rate.filteredChart ρ) μ C →
+    ∀ (D : Scalar.Window) (Z : D.Data) {s S t K L ε : ℝ},
+      4 < s →
+        s ≤ S →
+          0 < t →
+            t < 4 →
+              0 ≤ K →
+                0 ≤ L →
+                  C ≤ K * ε ^ 2 →
+                    ‖Z‖ ≤ L * ε ^ 2 →
+                      ∀ (n : ℕ),
+                        ‖partialWave (Rate.filteredBanks ρ + D.trace Z) n s‖ ≤
+                          6 * Reconstruction.compactMaximum D μ (4 * K) L S * S / t * ε ^ 2 *
+                            Real.exp (-↑n * Rate.α s t)
+'Froissart.Rate.LightFamily.transferEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.matched_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.filterMassCost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.deweighted_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.deweighted_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Family.filtered_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Family.filtered_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Family.filtered_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+legendreC_ofReal : ∀ (n : ℕ) (x : ℝ), legendreC n ↑x = ↑(legendre n x)
+legendreC_zero : ∀ (z : ℂ), legendreC 0 z = 1
+legendreC_one : ∀ (z : ℂ), legendreC 1 z = z
+legendreC_recurrence : ∀ (n : ℕ) (z : ℂ),
+  (↑n + 2) * legendreC (n + 2) z = (2 * ↑n + 3) * z * legendreC (n + 1) z - (↑n + 1) * legendreC n z
+@one_le_legendre : ∀ {x : ℝ}, 1 ≤ x → ∀ (n : ℕ), 1 ≤ legendre n x
+exists_joukowski_root : ∀ (z : ℂ), ∃ w, w ^ 2 = z ^ 2 - 1 ∧ 1 ≤ ‖z + w‖ ∧ joukowski (z + w) = z
+@norm_legendreC_le_root : ∀ {z w : ℂ}, w ^ 2 = z ^ 2 - 1 → 1 ≤ ‖z + w‖ → ∀ (n : ℕ), ‖legendreC n z‖ ≤ ‖z + w‖ ^ n
+@norm_legendreC_le : ∀ {z : ℂ} {r : ℝ}, 1 ≤ r → ellipseRadius z ≤ r + r⁻¹ → ∀ (n : ℕ), ‖legendreC n z‖ ≤ r ^ n
+@ellipseCost_pos : ∀ {R : ℝ}, 1 < R → 0 < ellipseCost R
+@exists_ellipsePath_of_exterior : ∀ {R : ℝ},
+  1 < R → ∀ {z : ℂ}, R + R⁻¹ ≤ ellipseRadius z → ∃ r ≥ R, ∃ t, ellipsePath r t = z
+@norm_neumannQ_exterior : ∀ {R : ℝ},
+  1 < R → ∀ {z : ℂ}, R + R⁻¹ ≤ ellipseRadius z → ∀ (n : ℕ), ‖neumannQ n z‖ ≤ ellipseCost R * R⁻¹ ^ n
+neumannQ_christoffel : ∀ (n : ℕ) {z w : ℂ},
+  (∀ x ∈ Set.Icc (-1) 1, z ≠ ↑x) →
+    (w - z) * ∑ k ∈ Finset.range (n + 1), (2 * ↑k + 1) * legendreC k w * neumannQ k z =
+      (↑n + 1) * (legendreC (n + 1) w * neumannQ n z - legendreC n w * neumannQ (n + 1) z) - 1
+ellipseRadius_sub_le : ∀ (z w : ℂ), ellipseRadius z - ellipseRadius w ≤ 2 * ‖z - w‖
+@heine_tail_bound : ∀ {r R : ℝ},
+  1 ≤ r →
+    r < R →
+      ∀ {z w : ℂ},
+        R + R⁻¹ ≤ ellipseRadius z →
+          ellipseRadius w ≤ r + r⁻¹ →
+            ∀ (n : ℕ),
+              ‖∑ k ∈ Finset.range (n + 1), (2 * ↑k + 1) * legendreC k w * neumannQ k z - (z - w)⁻¹‖ ≤
+                (↑n + 1) * (ellipseCost R * (r + 1) / ((R + R⁻¹ - (r + r⁻¹)) / 2)) * (r / R) ^ n
+@heine_uniform : ∀ {r R : ℝ},
+  1 ≤ r →
+    r < R →
+      TendstoUniformlyOn (fun N p => ∑ n ∈ Finset.range N, (2 * ↑n + 1) * legendreC n p.1 * neumannQ n p.2)
+        (fun p => (p.2 - p.1)⁻¹) Filter.atTop {p | ellipseRadius p.1 ≤ r + r⁻¹ ∧ R + R⁻¹ ≤ ellipseRadius p.2}
+continuousOn_neumannQ : ∀ (n : ℕ), ContinuousOn (neumannQ n) {z | ∀ x ∈ Set.Icc (-1) 1, z ≠ ↑x}
+@analyticLegendreCoefficient_eq_contour : ∀ {f : ℂ → ℂ} {s : ℝ},
+  1 < s →
+    AnalyticOnNhd ℂ f {z | ellipseRadius z ≤ s + s⁻¹} →
+      ∀ (n : ℕ),
+        analyticLegendreCoefficient f n =
+          (2 * ↑n + 1) / (2 * ↑Real.pi * Complex.I) *
+            ∫ (t : ℝ) in 0..2 * Real.pi, f (ellipsePath s t) * neumannQ n (ellipsePath s t) * deriv (ellipsePath s) t
+@tendstoUniformlyOn_analyticLegendre_expansion : ∀ {f : ℂ → ℂ} {R r : ℝ},
+  1 ≤ r →
+    r < R →
+      AnalyticOnNhd ℂ f {z | ellipseRadius z < R + R⁻¹} →
+        TendstoUniformlyOn (fun N z => ∑ n ∈ Finset.range N, analyticLegendreCoefficient f n * legendreC n z) f
+          Filter.atTop {z | ellipseRadius z ≤ r + r⁻¹}
+@ellipseRadius_ofReal_ge : ∀ {x : ℝ}, 1 ≤ x → ellipseRadius ↑x = 2 * x
+@analyticLegendre_continuation : ∀ {f : ℂ → ℂ} {r R : ℝ},
+  1 ≤ r →
+    r < R →
+      AnalyticOnNhd ℂ f {z | ellipseRadius z < R + R⁻¹} →
+        ∀ (L : ℂ →L[ℝ] ℝ),
+          (∀ (n : ℕ), 0 ≤ L (analyticLegendreCoefficient f n)) →
+            ∀ {x : ℝ}, 1 ≤ x → 2 * x ≤ r + r⁻¹ → L (analyticLegendreCoefficient f 0) ≤ L (f 1) ∧ L (f 1) ≤ L (f ↑x)
+@analyticLegendreCoefficient_trace : ∀ {A : Point → ℂ} {B : Bank → Point → ℂ},
+  HasBankValues A B →
+    ∀ {s : ℝ},
+      4 < s →
+        ∀ {f : ℂ → ℂ},
+          ContinuousOn (fun x => f ↑x) (Set.Icc (-1) 1) →
+            ∀ (L : ℂ →L[ℝ] ℝ),
+              (∀ x ∈ Set.Icc (-1) 1, L (f ↑x) = (upperTrace B s ((s - 4) / 2 * (x - 1))).im) →
+                ∀ (n : ℕ),
+                  L (analyticLegendreCoefficient f n) = 2 * (2 * ↑n + 1) / √((s - 4) / s) * (partialWave B n s).im
+@absorptive_continuation : ∀ {A : Point → ℂ} {B : Bank → Point → ℂ},
+  HasBankValues A B →
+    ∀ {s : ℝ},
+      4 < s →
+        ∀ {f : ℂ → ℂ} {r R : ℝ},
+          1 ≤ r →
+            r < R →
+              AnalyticOnNhd ℂ f {z | ellipseRadius z < R + R⁻¹} →
+                ∀ (L : ℂ →L[ℝ] ℝ),
+                  (∀ x ∈ Set.Icc (-1) 1, L (f ↑x) = (upperTrace B s ((s - 4) / 2 * (x - 1))).im) →
+                    (∀ (n : ℕ), 0 ≤ (partialWave B n s).im) →
+                      ∀ {x : ℝ},
+                        1 ≤ x →
+                          2 * x ≤ r + r⁻¹ →
+                            2 / √((s - 4) / s) * (partialWave B 0 s).im ≤ (upperTrace B s 0).im ∧
+                              (upperTrace B s 0).im ≤ L (f ↑x)
+@ellipse_sum_ellipseScale : ∀ {s τ : ℝ},
+  4 < s → 0 ≤ τ → ellipseScale s τ + (ellipseScale s τ)⁻¹ = 2 * (1 + 2 * τ / (s - 4))
+@absorptive_transfer : ∀ {A : Point → ℂ} {B : Bank → Point → ℂ},
+  HasBankValues A B →
+    ∀ {s T : ℝ},
+      4 < s →
+        ∀ {f : ℂ → ℂ},
+          AnalyticOnNhd ℂ f {z | z.re < T ∧ (4 - ↑s - z).re < T} →
+            ∀ (L : ℂ →L[ℝ] ℝ),
+              (∀ x ∈ Set.Icc (4 - s) 0, L (f ↑x) = (upperTrace B s x).im) →
+                (∀ (n : ℕ), 0 ≤ (partialWave B n s).im) →
+                  ∀ {t : ℝ},
+                    0 ≤ t →
+                      t < T →
+                        2 / √((s - 4) / s) * (partialWave B 0 s).im ≤ (upperTrace B s 0).im ∧
+                          (upperTrace B s 0).im ≤ L (f ↑t)
+@upperTrace_im_continuation : ∀ {A : Point → ℂ} {B : Bank → Point → ℂ},
+  HasBankValues A B →
+    DifferentiableOn ℂ A domain →
+      ∀ {s : ℝ},
+        4 < s →
+          (∀ (n : ℕ), 0 ≤ (partialWave B n s).im) →
+            ∀ {t : ℝ},
+              0 ≤ t →
+                t < 4 →
+                  2 / √((s - 4) / s) * (partialWave B 0 s).im ≤ (upperTrace B s 0).im ∧
+                    (upperTrace B s 0).im ≤ (upperTrace B s t).im
+@admissible_continuation_floor : ∀ {A : Point → ℂ} {B : Bank → Point → ℂ},
+  Admissible A B →
+    ∀ {s : ℝ},
+      4 < s →
+        ∀ {t : ℝ},
+          0 ≤ t →
+            t < 4 →
+              2 / √((s - 4) / s) * ‖partialWave B 0 s‖ ^ 2 ≤ (upperTrace B s 0).im ∧
+                (upperTrace B s 0).im ≤ (upperTrace B s t).im
+'Froissart.legendreC_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.legendreC_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.legendreC_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.legendreC_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.one_le_legendre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.exists_joukowski_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.norm_legendreC_le_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.norm_legendreC_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipseCost_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.exists_ellipsePath_of_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.norm_neumannQ_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.neumannQ_christoffel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipseRadius_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.heine_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.heine_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.continuousOn_neumannQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.analyticLegendreCoefficient_eq_contour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.tendstoUniformlyOn_analyticLegendre_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipseRadius_ofReal_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.analyticLegendre_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.analyticLegendreCoefficient_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.absorptive_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipse_sum_ellipseScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.absorptive_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.upperTrace_im_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.admissible_continuation_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+isOpen_transferStrip : ∀ (s T : ℝ), IsOpen (transferStrip s T)
+isOpen_upperStrip : ∀ (T : ℝ), IsOpen (upperStrip T)
+@domain_subset_delayed : ∀ {T : ℝ}, 4 ≤ T → domain ⊆ delayedDomain T
+upperStrip_subset_delayed : ∀ (T : ℝ), upperStrip T ⊆ delayedDomain T
+structure Froissart.UpperExtension (T : ℝ) (A G : Point → ℂ) : Prop
+number of parameters: 3
+fields:
+  Froissart.UpperExtension.holomorphic : DifferentiableOn ℂ G (upperStrip T)
+  Froissart.UpperExtension.agree : ∀ p ∈ domain, p ∈ upperStrip T → G p = A p
+constructor:
+  Froissart.UpperExtension.mk {T : ℝ} {A G : Point → ℂ} (holomorphic : DifferentiableOn ℂ G (upperStrip T))
+    (agree : ∀ p ∈ domain, p ∈ upperStrip T → G p = A p) : UpperExtension T A G
+@UpperExtension.of_delayed : ∀ {A G : Point → ℂ} {T : ℝ},
+  DifferentiableOn ℂ G (delayedDomain T) → (∀ p ∈ domain, G p = A p) → UpperExtension T A G
+@UpperExtension.of_same : ∀ {A : Point → ℂ} {T : ℝ}, DifferentiableOn ℂ A (delayedDomain T) → UpperExtension T A A
+@mem_closure_approachSet_above : ∀ {p q : Point} {b : Bank},
+  0 < q.1.im → (∀ (j : Channel), OnCut (coordinate j p) → OnSide (b j) (coordinate j q)) → q ∈ closure (approachSet b p)
+@UpperExtension.closure_limit : ∀ {A G : Point → ℂ} {B : Bank → Point → ℂ} {T : ℝ},
+  UpperExtension T A G →
+    HasBankValues A B →
+      ∀ (b : Bank) {p : Point},
+        p ∉ domain → Filter.Tendsto G (nhdsWithin p (upperStrip T ∩ closure (approachSet b p))) (nhds (B b p))
+UpperExtension.raisedEnergy_re : ∀ (s η : ℝ), (UpperExtension.raisedEnergy s η).re = s
+UpperExtension.raisedEnergy_im : ∀ (s η : ℝ), (UpperExtension.raisedEnergy s η).im = η
+@UpperExtension.raised_mem : ∀ {T s : ℝ} {z : ℂ} {η : ℝ},
+  0 < η → z ∈ transferStrip s T → (UpperExtension.raisedEnergy s η, z) ∈ upperStrip T
+@UpperExtension.bank_eq : ∀ {A G : Point → ℂ} {B : Bank → Point → ℂ} {T s : ℝ} {z : ℂ},
+  UpperExtension T A G →
+    HasBankValues A B →
+      4 ≤ s →
+        z ∈ transferStrip s T → ∀ {b : Bank}, b Channel.s = true → bankSlice B b s z = bankSlice B (fun x => true) s z
+@UpperExtension.limit : ∀ {A G : Point → ℂ} {B : Bank → Point → ℂ} {T s : ℝ} {z : ℂ},
+  UpperExtension T A G →
+    HasBankValues A B →
+      4 ≤ s →
+        z ∈ transferStrip s T →
+          Filter.Tendsto G (nhdsWithin (↑s, z) (upperStrip T)) (nhds (bankSlice B (fun x => true) s z))
+@UpperExtension.local_bound : ∀ {A G : Point → ℂ} {B : Bank → Point → ℂ} {T s : ℝ} {z : ℂ},
+  UpperExtension T A G →
+    HasBankValues A B →
+      4 ≤ s →
+        z ∈ transferStrip s T →
+          ∃ δ > 0, ∀ q ∈ upperStrip T, dist q (↑s, z) < δ → ‖G q‖ ≤ ‖bankSlice B (fun x => true) s z‖ + 1
+@UpperExtension.joint : ∀ {A G : Point → ℂ} {B : Bank → Point → ℂ} {T s : ℝ} {z : ℂ},
+  UpperExtension T A G →
+    HasBankValues A B →
+      4 ≤ s →
+        z ∈ transferStrip s T →
+          Filter.Tendsto (fun p => G (UpperExtension.raisedEnergy s p.1, p.2)) (nhdsWithin 0 (Set.Ioi 0) ×ˢ nhds z)
+            (nhds (bankSlice B (fun x => true) s z))
+@UpperExtension.pointwise : ∀ {A G : Point → ℂ} {B : Bank → Point → ℂ} {T s : ℝ} {z : ℂ},
+  UpperExtension T A G →
+    HasBankValues A B →
+      4 ≤ s →
+        z ∈ transferStrip s T →
+          Filter.Tendsto (fun η => G (UpperExtension.raisedEnergy s η, z)) (nhdsWithin 0 (Set.Ioi 0))
+            (nhds (bankSlice B (fun x => true) s z))
+@UpperExtension.locally_uniform : ∀ {A G : Point → ℂ} {B : Bank → Point → ℂ} {T s : ℝ},
+  UpperExtension T A G →
+    HasBankValues A B →
+      4 ≤ s →
+        TendstoLocallyUniformlyOn (fun η w => G (UpperExtension.raisedEnergy s η, w)) (bankSlice B (fun x => true) s)
+          (nhdsWithin 0 (Set.Ioi 0)) (transferStrip s T)
+@UpperExtension.analytic : ∀ {A G : Point → ℂ} {B : Bank → Point → ℂ} {T s : ℝ},
+  UpperExtension T A G → HasBankValues A B → 4 ≤ s → AnalyticOnNhd ℂ (bankSlice B (fun x => true) s) (transferStrip s T)
+@UpperExtension.compact_bound : ∀ {A G : Point → ℂ} {B : Bank → Point → ℂ} {T s : ℝ},
+  UpperExtension T A G →
+    HasBankValues A B →
+      4 ≤ s →
+        ∀ {K : Set ℂ},
+          IsCompact K →
+            K ⊆ transferStrip s T →
+              ∃ M, 0 ≤ M ∧ ∀ᶠ (η : ℝ) in nhdsWithin 0 (Set.Ioi 0), ∀ w ∈ K, ‖G (UpperExtension.raisedEnergy s η, w)‖ ≤ M
+'Froissart.isOpen_transferStrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.isOpen_upperStrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.domain_subset_delayed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.upperStrip_subset_delayed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.UpperExtension.of_delayed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.UpperExtension.of_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.mem_closure_approachSet_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.UpperExtension.closure_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.UpperExtension.raisedEnergy_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.UpperExtension.raisedEnergy_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.UpperExtension.raised_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.UpperExtension.bank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.UpperExtension.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.UpperExtension.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.UpperExtension.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.UpperExtension.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.UpperExtension.locally_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.UpperExtension.analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.UpperExtension.compact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@bank_star_real : ∀ {A : Point → ℂ} {B : Bank → Point → ℂ} {s : ℝ},
+  HasBankValues A B →
+    (∀ p ∈ domain, A (star p.1, star p.2) = star (A p)) →
+      4 ≤ s → ∀ (t : ℝ) (b : Bank), star (B b (↑s, ↑t)) = B (fun j => !b j) (↑s, ↑t)
+@bank_swap_st : ∀ {A : Point → ℂ} {B : Bank → Point → ℂ},
+  HasBankValues A B →
+    (∀ p ∈ domain, A p = A (p.2, p.1)) →
+      ∀ {p : Point}, p ∉ domain → ∀ (a b c : Bool), B (bankSigns a b c) p = B (bankSigns b a c) (p.2, p.1)
+@UpperExtension.lower_eq : ∀ {A G : Point → ℂ} {B : Bank → Point → ℂ} {T s t : ℝ},
+  UpperExtension T A G →
+    HasBankValues A B →
+      (∀ p ∈ domain, A (star p.1, star p.2) = star (A p)) →
+        4 ≤ s → ↑t ∈ transferStrip s T → ∀ {b : Bank}, b Channel.s = false → B b (↑s, ↑t) = star (upperTrace B s t)
+@UpperExtension.crossed_tJump : ∀ {A G : Point → ℂ} {B : Bank → Point → ℂ} {T s t : ℝ},
+  UpperExtension T A G →
+    HasBankValues A B →
+      (∀ p ∈ domain, A (star p.1, star p.2) = star (A p)) →
+        (∀ p ∈ domain, A p = A (p.2, p.1)) →
+          4 ≤ s → ↑t ∈ transferStrip s T → ∀ (a c : Bool), tJump B a c (↑t, ↑s) = 2 * Complex.I * ↑(upperTrace B s t).im
+@UpperExtension.stJump_zero : ∀ {A G : Point → ℂ} {B : Bank → Point → ℂ} {T s t : ℝ},
+  UpperExtension T A G →
+    HasBankValues A B →
+      (∀ p ∈ domain, A (star p.1, star p.2) = star (A p)) →
+        (∀ p ∈ domain, A p = A (p.2, p.1)) → 4 ≤ s → ↑t ∈ transferStrip s T → ∀ (c : Bool), stJump B c (↑t, ↑s) = 0
+@UpperExtension.forward_le : ∀ {A G : Point → ℂ} {B : Bank → Point → ℂ} {T s t : ℝ},
+  UpperExtension T A G →
+    HasBankValues A B →
+      4 < s →
+        (∀ (n : ℕ), 0 ≤ (partialWave B n s).im) →
+          0 ≤ t →
+            t < T →
+              2 / √((s - 4) / s) * (partialWave B 0 s).im ≤ (upperTrace B s 0).im ∧
+                (upperTrace B s 0).im ≤ (upperTrace B s t).im
+@UpperExtension.light_strip : ∀ {A G : Point → ℂ} {B : Bank → Point → ℂ} {T s t : ℝ},
+  UpperExtension T A G →
+    HasBankValues A B →
+      (∀ p ∈ domain, A (star p.1, star p.2) = star (A p)) →
+        (∀ p ∈ domain, A p = A (p.2, p.1)) →
+          16 < T →
+            4 < s →
+              (∀ (n : ℕ), 0 ≤ (partialWave B n s).im) →
+                t ∈ Set.Icc 4 16 →
+                  ∀ (a c : Bool),
+                    have q := tJump B a c (↑t, ↑s) / (2 * Complex.I);
+                    q.im = 0 ∧ (upperTrace B s 0).im ≤ q.re
+'Froissart.bank_star_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.bank_swap_st' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.UpperExtension.lower_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.UpperExtension.crossed_tJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.UpperExtension.stJump_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.UpperExtension.forward_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.UpperExtension.light_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Model.Input.im_transfer : ∀ {ρ : ℝ → ℝ → ℝ} {μ C s : ℝ},
+  Model.Input ρ μ C →
+    ∀ (Z : Scalar.Window.standard.Data),
+      s ∈ Set.Ioc (35 / 2) 20 →
+        ∀ {t : ℝ},
+          4 < t →
+            2 * Complex.I * ↑(transferJump (Model.trace ρ Z) s t).im =
+              Reconstruction.transferJump (Rate.filteredChart ρ) s t
+@Model.Input.im_transfer_bound : ∀ {ρ : ℝ → ℝ → ℝ} {μ C s : ℝ},
+  Model.Input ρ μ C →
+    ∀ (Z : Scalar.Window.standard.Data),
+      s ∈ Set.Ioc (35 / 2) 20 → ∀ {t : ℝ}, 4 < t → |(transferJump (Model.trace ρ Z) s t).im| ≤ C * t ^ (2 - μ)
+@Model.Input.im_transfer_light : ∀ {ρ : ℝ → ℝ → ℝ} {μ C s : ℝ},
+  Model.Input ρ μ C →
+    ∀ (Z : Scalar.Window.standard.Data),
+      s ∈ Set.Ioc (35 / 2) 20 → ∀ {t : ℝ}, t ∈ Set.Ioc 4 18 → (transferJump (Model.trace ρ Z) s t).im = 0
+@Model.Input.high_nonneg : ∀ {ρ : ℝ → ℝ → ℝ} {μ C s : ℝ} {n : ℕ},
+  Model.Input ρ μ C → ∀ (Z : Scalar.Window.standard.Data), 20 < s → Even n → 0 ≤ (partialWave (Model.trace ρ Z) n s).im
+@Model.Input.signed : ∀ {ρ : ℝ → ℝ → ℝ} {μ C s : ℝ} {n : ℕ},
+  Model.Input ρ μ C →
+    ∀ (Z : Scalar.Window.standard.Data),
+      s ∈ Set.Ioc (35 / 2) 22 →
+        Even n →
+          2 ≤ n → -(signedConstant (2 - μ) C * Real.exp (-↑n * Rate.α s 18)) ≤ (partialWave (Model.trace ρ Z) n s).im
+@Model.Input.contour : ∀ {ρ : ℝ → ℝ → ℝ} {μ C S s ε M L : ℝ},
+  Model.Input ρ μ C →
+    ∀ {Z : Scalar.Window.standard.Data},
+      C ≤ M * ε ^ 2 →
+        ‖Z‖ ≤ L * ε ^ 2 →
+          4 < s →
+            s ≤ S →
+              ∀ {τ : ℝ},
+                0 < τ →
+                  τ < 4 →
+                    OnContour (Model.trace ρ Z) ε s τ
+                      (Reconstruction.compactMaximum Scalar.Window.standard μ (4 * M) L S)
+structure Froissart.Model.Controlled (f : ℝ → ℝ → ℝ) (Z : Scalar.Window.standard.Data) (M L ε : ℝ) : Prop
+number of parameters: 5
+fields:
+  Froissart.Model.Controlled.spatial : Rate.Spatial f (M * ε ^ 2)
+  Froissart.Model.Controlled.delay : Rate.DelayedRows (Rate.weighted f) (144 / 7)
+  Froissart.Model.Controlled.positive : ∀ (y : ℝ), 20 < y → ∀ x ∈ Set.Icc 4 18, 0 ≤ Rate.weighted f y x
+  Froissart.Model.Controlled.norm : ‖Z‖ ≤ L * ε ^ 2
+constructor:
+  Froissart.Model.Controlled.mk {f : ℝ → ℝ → ℝ} {Z : Scalar.Window.standard.Data} {M L ε : ℝ}
+    (spatial : Rate.Spatial f (M * ε ^ 2)) (delay : Rate.DelayedRows (Rate.weighted f) (144 / 7))
+    (positive : ∀ (y : ℝ), 20 < y → ∀ x ∈ Set.Icc 4 18, 0 ≤ Rate.weighted f y x) (norm : ‖Z‖ ≤ L * ε ^ 2) :
+    Model.Controlled f Z M L ε
+@Model.budget_nonneg : ∀ {M L : ℝ}, 0 ≤ M → 0 ≤ L → ∀ (S : ℝ), 0 ≤ Model.budget M L S
+@Model.Controlled.input : ∀ {f : ℝ → ℝ → ℝ} {Z : Scalar.Window.standard.Data} {M L ε : ℝ},
+  Model.Controlled f Z M L ε → Model.Input (Rate.weighted f) Model.ν (Rate.chartCost (M * ε ^ 2))
+@Model.Controlled.contour : ∀ {f : ℝ → ℝ → ℝ} {Z : Scalar.Window.standard.Data} {s S M L ε : ℝ},
+  Model.Controlled f Z M L ε →
+    4 < s → s ≤ S → ∀ {τ : ℝ}, 0 < τ → τ < 4 → OnContour (Model.trace (Rate.weighted f) Z) ε s τ (Model.budget M L S)
+@Model.Controlled.mass : ∀ {f : ℝ → ℝ → ℝ} {Z : Scalar.Window.standard.Data} {s M L ε : ℝ},
+  Model.Controlled f Z M L ε →
+    0 ≤ M →
+      2 * Rate.c - Rate.τ ≤ s →
+        contourMass (Model.trace (Rate.weighted f) Z) s (ellipseScale s Rate.τ) ≤
+          Reconstruction.filterMassCost Scalar.Window.standard M L * ε ^ 2 * Real.log s ^ 1 * s ^ Rate.p Rate.τ
+@Model.Controlled.bound : ∀ {f : ℝ → ℝ → ℝ} {Z : Scalar.Window.standard.Data} {S M L ε : ℝ},
+  Model.Controlled f Z M L ε →
+    ∀ (b : Bank) (p : Point),
+      1 ≤ S →
+        (∀ (j : Channel), ‖coordinate j p‖ ≤ S) → ‖Model.trace (Rate.weighted f) Z b p‖ ≤ Model.budget M L S * ε ^ 2
+@Model.Controlled.physical : ∀ {f : ℝ → ℝ → ℝ} {Z : Scalar.Window.standard.Data} {s t M L ε : ℝ},
+  Model.Controlled f Z M L ε →
+    s ∈ Set.Icc 4 5 →
+      t ∈ Set.Icc (4 - s) 0 → ‖upperTrace (Model.trace (Rate.weighted f) Z) s t‖ ≤ Model.budget M L 5 * ε ^ 2
+@Model.Controlled.double : ∀ {f : ℝ → ℝ → ℝ} {Z : Scalar.Window.standard.Data} {s t M L ε : ℝ},
+  Model.Controlled f Z M L ε →
+    t ∈ Set.Icc 4 17 →
+      s ∈ Set.Icc (35 / 2) 20 → ‖transferJump (Model.trace (Rate.weighted f) Z) t s‖ ≤ Model.budget M L 33 * ε ^ 2
+@Model.signedCost_nonneg : ∀ {M L : ℝ}, 0 ≤ M → 0 ≤ L → 0 ≤ Model.signedCost M L
+@Model.Controlled.signed : ∀ {f : ℝ → ℝ → ℝ} {Z : Scalar.Window.standard.Data} {s M L ε : ℝ},
+  Model.Controlled f Z M L ε →
+    0 ≤ M →
+      0 ≤ L →
+        s ∈ Set.Ioc (35 / 2) 22 →
+          ∀ (n : ℕ),
+            Even n →
+              -(Model.signedCost M L * ε ^ 2 * Real.exp (-↑n * Rate.α s 18)) ≤
+                (partialWave (Model.trace (Rate.weighted f) Z) n s).im
+'Froissart.Model.Input.im_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.Input.im_transfer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.Input.im_transfer_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.Input.high_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.Input.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.Input.contour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.budget_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.Controlled.input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.Controlled.contour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.Controlled.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.Controlled.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.Controlled.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.Controlled.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.signedCost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.Controlled.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SeedInput.wave_nonneg : ∀ {A : Point → ℂ} {B : Trace} {p K s : ℝ},
+  SeedInput B K → Amplitude p A B → 4 < s → ∀ (n : ℕ), 0 ≤ (partialWave B n s).im
+@continuousOn_jump_left : ∀ {A : Point → ℂ} {B : Trace},
+  HasBankValues A B → ∀ (s : ℝ), ContinuousOn (fun x => transferJump B x s) (Set.Ici 4)
+@SeedInput.feedback : ∀ {A H : Point → ℂ} {B : Trace} {p K s x : ℝ},
+  SeedInput B K →
+    Amplitude p A B →
+      UpperExtension 17 A H →
+        4 < s →
+          x ∈ Set.Icc 4 17 →
+            (transferJump B x s).im = 0 ∧
+              (upperTrace B s 0).im ≤ (transferJump B x s).re ∧
+                2 / √((s - 4) / s) * (partialWave B 0 s).im ≤ (upperTrace B s 0).im
+@SeedInput.feedback_nonneg : ∀ {A H : Point → ℂ} {B : Trace} {p K s x : ℝ},
+  SeedInput B K → Amplitude p A B → UpperExtension 17 A H → 4 < s → x ∈ Set.Icc 4 17 → 0 ≤ (transferJump B x s).re
+@SeedInput.compact_forward : ∀ {A H : Point → ℂ} {B : Trace} {p K : ℝ},
+  SeedInput B K →
+    Amplitude p A B →
+      UpperExtension 17 A H →
+        (∀ (s : ℝ), 17 < s → 0 < (partialWave B 0 s).im) →
+          ∃ m, 0 < m ∧ ∀ s ∈ Set.Icc (35 / 2) 20, ∀ x ∈ Set.Icc 4 17, m ≤ (transferJump B x s).re
+@Model.Input.low_sign : ∀ {s x : ℝ} {ρ : ℝ → ℝ → ℝ} {μ C : ℝ},
+  Model.Input ρ μ C →
+    ∀ (Z : Scalar.Window.standard.Data),
+      s ∈ Set.Ioc 4 (35 / 2) →
+        x ∈ Set.Icc 4 17 → 0 ≤ (partialWave (Model.trace ρ Z) 0 s).im → 0 ≤ (transferJump (Model.trace ρ Z) x s).re
+@Model.Input.no_double : ∀ {s x : ℝ} {ρ : ℝ → ℝ → ℝ} {μ C : ℝ},
+  Model.Input ρ μ C →
+    ∀ (Z : Scalar.Window.standard.Data),
+      s ∈ Set.Ioc 4 20 → x ∈ Set.Ioc 4 17 → (transferJump (Model.trace ρ Z) x s).im = 0
+@Model.scalar_im_of_defect : ∀ {A : Point → ℂ} {B : Trace} {p s ε : ℝ} {ρ : ℝ → ℝ → ℝ} {μ C : ℝ}
+  {Z : Scalar.Window.standard.Data},
+  Model.Input ρ μ C →
+    Amplitude p A B →
+      4 < s →
+        (partialWave (ε • B + Model.trace ρ Z) 0 s).im - ‖partialWave (ε • B + Model.trace ρ Z) 0 s‖ ^ 2 =
+            ε * (partialWave B 0 s).im →
+          0 ≤ (partialWave (Model.trace ρ Z) 0 s).im
+@Model.high_jump : ∀ {s : ℝ} {f : ℝ → ℝ → ℝ} (Z : Scalar.Window.standard.Data),
+  20 < s →
+    ∀ (x : ℝ),
+      transferJump (Model.trace (Rate.weighted f) Z) x s = transferJump (Rate.filteredBanks (Rate.weighted f)) x s
+@Model.high_forward : ∀ {A H : Point → ℂ} {B : Trace} {K ε s x : ℝ} {f : ℝ → ℝ → ℝ},
+  Amplitude Model.order A B →
+    SeedInput B K →
+      UpperExtension 17 A H →
+        0 ≤ ε →
+          Model.UpperSigns f →
+            ∀ (Z : Scalar.Window.standard.Data),
+              20 < s →
+                x ∈ Set.Icc 4 17 →
+                  ε * (upperTrace B s 0).im ≤ (transferJump (ε • B + Model.trace (Rate.weighted f) Z) x s).re
+@Model.Controlled.phase : ∀ {A H : Point → ℂ} {B : Trace} {K ε M L m x : ℝ} {Z : Scalar.Window.standard.Data}
+  {f : ℝ → ℝ → ℝ},
+  Model.Controlled f Z M L ε →
+    Amplitude Model.order A B →
+      SeedInput B K →
+        UpperExtension 17 A H →
+          0 ≤ ε →
+            Model.budget M L 33 * ε ≤ m →
+              (∀ s ∈ Set.Icc (35 / 2) 20, ∀ x ∈ Set.Icc 4 17, m ≤ (transferJump B x s).re) →
+                Model.UpperSigns f →
+                  (∀ t ∈ Set.Ioc 4 (35 / 2),
+                      (partialWave (ε • B + Model.trace (Rate.weighted f) Z) 0 t).im -
+                          ‖partialWave (ε • B + Model.trace (Rate.weighted f) Z) 0 t‖ ^ 2 =
+                        ε * (partialWave B 0 t).im) →
+                    x ∈ Set.Ioc 4 17 → Quadrant (transferJump (ε • B + Model.trace (Rate.weighted f) Z) x)
+@Model.phase_interval : ∀ {A H : Point → ℂ} {B : Trace} {K : ℝ},
+  Amplitude Model.order A B →
+    SeedInput B K →
+      UpperExtension 17 A H →
+        (∀ (s : ℝ), 17 < s → 0 < (partialWave B 0 s).im) →
+          ∀ (M L : ℝ),
+            ∃ R,
+              0 < R ∧
+                ∀ ε ∈ Set.Ioc 0 R,
+                  ∀ (f : ℝ → ℝ → ℝ) (Z : Scalar.Window.standard.Data),
+                    Model.Controlled f Z M L ε →
+                      Model.UpperSigns f →
+                        (∀ t ∈ Set.Ioc 4 (35 / 2),
+                            (partialWave (ε • B + Model.trace (Rate.weighted f) Z) 0 t).im -
+                                ‖partialWave (ε • B + Model.trace (Rate.weighted f) Z) 0 t‖ ^ 2 =
+                              ε * (partialWave B 0 t).im) →
+                          ∀ x ∈ Set.Ioc 4 17, Quadrant (transferJump (ε • B + Model.trace (Rate.weighted f) Z) x)
+@Profile.upperSigns : ∀ {q : Profile.State} {M K D : ℝ},
+  q ∈ Profile.cone → ‖q‖ ≤ M → Rate.MaskBound K → 0 ≤ D → Model.UpperSigns (Profile.data M (Rate.bufferSize K D) q)
+'Froissart.SeedInput.wave_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.continuousOn_jump_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedInput.feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedInput.feedback_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedInput.compact_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.Input.low_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.Input.no_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.scalar_im_of_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.high_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.high_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.Controlled.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.phase_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.upperSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Froissart.Model.Seed (A H : Point → ℂ) (B : Trace) (K c q : ℝ) : Prop
+number of parameters: 6
+fields:
+  Froissart.Model.Seed.amplitude : Amplitude Model.order A B
+  Froissart.Model.Seed.extension : UpperExtension 17 A H
+  Froissart.Model.Seed.input : SeedInput B K
+  Froissart.Model.Seed.threshold : 0 < (upperTrace B 4 0).re
+  Froissart.Model.Seed.strict : ∀ (s : ℝ), 17 < s → ∀ (n : ℕ), Even n → 0 < (partialWave B n s).im
+  Froissart.Model.Seed.early : ∀ s ∈ Set.Icc (35 / 2) 22,
+      ∀ (n : ℕ), Even n → q * Real.exp (-↑n * Rate.α s (171 / 10)) ≤ (partialWave B n s).im
+  Froissart.Model.Seed.positive : 0 < q
+  Froissart.Model.Seed.coefficient : 0 < c
+  Froissart.Model.Seed.optical : Filter.Tendsto (fun s => crossSection B s / Real.log s ^ 2) Filter.atTop (nhds c)
+constructor:
+  Froissart.Model.Seed.mk {A H : Point → ℂ} {B : Trace} {K c q : ℝ} (amplitude : Amplitude Model.order A B)
+    (extension : UpperExtension 17 A H) (input : SeedInput B K) (threshold : 0 < (upperTrace B 4 0).re)
+    (strict : ∀ (s : ℝ), 17 < s → ∀ (n : ℕ), Even n → 0 < (partialWave B n s).im)
+    (early :
+      ∀ s ∈ Set.Icc (35 / 2) 22, ∀ (n : ℕ), Even n → q * Real.exp (-↑n * Rate.α s (171 / 10)) ≤ (partialWave B n s).im)
+    (positive : 0 < q) (coefficient : 0 < c)
+    (optical : Filter.Tendsto (fun s => crossSection B s / Real.log s ^ 2) Filter.atTop (nhds c)) :
+    Model.Seed A H B K c q
+structure Froissart.Model.Equations (B : Trace) (M L ε : ℝ) (f : ℝ → ℝ → ℝ) (Z : Scalar.Window.standard.Data) : Prop
+number of parameters: 6
+fields:
+  Froissart.Model.Equations.control : Model.Controlled f Z M L ε
+  Froissart.Model.Equations.high : Model.UpperSigns f
+  Froissart.Model.Equations.fixed : Model.Fixed B (Rate.weighted f) Z ε
+  Froissart.Model.Equations.scalar : ∀ s ∈ Set.Ioc 4 (35 / 2),
+      (partialWave (ε • B + Model.trace (Rate.weighted f) Z) 0 s).im -
+          ‖partialWave (ε • B + Model.trace (Rate.weighted f) Z) 0 s‖ ^ 2 =
+        ε * (partialWave B 0 s).im
+constructor:
+  Froissart.Model.Equations.mk {B : Trace} {M L ε : ℝ} {f : ℝ → ℝ → ℝ} {Z : Scalar.Window.standard.Data}
+    (control : Model.Controlled f Z M L ε) (high : Model.UpperSigns f) (fixed : Model.Fixed B (Rate.weighted f) Z ε)
+    (scalar :
+      ∀ s ∈ Set.Ioc 4 (35 / 2),
+        (partialWave (ε • B + Model.trace (Rate.weighted f) Z) 0 s).im -
+            ‖partialWave (ε • B + Model.trace (Rate.weighted f) Z) 0 s‖ ^ 2 =
+          ε * (partialWave B 0 s).im) :
+    Model.Equations B M L ε f Z
+@Model.Equations.coupled : ∀ {A H : Point → ℂ} {B : Trace} {K c q M L ε : ℝ} {f : ℝ → ℝ → ℝ}
+  {Z : Scalar.Window.standard.Data},
+  Model.Seed A H B K c q →
+    Model.Equations B M L ε f Z →
+      Coupled Model.order ε 7 B (Model.field (Rate.weighted f) Z) (Model.trace (Rate.weighted f) Z)
+@Model.Equations.scalar_elastic : ∀ {A H : Point → ℂ} {B : Trace} {K c q M L ε s : ℝ} {f : ℝ → ℝ → ℝ}
+  {Z : Scalar.Window.standard.Data},
+  Model.Seed A H B K c q →
+    Model.Equations B M L ε f Z →
+      s ∈ Set.Ioc 4 5 →
+        (partialWave (ε • B + Model.trace (Rate.weighted f) Z) 0 s).im =
+          ‖partialWave (ε • B + Model.trace (Rate.weighted f) Z) 0 s‖ ^ 2
+@Model.small_interval : ∀ {R : ℝ}, 0 < R → ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0), ε ∈ Set.Ioc 0 R
+@Model.Seed.early_band : ∀ {A H : Point → ℂ} {B : Trace} {K c q M L R : ℝ} {ρ : ℝ → ℝ → ℝ → ℝ}
+  {D : ℝ → Scalar.Window.standard.Data},
+  Model.Seed A H B K c q →
+    0 < R →
+      0 ≤ M →
+        0 ≤ L → (∀ ε ∈ Set.Ioc 0 R, Model.Equations B M L ε (ρ ε) (D ε)) → Nonempty (Early B (Model.correction ρ D))
+@Model.Seed.late_band : ∀ {A H : Point → ℂ} {B : Trace} {K c q M L R : ℝ} {ρ : ℝ → ℝ → ℝ → ℝ}
+  {D : ℝ → Scalar.Window.standard.Data},
+  Model.Seed A H B K c q →
+    0 < R →
+      0 ≤ M →
+        0 ≤ L → (∀ ε ∈ Set.Ioc 0 R, Model.Equations B M L ε (ρ ε) (D ε)) → Nonempty (Late B (Model.correction ρ D))
+@Model.exists_of_spectra : ∀ {A H : Point → ℂ} {B : Trace} {K c q M L R : ℝ},
+  Model.Seed A H B K c q →
+    0 < R →
+      0 ≤ M →
+        0 ≤ L →
+          (∀ ε ∈ Set.Ioc 0 R, ∃ f Z, Model.Equations B M L ε f Z) →
+            ∃ A B,
+              Admissible A B ∧
+                ∃ cLower cUpper s₀,
+                  0 < cLower ∧
+                    cLower ≤ cUpper ∧
+                      16 < s₀ ∧
+                        ∀ s ≥ s₀,
+                          cLower ≤ crossSection B s / Real.log s ^ 2 ∧ crossSection B s / Real.log s ^ 2 ≤ cUpper
+'Froissart.Model.Equations.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.Equations.scalar_elastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.small_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.Seed.early_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.Seed.late_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.exists_of_spectra' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Froissart.Model.Trial (B : Trace) (Q : Profile.Kernel) (U : Scalar.Window.standard.Data →L[ℝ] Profile.Input)
+  (r J L ε : ℝ) : Type
+number of parameters: 7
+fields:
+  Froissart.Model.Trial.e : Scalar.Window.standard.Data
+  Froissart.Model.Trial.b : Profile.State → Scalar.Window.standard.Data
+  Froissart.Model.Trial.d : Profile.State → Scalar.Window.standard.Data
+  Froissart.Model.Trial.base : Profile.State → Profile.Input
+  Froissart.Model.Trial.e_bound : ‖self.e‖ ≤ L * ε
+  Froissart.Model.Trial.b_bound : ∀ q ∈ Scalar.Coupled.region Q r ε Profile.cone,
+      ‖self.b q - Scalar.Window.standard.T (self.d q)‖ ≤ L * ε
+  Froissart.Model.Trial.d_bound : ∀ q ∈ Scalar.Coupled.region Q r ε Profile.cone, ‖self.d q‖ ≤ L * ε ^ 2
+  Froissart.Model.Trial.base_bound : ∀ q ∈ Scalar.Coupled.region Q r ε Profile.cone, ‖self.base q‖ ≤ r * ε + L * ε ^ 2
+  Froissart.Model.Trial.lip : ∀ q ∈ Scalar.Coupled.region Q r ε Profile.cone,
+      ∀ q' ∈ Scalar.Coupled.region Q r ε Profile.cone,
+        ‖self.b q - self.b q'‖ ≤ L * ‖q - q'‖ ∧
+          ‖self.d q - self.d q'‖ ≤ L * ‖q - q'‖ ∧ ‖self.base q - self.base q'‖ ≤ L * ‖q - q'‖
+  Froissart.Model.Trial.wave : ∀ q ∈ Scalar.Coupled.region Q r ε Profile.cone,
+      Scalar.Window.standard.Background (ε • B + Rate.filteredBanks (Model.σ Q r J ε q)) (self.b q) (self.d q) self.e
+  Froissart.Model.Trial.seed : ∀ (s : ↑(Scalar.Band Scalar.Window.standard.H)),
+      Scalar.phaseSq ↑s * BoundedHolder.value self.e s = ε * (partialWave B 0 ↑s).im
+  Froissart.Model.Trial.identifies : ∀ q ∈ Scalar.Coupled.region Q r ε Profile.cone,
+      ∀ (Z : Scalar.Window.standard.Data),
+        Profile.Identifies (self.base q + U Z) (ε • B + Model.trace (Model.σ Q r J ε q) Z)
+constructor:
+  Froissart.Model.Trial.mk {B : Trace} {Q : Profile.Kernel} {U : Scalar.Window.standard.Data →L[ℝ] Profile.Input}
+    {r J L ε : ℝ} (e : Scalar.Window.standard.Data) (b d : Profile.State → Scalar.Window.standard.Data)
+    (base : Profile.State → Profile.Input) (e_bound : ‖e‖ ≤ L * ε)
+    (b_bound : ∀ q ∈ Scalar.Coupled.region Q r ε Profile.cone, ‖b q - Scalar.Window.standard.T (d q)‖ ≤ L * ε)
+    (d_bound : ∀ q ∈ Scalar.Coupled.region Q r ε Profile.cone, ‖d q‖ ≤ L * ε ^ 2)
+    (base_bound : ∀ q ∈ Scalar.Coupled.region Q r ε Profile.cone, ‖base q‖ ≤ r * ε + L * ε ^ 2)
+    (lip :
+      ∀ q ∈ Scalar.Coupled.region Q r ε Profile.cone,
+        ∀ q' ∈ Scalar.Coupled.region Q r ε Profile.cone,
+          ‖b q - b q'‖ ≤ L * ‖q - q'‖ ∧ ‖d q - d q'‖ ≤ L * ‖q - q'‖ ∧ ‖base q - base q'‖ ≤ L * ‖q - q'‖)
+    (wave :
+      ∀ q ∈ Scalar.Coupled.region Q r ε Profile.cone,
+        Scalar.Window.standard.Background (ε • B + Rate.filteredBanks (Model.σ Q r J ε q)) (b q) (d q) e)
+    (seed :
+      ∀ (s : ↑(Scalar.Band Scalar.Window.standard.H)),
+        Scalar.phaseSq ↑s * BoundedHolder.value e s = ε * (partialWave B 0 ↑s).im)
+    (identifies :
+      ∀ q ∈ Scalar.Coupled.region Q r ε Profile.cone,
+        ∀ (Z : Scalar.Window.standard.Data),
+          Profile.Identifies (base q + U Z) (ε • B + Model.trace (Model.σ Q r J ε q) Z)) :
+    Model.Trial B Q U r J L ε
+@Model.liftSize_nonneg : ∀ {L : ℝ}, 0 < L → 0 ≤ Model.liftSize L
+@Model.coreSize_nonneg : ∀ {J : ℝ} (Q : Profile.Kernel) (r : ℝ), Rate.MaskBound J → 0 ≤ Model.coreSize Q r J
+@Model.Trial.control : ∀ {B : Trace} {J r L ε : ℝ} {Q : Profile.Kernel}
+  {U : Scalar.Window.standard.Data →L[ℝ] Profile.Input} {q : Profile.State} {Z : Scalar.Window.standard.Data}
+  (h : Model.Trial B Q U r J L ε),
+  Rate.MaskBound J →
+    q ∈ Scalar.Coupled.region Q r ε Profile.cone →
+      Scalar.Coupled.SmallLift Scalar.Window.standard.T Model.W (h.b q) (h.d q) h.e (L * ε) Z →
+        Model.Controlled (Model.profile Q r J ε q) Z (Model.coreSize Q r J) (Model.liftSize L) ε
+@Model.Trial.defect : ∀ {A H : Point → ℂ} {B : Trace} {K c b J r L ε : ℝ} {Q : Profile.Kernel}
+  {U : Scalar.Window.standard.Data →L[ℝ] Profile.Input} {q : Profile.State} {Z : Scalar.Window.standard.Data},
+  Model.Seed A H B K c b →
+    ∀ (h : Model.Trial B Q U r J L ε),
+      Rate.MaskBound J →
+        L * ε ≤ Scalar.threshold Scalar.Window.standard.T Model.W →
+          q ∈ Scalar.Coupled.region Q r ε Profile.cone →
+            Scalar.Coupled.SmallLift Scalar.Window.standard.T Model.W (h.b q) (h.d q) h.e (L * ε) Z →
+              ∀ s ∈ Set.Ioc 4 (35 / 2),
+                (partialWave (ε • B + Model.trace (Model.σ Q r J ε q) Z) 0 s).im -
+                    ‖partialWave (ε • B + Model.trace (Model.σ Q r J ε q) Z) 0 s‖ ^ 2 =
+                  ε * (partialWave B 0 s).im
+@Model.exists_of_trials : ∀ {A H : Point → ℂ} {B : Trace} {K c b J r L : ℝ} {Q : Profile.Kernel}
+  {U : Scalar.Window.standard.Data →L[ℝ] Profile.Input},
+  Model.Seed A H B K c b →
+    Profile.Realizes Q →
+      Rate.MaskBound J →
+        0 < r →
+          0 < L →
+            ∀ {R₀ : ℝ},
+              0 < R₀ →
+                (∀ ε ∈ Set.Ioc 0 R₀, Nonempty (Model.Trial B Q U r J L ε)) →
+                  ∃ A B,
+                    Admissible A B ∧
+                      ∃ cLower cUpper s₀,
+                        0 < cLower ∧
+                          cLower ≤ cUpper ∧
+                            16 < s₀ ∧
+                              ∀ s ≥ s₀,
+                                cLower ≤ crossSection B s / Real.log s ^ 2 ∧ crossSection B s / Real.log s ^ 2 ≤ cUpper
+'Froissart.Model.liftSize_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.coreSize_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.Trial.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.Trial.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.exists_of_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TrialReal.trialLip_nonneg : ∀ {J : ℝ}, Rate.MaskBound J → 0 ≤ TrialReal.trialLip J
+@TrialReal.trialLip_le : ∀ {J Λ : ℝ}, Rate.MaskBound J → 0 ≤ Λ → TrialReal.trialLip J ≤ TrialReal.trialCost J Λ
+@TrialReal.trialCost_nonneg : ∀ {J Λ : ℝ}, Rate.MaskBound J → 0 ≤ Λ → 0 ≤ TrialReal.trialCost J Λ
+@TrialReal.trial_bound : ∀ {q : Profile.State} {M J Λ : ℝ},
+  q ∈ Profile.cone → ‖q‖ ≤ M → Rate.MaskBound J → 0 ≤ Λ → ‖TrialReal.trial M Λ q‖ ≤ TrialReal.trialCost J Λ * M
+@TrialReal.trial_lip : ∀ {q q' : Profile.State} {M J Λ : ℝ},
+  q ∈ Profile.cone →
+    ‖q‖ ≤ M →
+      q' ∈ Profile.cone →
+        ‖q'‖ ≤ M →
+          Rate.MaskBound J → 0 ≤ Λ → ‖TrialReal.trial M Λ q - TrialReal.trial M Λ q'‖ ≤ TrialReal.trialLip J * ‖q - q'‖
+@TrialReal.trial_lip_common : ∀ {q q' : Profile.State} {M J Λ : ℝ},
+  q ∈ Profile.cone →
+    ‖q‖ ≤ M →
+      q' ∈ Profile.cone →
+        ‖q'‖ ≤ M →
+          Rate.MaskBound J →
+            0 ≤ Λ → ‖TrialReal.trial M Λ q - TrialReal.trial M Λ q'‖ ≤ TrialReal.trialCost J Λ * ‖q - q'‖
+@TrialReal.trial_wave : ∀ {q : Profile.State} {M J Λ : ℝ},
+  q ∈ Profile.cone →
+    ‖q‖ ≤ M →
+      Rate.MaskBound J →
+        0 ≤ Λ →
+          ∀ (s : ↑TrialReal.WindowBand),
+            (partialWave (Rate.filteredBanks (Profile.rows M Λ q)) 0 ↑s).re =
+              Scalar.Window.speed ↑s * BoundedHolder.value (TrialReal.trial M Λ q) s
+@Model.trialRealSize_nonneg : ∀ {J : ℝ} (Z : Scalar.Window.standard.Data) (Q : Profile.Kernel) (r : ℝ),
+  Rate.MaskBound J → 0 ≤ Model.trialRealSize Z Q r J
+@Model.trialRealCost_nonneg : ∀ {J : ℝ} (Z : Scalar.Window.standard.Data) (Q : Profile.Kernel) (r : ℝ),
+  Rate.MaskBound J → 0 ≤ Model.trialRealCost Z Q r J
+@Model.trialReal_correction : ∀ {Q : Profile.Kernel} {q : Profile.State} {J r ε : ℝ},
+  Rate.MaskBound J →
+    q ∈ Scalar.Coupled.region Q r ε Profile.cone →
+      ‖TrialReal.b (Model.profile Q r J ε q)‖ ≤ TrialReal.cost * Model.coreSize Q r J * ε ^ 2
+@Model.trialReal_norm : ∀ {Q : Profile.Kernel} {q : Profile.State} {J r ε : ℝ} (Z : Scalar.Window.standard.Data),
+  Rate.MaskBound J →
+    ε ∈ Set.Icc 0 1 →
+      q ∈ Scalar.Coupled.region Q r ε Profile.cone → ‖Model.trialReal Z Q r J ε q‖ ≤ Model.trialRealSize Z Q r J * ε
+@Model.trialReal_bound : ∀ {Q : Profile.Kernel} {q : Profile.State} {J r ε : ℝ} (Z : Scalar.Window.standard.Data),
+  Rate.MaskBound J →
+    ε ∈ Set.Icc 0 1 →
+      q ∈ Scalar.Coupled.region Q r ε Profile.cone →
+        ‖Model.trialReal Z Q r J ε q - Scalar.Window.standard.T (Model.TrialImag.data (Model.profile Q r J ε q))‖ ≤
+          Model.trialRealCost Z Q r J * ε
+@Model.trialReal_lip : ∀ {Q : Profile.Kernel} {q q' : Profile.State} {J r ε : ℝ} (Z : Scalar.Window.standard.Data),
+  Rate.MaskBound J →
+    q ∈ Scalar.Coupled.region Q r ε Profile.cone →
+      q' ∈ Scalar.Coupled.region Q r ε Profile.cone →
+        ‖Model.trialReal Z Q r J ε q - Model.trialReal Z Q r J ε q'‖ ≤ TrialReal.trialLip J * ‖q - q'‖
+@Model.trialReal_wave_re : ∀ {Q : Profile.Kernel} {q : Profile.State} {J r ε : ℝ} {A : Point → ℂ} {B : Trace}
+  {Z : Scalar.Window.standard.Data},
+  HasBankValues A B →
+    (∀ (s : ↑(Scalar.Band Scalar.Window.standard.H)),
+        (partialWave B 0 ↑s).re = √((↑s - 4) / ↑s) * BoundedHolder.value Z s) →
+      Rate.MaskBound J →
+        q ∈ Scalar.Coupled.region Q r ε Profile.cone →
+          ∀ (s : ↑(Scalar.Band Scalar.Window.standard.H)),
+            (partialWave (ε • B + Rate.filteredBanks (Model.σ Q r J ε q)) 0 ↑s).re =
+              √((↑s - 4) / ↑s) * BoundedHolder.value (Model.trialReal Z Q r J ε q) s
+@Model.trialReal_background : ∀ {Q : Profile.Kernel} {q : Profile.State} {J r ε : ℝ} {A : Point → ℂ} {B : Trace}
+  {Z e : Scalar.Window.standard.Data},
+  HasBankValues A B →
+    (∀ (s : ↑(Scalar.Band Scalar.Window.standard.H)),
+        (partialWave B 0 ↑s).re = √((↑s - 4) / ↑s) * BoundedHolder.value Z s) →
+      Rate.MaskBound J →
+        q ∈ Scalar.Coupled.region Q r ε Profile.cone →
+          (∀ (s : ↑(Scalar.Band Scalar.Window.standard.H)),
+              Scalar.phaseSq ↑s * BoundedHolder.value e s = ε * (partialWave B 0 ↑s).im) →
+            Scalar.Window.standard.Background (ε • B + Rate.filteredBanks (Model.σ Q r J ε q))
+              (Model.trialReal Z Q r J ε q) (Model.TrialImag.data (Model.profile Q r J ε q)) e
+'Froissart.TrialReal.trialLip_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.TrialReal.trialLip_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.TrialReal.trialCost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.TrialReal.trial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.TrialReal.trial_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.TrialReal.trial_lip_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.TrialReal.trial_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.trialRealSize_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.trialRealCost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.trialReal_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.trialReal_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.trialReal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.trialReal_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.trialReal_wave_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.trialReal_background' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Froissart.Model.SeedRegular (B : Trace) : Type
+number of parameters: 1
+fields:
+  Froissart.Model.SeedRegular.F : Profile.Input
+  Froissart.Model.SeedRegular.b : Scalar.Window.standard.Data
+  Froissart.Model.SeedRegular.e : Scalar.Window.standard.Data
+  Froissart.Model.SeedRegular.identifies : Profile.Identifies self.F B
+  Froissart.Model.SeedRegular.real : ∀ (s : ↑(Scalar.Band Scalar.Window.standard.H)),
+      (partialWave B 0 ↑s).re = √((↑s - 4) / ↑s) * BoundedHolder.value self.b s
+  Froissart.Model.SeedRegular.reserve : ∀ (s : ↑(Scalar.Band Scalar.Window.standard.H)),
+      Scalar.phaseSq ↑s * BoundedHolder.value self.e s = (partialWave B 0 ↑s).im
+constructor:
+  Froissart.Model.SeedRegular.mk {B : Trace} (F : Profile.Input) (b e : Scalar.Window.standard.Data)
+    (identifies : Profile.Identifies F B)
+    (real :
+      ∀ (s : ↑(Scalar.Band Scalar.Window.standard.H)),
+        (partialWave B 0 ↑s).re = √((↑s - 4) / ↑s) * BoundedHolder.value b s)
+    (reserve :
+      ∀ (s : ↑(Scalar.Band Scalar.Window.standard.H)),
+        Scalar.phaseSq ↑s * BoundedHolder.value e s = (partialWave B 0 ↑s).im) :
+    Model.SeedRegular B
+@Model.SeedRegular.radius_pos : ∀ {B : Trace} (d : Model.SeedRegular B), 0 < d.radius
+@Model.SeedRegular.le_radius : ∀ {B : Trace} (d : Model.SeedRegular B), ‖d.F‖ ≤ d.radius
+@Model.SeedRegular.cost_pos : ∀ {B : Trace} (d : Model.SeedRegular B) (Q : Profile.Kernel) (J : ℝ), 0 < d.cost Q J
+@Model.SeedRegular.reserve_smul : ∀ {B : Trace} (d : Model.SeedRegular B) (ε : ℝ)
+  (s : ↑(Scalar.Band Scalar.Window.standard.H)),
+  Scalar.phaseSq ↑s * BoundedHolder.value (ε • d.e) s = ε * (partialWave B 0 ↑s).im
+@Model.SeedRegular.scaled_norm : ∀ {ε : ℝ} {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {x : E} {r : ℝ}, ‖x‖ ≤ r → 0 ≤ ε → ‖ε • x‖ ≤ r * ε
+@Model.exists_of_seed_with_kernel : ∀ {A H : Point → ℂ} {B : Trace} {K c b : ℝ} {Q : Profile.Kernel},
+  Model.Seed A H B K c b →
+    ∀ (d : Model.SeedRegular B),
+      Profile.Realizes Q →
+        ∃ A B,
+          Admissible A B ∧
+            ∃ cLower cUpper s₀,
+              0 < cLower ∧
+                cLower ≤ cUpper ∧
+                  16 < s₀ ∧
+                    ∀ s ≥ s₀, cLower ≤ crossSection B s / Real.log s ^ 2 ∧ crossSection B s / Real.log s ^ 2 ≤ cUpper
+@Model.exists_of_seed : ∀ {A H : Point → ℂ} {B : Trace} {K c b : ℝ},
+  Model.Seed A H B K c b →
+    ∀ (d : Model.SeedRegular B),
+      ∃ A B,
+        Admissible A B ∧
+          ∃ cLower cUpper s₀,
+            0 < cLower ∧
+              cLower ≤ cUpper ∧
+                16 < s₀ ∧
+                  ∀ s ≥ s₀, cLower ≤ crossSection B s / Real.log s ^ 2 ∧ crossSection B s / Real.log s ^ 2 ≤ cUpper
+'Froissart.Model.SeedRegular.radius_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.SeedRegular.le_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.SeedRegular.cost_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.SeedRegular.reserve_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.SeedRegular.scaled_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.exists_of_seed_with_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Model.exists_of_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Froissart.Amplitude (p : ℝ) (A : Point → ℂ) (B : Bank → Point → ℂ) : Prop
+number of parameters: 3
+parents:
+  Froissart.Amplitude.toAnalyticBlock : AnalyticBlock p A B
+fields:
+  Froissart.AnalyticBlock.holomorphic : DifferentiableOn ℂ A domain
+  Froissart.AnalyticBlock.hermitian : ∀ p ∈ domain, A (star p.1, star p.2) = star (A p)
+  Froissart.AnalyticBlock.growth : ∃ C, 0 ≤ C ∧ ∀ p_1 ∈ domain, ‖A p_1‖ ≤ C * (1 + ‖p_1.1‖ + ‖p_1.2‖) ^ p
+  Froissart.AnalyticBlock.boundary : HasBankValues A B
+  Froissart.Amplitude.crossing : ∀ q ∈ domain, A q = A (q.2, q.1) ∧ A q = A (q.1, coordinate Channel.u q)
+constructor:
+  Froissart.Amplitude.mk {p : ℝ} {A : Point → ℂ} {B : Bank → Point → ℂ} (toAnalyticBlock : AnalyticBlock p A B)
+    (crossing : ∀ q ∈ domain, A q = A (q.2, q.1) ∧ A q = A (q.1, coordinate Channel.u q)) : Amplitude p A B
+field notation resolution order:
+  Froissart.Amplitude, Froissart.AnalyticBlock
+structure Froissart.AnalyticBlock (n : ℝ) (A : Point → ℂ) (B : Bank → Point → ℂ) : Prop
+number of parameters: 3
+fields:
+  Froissart.AnalyticBlock.holomorphic : DifferentiableOn ℂ A domain
+  Froissart.AnalyticBlock.hermitian : ∀ p ∈ domain, A (star p.1, star p.2) = star (A p)
+  Froissart.AnalyticBlock.growth : ∃ C, 0 ≤ C ∧ ∀ p ∈ domain, ‖A p‖ ≤ C * (1 + ‖p.1‖ + ‖p.2‖) ^ n
+  Froissart.AnalyticBlock.boundary : HasBankValues A B
+constructor:
+  Froissart.AnalyticBlock.mk {n : ℝ} {A : Point → ℂ} {B : Bank → Point → ℂ} (holomorphic : DifferentiableOn ℂ A domain)
+    (hermitian : ∀ p ∈ domain, A (star p.1, star p.2) = star (A p))
+    (growth : ∃ C, 0 ≤ C ∧ ∀ p ∈ domain, ‖A p‖ ≤ C * (1 + ‖p.1‖ + ‖p.2‖) ^ n) (boundary : HasBankValues A B) :
+    AnalyticBlock n A B
+structure Froissart.SeedInput (B : Trace) (K : ℝ) : Prop
+number of parameters: 2
+fields:
+  Froissart.SeedInput.real : ∀ s ∈ Set.Ioc 4 17, ∀ (n : ℕ), Even n → (partialWave B n s).im = 0
+  Froissart.SeedInput.positive : ∀ (s : ℝ), 17 < s → ∀ (n : ℕ), Even n → 0 ≤ (partialWave B n s).im
+  Froissart.SeedInput.sector : ∀ (s : ℝ),
+      35 / 2 < s → ∀ (n : ℕ), Even n → ‖partialWave B n s‖ ^ 2 ≤ K * (partialWave B n s).im
+constructor:
+  Froissart.SeedInput.mk {B : Trace} {K : ℝ} (real : ∀ s ∈ Set.Ioc 4 17, ∀ (n : ℕ), Even n → (partialWave B n s).im = 0)
+    (positive : ∀ (s : ℝ), 17 < s → ∀ (n : ℕ), Even n → 0 ≤ (partialWave B n s).im)
+    (sector : ∀ (s : ℝ), 35 / 2 < s → ∀ (n : ℕ), Even n → ‖partialWave B n s‖ ^ 2 ≤ K * (partialWave B n s).im) :
+    SeedInput B K
+@[reducible] def Froissart.Model.order : ℝ :=
+2 - Model.ν
+def Froissart.Profile.Identifies : Profile.Input → Trace → Prop :=
+fun F B => ∀ (x : ↑Profile.X), 4 < ↑x → ∀ (y : ℝ), 4 < y → Profile.lift F x y = transferJump B (↑x) y
+@[reducible] def Froissart.Profile.Input : Type :=
+Profile.Field Profile.eighth ℂ
+def Froissart.Profile.lift : Profile.Input → ↑Profile.X → ℝ → ℂ :=
+fun F x y => ↑(Profile.weight (↑x) y) * Profile.read F x (Profile.variableTime y)
+def Froissart.Profile.weight : ℝ → ℝ → ℝ :=
+fun x y => y ^ Rate.p x * (1 + Real.log (y / 4))⁻¹ ^ 2
+def Froissart.Scalar.Window.standard : Scalar.Window :=
+{ H := 35 / 2, hH := Scalar.Window.standard._proof_1, μ := ⟨1 / 8, Scalar.Window.standard._proof_2⟩,
+  half := Scalar.Window.standard._proof_3 }
+def Froissart.Scalar.phaseSq : ℝ → ℝ :=
+fun s => (s - 4) / s
+structure ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible (A : Point → ℂ) (B : Bank → Point → ℂ) :
+  Prop
+number of parameters: 2
+fields:
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.holomorphic : DifferentiableOn ℂ A domain
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.hermitian : ∀ p ∈ domain,
+      A (star p.1, star p.2) = star (A p)
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.crossing : ∀ p ∈ domain,
+      A p = A (p.2, p.1) ∧ A p = A (p.1, coordinate Channel.u p)
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.polynomialBound : ∃ C n,
+      0 < C ∧ 0 < n ∧ ∀ p ∈ domain, ‖A p‖ ≤ C * (1 + ‖p.1‖ + ‖p.2‖) ^ n
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.boundary : HasBankValues A B
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.elastic : ∀ (l : ℕ) (s : ℝ),
+      4 < s → s ≤ 16 → (partialWave B l s).im = ‖partialWave B l s‖ ^ 2
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.inelastic : ∀ (l : ℕ) (s : ℝ),
+      16 < s → ‖partialWave B l s‖ ^ 2 ≤ (partialWave B l s).im ∧ (partialWave B l s).im ≤ 1
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.threshold : ∀ (l : ℕ),
+      Filter.Tendsto (partialWave B l) (nhdsWithin 4 (Set.Ioi 4)) (nhds 0) ∧ ContinuousAt (partialWave B l) 16
+constructor:
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.mk {A : Point → ℂ} {B : Bank → Point → ℂ}
+    (holomorphic : DifferentiableOn ℂ A domain) (hermitian : ∀ p ∈ domain, A (star p.1, star p.2) = star (A p))
+    (crossing : ∀ p ∈ domain, A p = A (p.2, p.1) ∧ A p = A (p.1, coordinate Channel.u p))
+    (polynomialBound : ∃ C n, 0 < C ∧ 0 < n ∧ ∀ p ∈ domain, ‖A p‖ ≤ C * (1 + ‖p.1‖ + ‖p.2‖) ^ n)
+    (boundary : HasBankValues A B)
+    (elastic : ∀ (l : ℕ) (s : ℝ), 4 < s → s ≤ 16 → (partialWave B l s).im = ‖partialWave B l s‖ ^ 2)
+    (inelastic :
+      ∀ (l : ℕ) (s : ℝ), 16 < s → ‖partialWave B l s‖ ^ 2 ≤ (partialWave B l s).im ∧ (partialWave B l s).im ≤ 1)
+    (threshold :
+      ∀ (l : ℕ),
+        Filter.Tendsto (partialWave B l) (nhdsWithin 4 (Set.Ioi 4)) (nhds 0) ∧ ContinuousAt (partialWave B l) 16) :
+    Admissible A B
+structure ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues (A : Point → ℂ) (B : Bank → Point → ℂ) :
+  Prop
+number of parameters: 2
+fields:
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues.limit : ∀ (b : Bank),
+      ∀ p ∉ domain, Filter.Tendsto A (nhdsWithin p (approachSet b p)) (nhds (B b p))
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues.holder : ∃ μ,
+      0 < μ ∧
+        μ ≤ 1 / 2 ∧
+          ∀ (j : Channel) (b : Bank),
+            ∀ K ⊆ closedFace j b, IsCompact K → ∃ C, 0 ≤ C ∧ ∀ x ∈ K, ∀ y ∈ K, dist (B b x) (B b y) ≤ C * dist x y ^ μ
+constructor:
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues.mk {A : Point → ℂ} {B : Bank → Point → ℂ}
+    (limit : ∀ (b : Bank), ∀ p ∉ domain, Filter.Tendsto A (nhdsWithin p (approachSet b p)) (nhds (B b p)))
+    (holder :
+      ∃ μ,
+        0 < μ ∧
+          μ ≤ 1 / 2 ∧
+            ∀ (j : Channel) (b : Bank),
+              ∀ K ⊆ closedFace j b,
+                IsCompact K → ∃ C, 0 ≤ C ∧ ∀ x ∈ K, ∀ y ∈ K, dist (B b x) (B b y) ≤ C * dist x y ^ μ) :
+    HasBankValues A B
+@Model.exists_of_seed : ∀ {A H : Point → ℂ} {B : Trace} {K c b : ℝ},
+  Model.Seed A H B K c b →
+    ∀ (d : Model.SeedRegular B),
+      ∃ A B,
+        Admissible A B ∧
+          ∃ cLower cUpper s₀,
+            0 < cLower ∧
+              cLower ≤ cUpper ∧
+                16 < s₀ ∧
+                  ∀ s ≥ s₀, cLower ≤ crossSection B s / Real.log s ^ 2 ∧ crossSection B s / Real.log s ^ 2 ≤ cUpper
+'Froissart.Model.exists_of_seed' depends on axioms: [propext, Classical.choice, Quot.sound]

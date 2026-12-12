@@ -68,7 +68,7 @@ theorem reserve_smul (d : SeedRegular B) (ε : ℝ) (s : Scalar.Band standard.H)
   change Scalar.phaseSq s.val * (ε * value d.e s) = _
   rw [← d.reserve s, mul_left_comm]
 
-private theorem scaled_norm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem scaled_norm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {x : E} {r : ℝ} (hx : ‖x‖ ≤ r) (hε : 0 ≤ ε) : ‖ε • x‖ ≤ r * ε := by
   rw [norm_smul, Real.norm_of_nonneg hε, mul_comm ε]
   exact mul_le_mul_of_nonneg_right hx hε
@@ -103,17 +103,17 @@ def trial (d : SeedRegular B) (Q : Kernel) (hB : HasBankValues A B)
     seed := d.reserve_smul ε
     identifies := ?_ }
   · intro q hq
-    have hn := Metric.mem_closedBall_zero_iff.mp hq.2
+    have hn := mem_closedBall_zero_iff.mp hq.2
     exact (TrialImag.trial_bound_scaled (M := ballCoeff Q d.radius) (ε := ε)
       hq.1 hn hJ hΛ).trans (mul_le_mul_of_nonneg_right hd (sq_nonneg ε))
   · intro q hq
-    have hn := Metric.mem_closedBall_zero_iff.mp hq.2
+    have hn := mem_closedBall_zero_iff.mp hq.2
     have hj := (Profile.trialJump_bound hq.1 hn hJ hΛ).trans_eq (mul_assoc _ _ _).symm
     exact (norm_add_le _ _).trans (add_le_add (scaled_norm d.le_radius hε.1)
       (hj.trans (mul_le_mul_of_nonneg_right hf (sq_nonneg ε))))
   · intro q hq q' hq'
-    have hn := Metric.mem_closedBall_zero_iff.mp hq.2
-    have hn' := Metric.mem_closedBall_zero_iff.mp hq'.2
+    have hn := mem_closedBall_zero_iff.mp hq.2
+    have hn' := mem_closedBall_zero_iff.mp hq'.2
     refine ⟨(trialReal_lip d.b hJ hq hq').trans
       (mul_le_mul_of_nonneg_right hlip.1 (norm_nonneg _)), ?_, ?_⟩
     · exact (TrialImag.trial_lip hq.1 hn hq'.1 hn' hJ hΛ).trans
@@ -123,7 +123,7 @@ def trial (d : SeedRegular B) (Q : Kernel) (hB : HasBankValues A B)
         (mul_le_mul_of_nonneg_right hlip.2.2 (norm_nonneg _))
   · intro q hq Z
     exact ScalarInput.identifies_sum d.identifies (Profile.trialJump_identifies hq.1
-      (Metric.mem_closedBall_zero_iff.mp hq.2) hJ hΛ) ε Z
+      (mem_closedBall_zero_iff.mp hq.2) hJ hΛ) ε Z
 
 end SeedRegular
 

@@ -80,10 +80,10 @@ theorem crossed_tJump (g : UpperExtension T A G) (h : HasBankValues A B)
     tJump B a c (t, s) = (2 * I) * ((upperTrace B s t).im : ℂ) := by
   have hp : ((t : ℂ), (s : ℂ)) ∉ domain :=
     fun hm => hm .t (by simpa [OnCut, coordinate] using hs)
-  have h₊ : B (bankSigns true a c) (s, t) = upperTrace B s t :=
+  have hplus : B (bankSigns true a c) (s, t) = upperTrace B s t :=
     g.bank_eq h hs ht (b := bankSigns true a c) rfl
-  have h₋ := g.lower_eq h hh hs ht (b := bankSigns false a c) rfl
-  rw [tJump, bank_swap_st h hc hp a true c, bank_swap_st h hc hp a false c, h₊, h₋]
+  have hminus := g.lower_eq h hh hs ht (b := bankSigns false a c) rfl
+  rw [tJump, bank_swap_st h hc hp a true c, bank_swap_st h hc hp a false c, hplus, hminus]
   apply Complex.ext <;> simp <;> ring
 
 theorem stJump_zero (g : UpperExtension T A G) (h : HasBankValues A B)

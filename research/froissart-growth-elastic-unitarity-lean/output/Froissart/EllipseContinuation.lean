@@ -164,7 +164,7 @@ theorem ellipseCost_pos {R : ℝ} (hR : 1 < R) : 0 < ellipseCost R := by
   exact mul_pos (by norm_num) (Real.log_pos (lt_add_of_pos_right _ (by positivity)))
 
 /-- Each exterior point lies on some confocal ellipse of at least the prescribed radius. -/
-theorem exists_ellipsePath_of_exterior {R : ℝ} (hR : 1 < R) {z : ℂ}
+theorem exists_ellipsePath_of_exterior {R : ℝ} (_hR : 1 < R) {z : ℂ}
     (hz : R + R⁻¹ ≤ ellipseRadius z) : ∃ r ≥ R, ∃ t, ellipsePath r t = z := by
   obtain ⟨w, _, hm, he⟩ := exists_joukowski_root z
   have hp := ellipseRadius_joukowski (norm_ne_zero_iff.mp (zero_lt_one.trans_le hm).ne')
@@ -348,7 +348,6 @@ theorem analyticLegendreCoefficient_eq_contour {f : ℂ → ℂ} {s : ℝ} (hs :
   rw [ellipseProjection hs hf n, analyticLegendreCoefficient]
   have hp : (π : ℂ) ≠ 0 := ofReal_ne_zero.mpr Real.pi_ne_zero
   field_simp [I_ne_zero]
-  <;> ring
 
 /-- The finite Legendre expansion is an integral of the truncated Heine kernel. -/
 private theorem analyticLegendrePartialSum_eq_contour {f : ℂ → ℂ} {s : ℝ}
@@ -603,7 +602,7 @@ theorem analyticLegendreCoefficient_trace {A : Point → ℂ} {B : Bank → Poin
     mul_im, ofReal_im, ofReal_re, zero_mul, add_zero]
   dsimp only [G]
   field_simp
-  <;> ring
+  ring
 
 /-- Continue the absorptive data. The scope of analyticity is explicit
 so that this theorem applies both to delayed seeds and to higher thresholds. -/
@@ -621,12 +620,12 @@ theorem absorptive_continuation {A : Point → ℂ} {B : Bank → Point → ℂ}
     hf.continuousOn.comp continuous_ofReal.continuousOn fun _ hq =>
       (ellipseRadius_ofReal hq).trans_lt (ellipse_sum_gt_two (hr.trans_lt hrR))
   have hc := analyticLegendreCoefficient_trace h hs hf' L htrace
-  have h₊ (n : ℕ) : 0 ≤ L (analyticLegendreCoefficient f n) := by
+  have hpositive (n : ℕ) : 0 ≤ L (analyticLegendreCoefficient f n) := by
     rw [hc]
     exact mul_nonneg (by positivity) (hpos n)
   have hv : L (f 1) = (upperTrace B s 0).im := by
     simpa using htrace 1 ⟨by norm_num, le_rfl⟩
-  have ht := analyticLegendre_continuation hr hrR hf L h₊ hx hxr
+  have ht := analyticLegendre_continuation hr hrR hf L hpositive hx hxr
   rw [hc, hv] at ht
   simpa only [Nat.cast_zero, mul_zero, zero_add, mul_one] using ht
 

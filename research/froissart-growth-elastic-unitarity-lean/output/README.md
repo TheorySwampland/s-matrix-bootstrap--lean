@@ -1,6 +1,6 @@
 # Atlas 61 · Froissart growth with exact elastic unitarity
 
-This is a standalone Lean library for the proof of [Atlas 61](../input/atlas/statement.md). It contains intermediate results. The original existence theorem remains open in this project. The public entry is [Froissart.lean](Froissart.lean).
+This is a standalone Lean library for the proof of [Atlas 61](../input/atlas/statement.md). Its [checked reduction](../work/REDUCTION.md) proves the exact existential conclusion given one seed and its three regular profiles. The original existence theorem remains open in this project. The public entry is [Froissart.lean](Froissart.lean).
 
 ## Build
 

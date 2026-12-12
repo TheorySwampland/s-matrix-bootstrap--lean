@@ -70,6 +70,7 @@ theorem SeedInput.feedback (h : SeedInput B K) (ha : Amplitude p A B)
       rw [transferJump,g.crossed_tJump ha.boundary ha.hermitian
         (fun _ hq => (ha.crossing _ hq).1) hs.le h₀,
         mul_div_cancel_left₀ _ (mul_ne_zero two_ne_zero Complex.I_ne_zero)]
+    change transferJump B t s ∈ C
     rw [he]
     exact ⟨rfl,(g.forward_le ha.boundary hs (h.wave_nonneg ha hs)
       (by linarith [ht.1]) ht.2).2⟩

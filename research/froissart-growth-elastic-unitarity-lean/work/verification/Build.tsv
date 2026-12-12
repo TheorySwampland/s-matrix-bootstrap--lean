@@ -127,3 +127,17 @@ end_utc	exit	wall_seconds_including_shared_wait	source_relative_to_output
 2026-12-12T05:38:57Z	0	4.5	Froissart/TrialImagState.lean
 2026-12-12T05:39:16Z	0	7.47	Froissart/TrialReal.lean
 2026-12-12T05:39:54Z	0	27.06	../work/verification/Feedback.lean
+2026-12-12T05:41:08Z	0	2.94	Froissart/EllipseDensity.lean
+2026-12-12T05:41:22Z	0	2.89	Froissart/EllipseCorrection.lean
+2026-12-12T05:41:37Z	0	5.48	Froissart/EllipseFilter.lean
+2026-12-12T05:42:32Z	0	6.19	Froissart/CompactModel.lean
+2026-12-12T05:43:58Z	0	32.49	Froissart/EllipseContinuation.lean
+2026-12-12T05:44:14Z	0	5.55	Froissart/EllipseExtension.lean
+2026-12-12T05:44:28Z	0	5.74	Froissart/EllipseDelayed.lean
+2026-12-12T05:44:57Z	0	5.34	Froissart/PhaseBand.lean
+2026-12-12T05:45:24Z	0	2.48	Froissart/ModelExistence.lean
+2026-12-12T05:46:27Z	0	22.57	Froissart/ModelFixed.lean
+2026-12-12T05:46:37Z	0	3.1	Froissart/TrialRealModel.lean
+2026-12-12T05:47:17Z	0	7.12	Froissart/TrialBridge.lean
+2026-12-12T05:47:47Z	0	12.66	../work/verification/SeedReduction.lean
+2026-12-12T05:47:58Z	0	1.71	Froissart.lean

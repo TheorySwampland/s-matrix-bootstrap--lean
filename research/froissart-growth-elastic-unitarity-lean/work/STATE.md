@@ -107,3 +107,10 @@
 * [光谱行](RATE.md) 现已逐项得到相位扇区、实际高能和低能反馈、同一缓冲下的差分。紧转移的实际跳跃经 [TrialJump](TRIAL-JUMP.md) 进入半条带，包含 $x=4$、$y=4$ 两个边界。高能部分不代替重区 $[18.5,20]$ 的边值差。
 * [ScalarInput](SCALAR-INPUT.md) 实现固定线性映射 $U$，与试探跳跃相加时还原实物。零波的 [实部](TRIAL-REAL.md) 和 [虚部](TRIAL-IMAG.md) 分别由角平均和二次减除核给出，固定指数 $1/8$。保留阈值处函数值。与未缩放种子合成的 `TrialRealModel` 属后续模块。
 * [Reserve](../output/Froissart/Reserve.lean) 对同一能量核的两项进行物理区间与正转移比较。当前还须核实椭圆、相位和整组小参数合成，并构造实际种子。未运行原题 Comparator。
+
+## 单种子归约
+
+05:41–05:48 UTC。12 个新增模块均独立编译通过。[入口](../output/Froissart.lean) 于 05:47:58 UTC 编译通过。118 个本地模块 28,046 行，现扣除 10 份含改编的整个文件 2,961 行，保守净增 25,085 行。新扣除项为复用 lean-DLMF 第 14 章的 `EllipseContinuation`。四个椭圆文件有局部未用参数、命名空间、策略或旧名提示。新增独立核验共 149 条，八个主记录累计 1,240 个不同声明，所有传递公理只有标准三项。
+
+* [从单个正则种子到 Atlas 61](REDUCTION.md) 已在 Lean 中证明。[完整类型](verification/SeedReduction.log#L1236) 除两个种子输入外没有关于修正族、谱方程、闭锥保持性、有界核或酉性结论的前提。存在结论与锁定 Challenge 逐字相同。当前没有 `exists_froissart_amplitude` 证明。Comparator 应等无条件证明后运行。
+* [原稿与种子变体](SEED.md) 为下一步。需要同时得到单个种子的全能区定量估计和真实去权输入。低能延拓、紧区比较、相位和小参数选择的核验入口分别见 [椭圆](ELLIPSE.md)、[紧能区](COMPACT.md)、[反馈](RATE.md)、[试探族](TRIAL-BRIDGE.md)。

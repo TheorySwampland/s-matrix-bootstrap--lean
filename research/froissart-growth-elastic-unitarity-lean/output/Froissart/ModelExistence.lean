@@ -60,7 +60,7 @@ theorem Equations.scalar_elastic (a : Seed A H B K c q) (h : Equations B M L ε 
     (partialWave (ε • B + trace (Rate.weighted f) Z) 0 s).im =
       ‖partialWave (ε • B + trace (Rate.weighted f) Z) 0 s‖^2 := by
   have hd := h.scalar s ⟨hs.1,by linarith [hs.2]⟩
-  rw [a.input.real s ⟨hs.1,by linarith [hs.2]⟩ 0 even_zero,mul_zero] at hd
+  rw [a.input.real s ⟨hs.1,by linarith [hs.2]⟩ 0 ⟨0,rfl⟩,mul_zero] at hd
   exact sub_eq_zero.mp hd
 
 variable {ρ : ℝ → ℝ → ℝ → ℝ} {D : ℝ → standard.Data}
@@ -109,7 +109,7 @@ theorem Seed.late_band (a : Seed A H B K c q) (hR : 0 < R) (hM : 0 ≤ M) (hL : 
     exact hi.trans (h.control.input.threshold _ a.amplitude ht₁ he.1.le
       ⟨by linarith [hx.1],hxl.2⟩
       (a.input.feedback_nonneg a.amplitude a.extension ht₁.1 hxl)
-      (a.input.real t ⟨ht₁.1,by linarith [ht₁.2]⟩ 0 even_zero))
+      (a.input.real t ⟨ht₁.1,by linarith [ht₁.2]⟩ 0 ⟨0,rfl⟩))
   · intro S hS
     refine ⟨budget M L S,budget_nonneg hM hL _,?_⟩
     filter_upwards [small_interval hR] with ε he s hs

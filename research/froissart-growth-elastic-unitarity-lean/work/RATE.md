@@ -204,7 +204,7 @@ $$
 \sigma_y(x)=y^{p(x)}\left(1+\log\frac{\max(4,y)}4\right)^{-2} f_{\max(4,y)}(x).
 $$
 
-钳制到 4 的操作只会缩短对数距离。平方倒数因子在对数尺度上的变化量至多 $2h$。由 $0\le p(x)\le2$、$1-1/a\le\log a$，对 $a=v/y\in[1,2]$ 有 $0\le a^{p(x)}-1\le6h$。于是对任意 $0<\nu\le1/8$，$\lvert\sigma_v(x)-\sigma_y(x)\rvert\le9M y^{p(x)} h^\nu$。`Deweighted.lightFamily` 取 $\nu=1-p(\tau)$。对 $C_0=(14/\pi)\,C_{\rm geom}(21/r_4)^3$，`profile_size` 和 `profile_relative` 的共同常数可取 $27 C_0 M$，与 [EllipseFilter.lean](../draft/EllipseFilter.lean) 的 `TransferEstimate` 接口相符。这两个文件与 `EllipseFilter` 均待编译。
+钳制到 4 的操作只会缩短对数距离。平方倒数因子在对数尺度上的变化量至多 $2h$。由 $0\le p(x)\le2$、$1-1/a\le\log a$，对 $a=v/y\in[1,2]$ 有 $0\le a^{p(x)}-1\le6h$。于是对任意 $0<\nu\le1/8$，$\lvert\sigma_v(x)-\sigma_y(x)\rvert\le9M y^{p(x)} h^\nu$。`Deweighted.lightFamily` 取 $\nu=1-p(\tau)$。对 $C_0=(14/\pi)\,C_{\rm geom}(21/r_4)^3$，`profile_size` 和 `profile_relative` 的共同常数可取 $27 C_0 M$，与 [EllipseFilter.lean](../output/Froissart/EllipseFilter.lean) 的 `TransferEstimate` 接口相符。这两个文件与 `EllipseFilter` 均待编译。
 
 ## 从滤波式到同一重构
 
@@ -306,7 +306,7 @@ $$
 
 [RateGlobalLight.lean](../output/Froissart/RateGlobalLight.lean) 的 `Spatial` 用上述实函数的假设，`light_clamp` 用 Mathlib 的 `projIcc` 实现端点零延拓，`change_regular` 取较宽常数 $18$ 以便按 $|x-x'|\le h$ 分情况。[RateGlobalMoment.lean](../output/Froissart/RateGlobalMoment.lean) 中 `matched_moment_power` 的 $x$ 依赖指数完全消去，`bank_fixed_bound` 使用同一 Cauchy 模估计。[RateGlobalModes.lean](../output/Froissart/RateGlobalModes.lean) 的 `power_difference` 直接调用 Mathlib 的 `geom_sum₂_mul`，逐项求和得到 `modeMix_size`、`modeMix_relative` 和 `modeMix_transfer`。
 
-[RateGlobal.lean](../output/Froissart/RateGlobal.lean) 将这些界合成为 `Spatial.family`。`Spatial.analytic` 与 `Spatial.crossing` 使用同一 `filteredAmplitude (weighted f)` 和 `filteredBanks (weighted f)`，`Spatial.high_projection` 给出后者所有偶偏波的精确吸收行公式。`Spatial.light_double_jump` 另外假设延迟谱支撑。若 $\|f\|\le M\varepsilon^2$，`chartCost_mul` 将 $C$ 从 `chartCost (M * ε^2)` 改写为 `chartCost M * ε^2`，因而可结合 [Rebuild.lean](../output/Froissart/Rebuild.lean) 与 [EllipseFilter.lean](../draft/EllipseFilter.lean)。这一部分仍是关于给定实谱输入的条件证明稿，单谱抬升和种子加入前的解析块本身不满足整题的全部要求。
+[RateGlobal.lean](../output/Froissart/RateGlobal.lean) 将这些界合成为 `Spatial.family`。`Spatial.analytic` 与 `Spatial.crossing` 使用同一 `filteredAmplitude (weighted f)` 和 `filteredBanks (weighted f)`，`Spatial.high_projection` 给出后者所有偶偏波的精确吸收行公式。`Spatial.light_double_jump` 另外假设延迟谱支撑。若 $\|f\|\le M\varepsilon^2$，`chartCost_mul` 将 $C$ 从 `chartCost (M * ε^2)` 改写为 `chartCost M * ε^2`，因而可结合 [Rebuild.lean](../output/Froissart/Rebuild.lean) 与 [EllipseFilter.lean](../output/Froissart/EllipseFilter.lean)。这一部分仍是关于给定实谱输入的条件证明稿，单谱抬升和种子加入前的解析块本身不满足整题的全部要求。
 
 ## 固定延拓与相位
 

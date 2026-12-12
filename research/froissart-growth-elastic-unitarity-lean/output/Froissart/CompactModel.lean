@@ -51,7 +51,7 @@ theorem Input.im_transfer (h : Input ρ μ C) (Z : standard.Data)
   rw [hzero, zero_add] at hj
   have he : stJump (trace ρ Z) false (s,t) = stJump (Rate.filteredBanks ρ) false (s,t) := by
     rw [trace,stJump_add,Scalar.Window.trace,stJump_channelBanks,add_zero]
-  rw [he, show stJump (Rate.filteredBanks ρ) false (s,t) = _ from hj, sq, mul_assoc] at hh
+  rw [he, show stJump (Rate.filteredBanks ρ) false (s,t) = _ from hj, sq, mul_assoc (2 * Complex.I) (2 * Complex.I)] at hh
   exact mul_left_cancel₀ (mul_ne_zero two_ne_zero Complex.I_ne_zero) hh.symm
 
 theorem Input.im_transfer_bound (h : Input ρ μ C) (Z : standard.Data)
@@ -217,7 +217,9 @@ theorem Controlled.signed (h : Controlled f Z M L ε) (hM : 0 ≤ M) (hL : 0 ≤
     have hi := (neg_le_abs (partialWave (trace (Rate.weighted f) Z) 0 s).im).trans
       (Complex.abs_im_le_norm _)
     unfold signedCost
-    linarith only [hi,he,mul_nonneg hd (sq_nonneg ε)]
+    apply neg_le_neg_iff.mp
+    rw [neg_neg]
+    exact (hi.trans he).trans (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right hd) (sq_nonneg ε))
   obtain ⟨k,hk⟩ := hn
   have hh := h.input.signed Z hs (show Even n from ⟨k,hk⟩) (by omega)
   rw [Rate.chartCost_mul] at hh

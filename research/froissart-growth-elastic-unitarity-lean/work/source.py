@@ -19,7 +19,8 @@ expected = '3716bf8158169aa813ed1ea9b17e4764f88d9032194f547780aaf32eac42b407'
 atlas = 'ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Definition'
 toolchain = 'leanprover/lean4:v4.37.0-rc1'
 port = {'Heine', 'ScalarSeminorm', 'ScalarSum', 'BoundaryParametric',
-        'CauchyExtension', 'Ellipse', 'EllipseProjection', 'RatePositive', 'BoundarySeed'}
+        'CauchyExtension', 'Ellipse', 'EllipseProjection', 'RatePositive', 'BoundarySeed',
+        'EllipseContinuation'}
 imports = re.compile(r'^(?:public\s+)?import\s+(?:all\s+)?([\w.]+)', re.M)
 compiled = {}
 visiting = set()

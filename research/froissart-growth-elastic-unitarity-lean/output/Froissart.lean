@@ -10,7 +10,14 @@ public import Froissart.BoundarySeed
 public import Froissart.CauchyBank
 public import Froissart.CauchyJump
 public import Froissart.Compact
+public import Froissart.CompactModel
 public import Froissart.EllipseBound
+public import Froissart.EllipseContinuation
+public import Froissart.EllipseCorrection
+public import Froissart.EllipseDelayed
+public import Froissart.EllipseDensity
+public import Froissart.EllipseExtension
+public import Froissart.EllipseFilter
 public import Froissart.EllipseIntegrated
 public import Froissart.EllipseKernel
 public import Froissart.EllipseWave
@@ -32,8 +39,11 @@ public import Froissart.KernelThreshold
 public import Froissart.KernelTransport
 public import Froissart.KernelVariation
 public import Froissart.Landau
+public import Froissart.ModelExistence
+public import Froissart.ModelFixed
 public import Froissart.Odd
 public import Froissart.Orthogonal
+public import Froissart.PhaseBand
 public import Froissart.Profile
 public import Froissart.Projection
 public import Froissart.RateAnalytic
@@ -80,8 +90,10 @@ public import Froissart.ScalarOperator
 public import Froissart.ScalarSubtraction
 public import Froissart.Signed
 public import Froissart.State
+public import Froissart.TrialBridge
 public import Froissart.TrialImag
 public import Froissart.TrialImagState
 public import Froissart.TrialJump
 public import Froissart.TrialReal
+public import Froissart.TrialRealModel
 public import Froissart.Wave

@@ -10,7 +10,7 @@
 
 ### 已有材料
 
-从 [状态](work/STATE.md) 接续。查重与外部结论范围见 [上游记录](work/UPSTREAM.md)。[原稿状态](input/manuscript/output/status.md) 标明待独立复核。
+从 [状态](work/STATE.md) 接续。已验的 [单种子归约](work/REDUCTION.md) 给出原题结论，仍需构造种子及其正则数据。查重与外部结论范围见 [上游记录](work/UPSTREAM.md)。[原稿状态](input/manuscript/output/status.md) 标明待独立复核。
 
 ### 资源和权限
 

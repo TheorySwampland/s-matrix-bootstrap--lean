@@ -6,7 +6,7 @@
 
 截至 2026-12-12 04:46 UTC，`Ellipse`、`EllipseBank`、`EllipseProjection`、`EllipseWave`、`EllipseKernel`、`EllipseBound` 和 `EllipseIntegrated` 均已在锁定环境中逐项编译。第 237 行清理版也已重核。传递公理见 [Core](verification/Core.log) 和 [Compact](verification/Compact.log)。
 
-[延拓](../draft/EllipseContinuation.lean)、[紧化密度](../draft/EllipseDensity.lean)、[合成修正](../draft/EllipseCorrection.lean)、[实际滤波行](../draft/EllipseFilter.lean)、[扩大域](../draft/EllipseExtension.lean)、[轻条带](../draft/EllipseDelayed.lean) 和 [解析前提的例子](../draft/EllipseExample.lean) 目前为未编译的独立证明稿。以下给出数学推导和拟交付接口。机时优先级调整后由主端统一安排短核验，未自行发起后续构建。[EllipseAudit](../draft/EllipseAudit.lean) 仅导入 EllipseBound，覆盖 56 个公开定理的传递公理请求。[EllipseNextAudit](../draft/EllipseNextAudit.lean) 覆盖其余 119 个公开定理的传递公理请求，需待后续模块进入输出树才可使用。两项均尚未执行。下文各数学结论均不能单独证明 `exists_froissart_amplitude`。
+[延拓](../output/Froissart/EllipseContinuation.lean)、[紧化密度](../output/Froissart/EllipseDensity.lean)、[合成修正](../output/Froissart/EllipseCorrection.lean)、[实际滤波行](../output/Froissart/EllipseFilter.lean)、[扩大域](../output/Froissart/EllipseExtension.lean)、[轻条带](../output/Froissart/EllipseDelayed.lean) 均于 05:41–05:45 UTC 编译通过，见 [独立核验](verification/SeedReduction.log)。[解析前提的例子](../draft/EllipseExample.lean) 为另一个未编译示例。`EllipseAudit` 与 `EllipseNextAudit` 为早期建议检查清单，实际运行的统一审计见 [核验记录](verification/README.md)。
 
 ## Source
 
@@ -121,7 +121,7 @@ $$
 \le H_\delta D_t(2s^p+4+|t|)\le6 H_\delta K s^p(1+|t|)^{-2}.
 $$
 
-Exchange $t$ and $u$ for the second pair. In the last two terms the row is at transfer $s+i0$, so it suffices for $f_{s+i0}$ itself to have exponent $0<\mu<1$ and seminorm $K/s^3$. Its contribution at either $t$ or $u$ is then bounded by $H_\mu K s^{2-\mu}/s^3\le H_\mu K/s$. This explains the two distinct density hypotheses in [EllipseDensity](../draft/EllipseDensity.lean). The factor $\pi^{-1}$ in the six-term reconstruction is harmless.
+Exchange $t$ and $u$ for the second pair. In the last two terms the row is at transfer $s+i0$, so it suffices for $f_{s+i0}$ itself to have exponent $0<\mu<1$ and seminorm $K/s^3$. Its contribution at either $t$ or $u$ is then bounded by $H_\mu K s^{2-\mu}/s^3\le H_\mu K/s$. This explains the two distinct density hypotheses in [EllipseDensity](../output/Froissart/EllipseDensity.lean). The factor $\pi^{-1}$ in the six-term reconstruction is harmless.
 
 For the stronger hypothesis on $g_t$, a sufficient input on the original energy variable is vanishing below $4$, growth at most $D_t y^p/16$, and the same bound multiplied by $(\log(w/y))^{1-p}$ for increments from $y$ to $w\in[y,2y]$. Raising the row by a factor $y$ and using the reciprocal compression estimate costs a factor $16$. The same pair of bounds also suffices on the upper lip at $s$. In this case the original energy power $p$ can be replaced by $2-(1-p)$ on $y\ge1$, and on $y<1$ both adjacent values vanish. Consequently the exponent used for crossed terms can be chosen as $1-p$ independently of the global regularity exponent of the family.
 
@@ -137,7 +137,7 @@ $$
 
 The square root records the threshold suppression. At $s=4$ the projected interval itself has length zero. For $4<s\le S$ the prefactor can be replaced by $6KS/\tau$. The vertex may be chosen separately in each energy band, including $18/5$ and $399/100$.
 
-For a family with ordinary compactified density bound $C\le K_0\varepsilon^2$ of exponent $\mu$, each of the six terms on a bounded ellipse is at most $H_\mu K_0\varepsilon^2 S^2$, directly from the twice-subtracted Hölder bound. If the scalar source norm obeys $\|Z\|\le L\varepsilon^2$, its contribution on three channels is at most $3D_{\rm ch}L\varepsilon^2$ using the operator bound of [ScalarOperator](../output/Froissart/ScalarOperator.lean). Thus [EllipseCorrection](../draft/EllipseCorrection.lean) uses the compact maximum $(6H_\mu K_0 S^2 + 3 D_{\rm ch} L)\varepsilon^2$. This part imposes no assumption on the sign of $1-p(\tau)$.
+For a family with ordinary compactified density bound $C\le K_0\varepsilon^2$ of exponent $\mu$, each of the six terms on a bounded ellipse is at most $H_\mu K_0\varepsilon^2 S^2$, directly from the twice-subtracted Hölder bound. If the scalar source norm obeys $\|Z\|\le L\varepsilon^2$, its contribution on three channels is at most $3D_{\rm ch}L\varepsilon^2$ using the operator bound of [ScalarOperator](../output/Froissart/ScalarOperator.lean). Thus [EllipseCorrection](../output/Froissart/EllipseCorrection.lean) uses the compact maximum $(6H_\mu K_0 S^2 + 3 D_{\rm ch} L)\varepsilon^2$. This part imposes no assumption on the sign of $1-p(\tau)$.
 
 For application above every compact band one needs decay of the scalar channel in the complex variable as well. If a Hölder density with seminorm $C$ is supported on $[-R,R]$, then every side of its Cauchy transform has the bound
 
@@ -149,7 +149,7 @@ Indeed for $|z|\le1+2R$ the uniform bound suffices. For $|z|>1+2R$ the denominat
 
 ## Legendre continuation
 
-[原稿高能下界](../input/manuscript/work/high-energy-margin.md) 用延迟阈值种子的正偏波把前向下界传到轻条带。这里用 [EllipseContinuation](../draft/EllipseContinuation.lean) 将这一环节分成一致核展开、解析角向展开和正性传递。所适配的上游证明包括 [lean-DLMF Sums 的平方根界](https://github.com/bjbraams/lean-DLMF/blob/6f0bc49410a9759d879c784235b5f5af2c80f52a/DLMF/Legendre/Sums.lean#L372-L410)、[Christoffel–Darboux 及余项](https://github.com/bjbraams/lean-DLMF/blob/6f0bc49410a9759d879c784235b5f5af2c80f52a/DLMF/Legendre/Sums.lean#L695-L806) 和 [AnalyticNeumannExpansion 的有限和换序与一致极限](https://github.com/bjbraams/lean-DLMF/blob/6f0bc49410a9759d879c784235b5f5af2c80f52a/DLMF/Legendre/AnalyticNeumannExpansion.lean#L479-L643)。原库的 $Q$ 估计采用另一条负实轴割线约定。这里固定 $[-1,1]$ 的 Neumann 积分，在全外域直接使用上面的 Chebyshev 界。端点 $P_n(1)=1$ 引用本单元 [RateMarkov](../output/Froissart/RateMarkov.lean)。
+[原稿高能下界](../input/manuscript/work/high-energy-margin.md) 用延迟阈值种子的正偏波把前向下界传到轻条带。这里用 [EllipseContinuation](../output/Froissart/EllipseContinuation.lean) 将这一环节分成一致核展开、解析角向展开和正性传递。所适配的上游证明包括 [lean-DLMF Sums 的平方根界](https://github.com/bjbraams/lean-DLMF/blob/6f0bc49410a9759d879c784235b5f5af2c80f52a/DLMF/Legendre/Sums.lean#L372-L410)、[Christoffel–Darboux 及余项](https://github.com/bjbraams/lean-DLMF/blob/6f0bc49410a9759d879c784235b5f5af2c80f52a/DLMF/Legendre/Sums.lean#L695-L806) 和 [AnalyticNeumannExpansion 的有限和换序与一致极限](https://github.com/bjbraams/lean-DLMF/blob/6f0bc49410a9759d879c784235b5f5af2c80f52a/DLMF/Legendre/AnalyticNeumannExpansion.lean#L479-L643)。原库的 $Q$ 估计采用另一条负实轴割线约定。这里固定 $[-1,1]$ 的 Neumann 积分，在全外域直接使用上面的 Chebyshev 界。端点 $P_n(1)=1$ 引用本单元 [RateMarkov](../output/Froissart/RateMarkov.lean)。
 
 Let $1\le r<R$, $E(w)\le r+r^{-1}$ and $E(z)\ge R+R^{-1}$. For either root $v$ of $v^2=w^2-1$, the product $(w+v)(w-v)$ is one. Choose the sign with $|w+v|\ge1$. The Schläfli–Laplace integral and the convex decomposition of $w+v\cos\theta$ between these two roots give $|P_n(w)|\le |w+v|^n\le r^n$. The exterior bound for $Q_n(z)$ is $H_R R^{-n}$ with $H_R=6\log(1+2/((R+R^{-1})/2-1))$. Both estimates include real points on either side of the segment where applicable.
 
@@ -177,7 +177,7 @@ If all imaginary partial waves are nonnegative, this gives $\Im A(s+i0,0)\le L(g
 
 ## Matched profile
 
-[EllipseFilter](../draft/EllipseFilter.lean) 为 [RateWeight](../output/Froissart/RateWeight.lean) 与 [RateInterpolation](../output/Froissart/RateInterpolation.lean) 的假设和结论提供接口。设 $\tau=21/20$，$c=77/4$，$2c-\tau=749/20$。若 $s\ge749/20$，则 $z=s+i0$ 落在小根估计的右侧区域。椭圆上的 $t$ 和 $u$ 都落在左侧区域。对实谱采用对数能量 $1/8$-Hölder 估计，去权后大小常数为 $M\varepsilon^2$。令 $K$ 为 `transferCost (9 * M)`，则相同的 $K\varepsilon^2$ 和相同的指数 $1-p(\tau)$ 可用于三个参数位置。两次减除的全局正则性指数 $\mu$ 独立保留。
+[EllipseFilter](../output/Froissart/EllipseFilter.lean) 为 [RateWeight](../output/Froissart/RateWeight.lean) 与 [RateInterpolation](../output/Froissart/RateInterpolation.lean) 的假设和结论提供接口。设 $\tau=21/20$，$c=77/4$，$2c-\tau=749/20$。若 $s\ge749/20$，则 $z=s+i0$ 落在小根估计的右侧区域。椭圆上的 $t$ 和 $u$ 都落在左侧区域。对实谱采用对数能量 $1/8$-Hölder 估计，去权后大小常数为 $M\varepsilon^2$。令 $K$ 为 `transferCost (9 * M)`，则相同的 $K\varepsilon^2$ 和相同的指数 $1-p(\tau)$ 可用于三个参数位置。两次减除的全局正则性指数 $\mu$ 独立保留。
 
 `Rows.deweighted_mass` 在给出正则族、实际图表的滤波表示和标量源界 $\|Z\|\le L\varepsilon^2$ 后，把积分质量控制为 $C\varepsilon^2\log s\,s^{p(\tau)}$。`Rows.deweighted_wave` 给出的偏波上界为
 
@@ -191,7 +191,7 @@ $$
 
 ## Delayed transfer strip
 
-[EllipseExtension](../draft/EllipseExtension.lean) 单独使用已构建的 `EllipseBank` 和 `BoundaryPair` 作为局部依赖。设 $A$ 是题面内域 $D$ 上的函数，$B$ 满足原题的 `HasBankValues A B`。令 $T>16$。以下条件足以把同一上边值延拓到轻条带。
+[EllipseExtension](../output/Froissart/EllipseExtension.lean) 单独使用已构建的 `EllipseBank` 和 `BoundaryPair` 作为局部依赖。设 $A$ 是题面内域 $D$ 上的函数，$B$ 满足原题的 `HasBankValues A B`。令 $T>16$。以下条件足以把同一上边值延拓到轻条带。
 
 * 存在 $G$ 在 $U_T=\{(s,t):\Im s>0,\Re t<T,\Re(4-s-t)<T\}$ 上全纯。
 * 在交集 $D\cap U_T$ 上 $G=A$。两函数在各自内域之外的任意取值不影响结论。
@@ -203,7 +203,7 @@ $$
 3. 对所有 $b_s=+$ 使用同一条路径。当 $\Re t\ge4$ 时取 $(s+i\eta,t)$，此时 $u$ 不可能在原割线上。否则取 $(s+i\eta,t-i\eta)$，使 $u$ 固定。两种情形都将可能处在原割线上的另一个坐标固定在实轴上，故路径在上一步所有闭包内。极限唯一性给出 $B(b,p)=B(+,+,+;p)$，包括原来的双割线交点。
 4. 四种转移标签的闭包覆盖 $U_T$，所以得到 $G$ 在整个 $U_T$ 内趋向 $p$ 的联合极限。取 $\varepsilon=1$ 即得 $|G(q)|\le |B(+,+,+;p)|+1$ 的局部界。联合收敛蕴含位移切片 $G(s+i\eta,\cdot)$ 在 $V_s$ 上局部一致收敛，因而原来的 $B(+,+,+;s,\cdot)$ 在 $V_s$ 上全纯。任一紧子集亦有统一的位移界。
 
-[EllipseDelayed](../draft/EllipseDelayed.lean) 进一步使用 Hermitian 性和 $s,t$ 交换，配合 [BoundaryEnergy](../output/Froissart/BoundaryEnergy.lean) 的 `conjugate_bank` 将上下两侧相减。对任意另外两个标签 $a,c$，在 $4\le x\le16$ 和 $s>4$ 有
+[EllipseDelayed](../output/Froissart/EllipseDelayed.lean) 进一步使用 Hermitian 性和 $s,t$ 交换，配合 [BoundaryEnergy](../output/Froissart/BoundaryEnergy.lean) 的 `conjugate_bank` 将上下两侧相减。对任意另外两个标签 $a,c$，在 $4\le x\le16$ 和 $s>4$ 有
 
 $$
 \frac{\operatorname{tJump}(B,a,c;(x,s))}{2i}=\Im A(s+i0,x).
