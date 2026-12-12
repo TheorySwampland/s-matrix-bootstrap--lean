@@ -228,7 +228,7 @@ theorem continuousOn_reserve : ContinuousOn reserve (Ioi 17) := by
       (Ioi 17) :=
     Complex.continuous_im.comp_continuousOn ((continuousOn_partialWave h 0).mono
       (fun s hs ↦ mem_Ici.mpr (by linarith [mem_Ioi.mp hs])))
-  exact hc.min continuousOn_higherReserve
+  exact hc.inf continuousOn_higherReserve
 
 theorem compact_seed {K : Set ℝ} (hK : IsCompact K) (hn : K.Nonempty) (hsub : K ⊆ Ioi 17) :
     ∃ q : ℝ, 0 < q ∧ ∀ s ∈ K, ∀ n : ℕ, Even n →
@@ -316,9 +316,10 @@ theorem partialWave_im_zero_of_physical {A : Point → ℂ} {B : Trace}
 
 namespace Background
 
+open scoped ComplexOrder in
 /-- The upper chart above threshold has norm 1/√s. -/
 theorem chart_norm_above (hs : 17 ≤ s) : ‖chart 17 true s‖ = (√s)⁻¹ := by
-  have hn := Complex.ofReal_nonneg (sub_nonneg.mpr hs)
+  have hn := Complex.zero_le_real.mpr (sub_nonneg.mpr hs)
   have he : Complex.sqrt ((17 : ℂ) - s) = Complex.I * √(s - 17) := by
     rw [show (17 : ℂ) - s = -((s - 17 : ℝ) : ℂ) by push_cast; ring,
       Complex.sqrt_neg_of_nonneg hn, Complex.sqrt_of_nonneg hn, Complex.ofReal_re]
@@ -529,16 +530,16 @@ theorem added_wave_pos (h : HasBankValues A B) (hκ : K < κ) (hs : 17 < s) (hn 
 
 /-- On the early interval no comparison outside that interval is used. -/
 theorem added_early_seed (h : HasBankValues A B) (hκ : K < κ)
-    (hl : ∀ s ∈ Ioc (35 / 2 : ℝ) 22, ∀ n : ℕ, Even n →
+    (hl : ∀ s ∈ Icc (35 / 2 : ℝ) 22, ∀ n : ℕ, Even n →
       -K * (partialWave productTrace n s).im ≤ (partialWave B n s).im) :
-    ∃ q : ℝ, 0 < q ∧ ∀ s ∈ Ioc (35 / 2 : ℝ) 22, ∀ n : ℕ, Even n →
+    ∃ q : ℝ, 0 < q ∧ ∀ s ∈ Icc (35 / 2 : ℝ) 22, ∀ n : ℕ, Even n →
       q * exp (-(n : ℝ) * Rate.α s (171 / 10)) ≤
         (partialWave (κ • productTrace + B) n s).im := by
   obtain ⟨q, hq, hmin⟩ := early_seed
   refine ⟨(κ - K) * q, mul_pos (sub_pos.mpr hκ) hq, ?_⟩
   intro s hs n hn
   rw [mul_assoc]
-  exact (mul_le_mul_of_nonneg_left (hmin s (Ioc_subset_Icc_self hs) n hn)
+  exact (mul_le_mul_of_nonneg_left (hmin s hs n hn)
     (sub_nonneg.mpr hκ.le)).trans (added_im_lower h κ (by linarith [hs.1]) n (hl s hs n hn))
 
 /-- A sector bound and a uniform absorptive cap give the quadratic estimate
@@ -681,7 +682,7 @@ theorem Comparison.assemble (hc : Comparison B K D E) (h : Amplitude p A B)
     Amplitude p (κ • channelProduct (profile 17) + A) (κ • productTrace + B) ∧
     SeedInput (κ • productTrace + B) (sectorConstant K D E κ) ∧
     (∀ s : ℝ, 17 < s → ∀ n : ℕ, Even n → 0 < (partialWave (κ • productTrace + B) n s).im) ∧
-    (∃ q : ℝ, 0 < q ∧ ∀ s ∈ Ioc (35 / 2 : ℝ) 22, ∀ n : ℕ, Even n →
+    (∃ q : ℝ, 0 < q ∧ ∀ s ∈ Icc (35 / 2 : ℝ) 22, ∀ n : ℕ, Even n →
       q * exp (-(n : ℝ) * Rate.α s (171 / 10)) ≤ (partialWave (κ • productTrace + B) n s).im) ∧
     Tendsto (fun s ↦ crossSection (κ • productTrace + B) s / (log s) ^ 2) atTop (𝓝 L) := by
   exact ⟨amplitude_add h hp κ, hc.seedInput_add h.boundary hκ,

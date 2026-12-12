@@ -47,7 +47,7 @@ $$
 
 ## 装配位置
 
-在 [ModelFixed.lean](../draft/ModelFixed.lean) 的试探区域，取 $M=$ `Scalar.Coupled.ballCoeff Q r * ε^2`，$K=J$，$\Lambda=$ `Rate.bufferSize J 0`。若 $q$ 属于 `region Q r ε cone`，则 `hc` 用 `hq.1`，范数假设用 `Metric.mem_closedBall_zero_iff.mp hq.2`。所需 $L$ 对双谱项只要同时盖过 `trialJumpCost J Λ * ballCoeff Q r` 和 `trialJumpLip J`。此时双谱反馈为 $O(\varepsilon^2)$，两态差的界独立于耦合。若另有已识别的种子输入 $F_B$ 且 $\|F_B\|\le r$，则试探基项可取 $\varepsilon F_B+Cq$。其大小来自三角不等式，差分中种子完全消去。真实标量映射 $U$ 与实际种子输入的构造仍由其他模块处理。
+在 [ModelFixed.lean](../output/Froissart/ModelFixed.lean) 的试探区域，取 $M=$ `Scalar.Coupled.ballCoeff Q r * ε^2`，$K=J$，$\Lambda=$ `Rate.bufferSize J 0`。若 $q$ 属于 `region Q r ε cone`，则 `hc` 用 `hq.1`，范数假设用 `Metric.mem_closedBall_zero_iff.mp hq.2`。所需 $L$ 对双谱项只要同时盖过 `trialJumpCost J Λ * ballCoeff Q r` 和 `trialJumpLip J`。此时双谱反馈为 $O(\varepsilon^2)$，两态差的界独立于耦合。若另有已识别的种子输入 $F_B$ 且 $\|F_B\|\le r$，则试探基项可取 $\varepsilon F_B+Cq$。其大小来自三角不等式，差分中种子完全消去。真实标量映射 $U$ 与实际种子输入的构造仍由其他模块处理。
 
 ## 复用与核验
 

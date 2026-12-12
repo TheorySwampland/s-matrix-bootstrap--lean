@@ -1,6 +1,6 @@
 # 移位幂与 Legendre 多项式的矩
 
-[SeedMoment.lean 草稿](../draft/SeedMoment.lean) 使用锁版 Atlas 的 `legendre` 和 [Rate.pair](../output/Froissart/RatePair.lean)，命名空间为 `Froissart.SeedMoment`。本轮只作静态核对，未编译，未运行 `#print axioms`，不计入已构建范围。
+[SeedMoment.lean](../output/Froissart/SeedMoment.lean) 使用锁版 Atlas 的 `legendre` 和 [Rate.pair](../output/Froissart/RatePair.lean)，命名空间为 `Froissart.SeedMoment`。已编译，见[类型和公理](verification/Seed.log#L1041)。
 
 ## 与原稿的对应
 
@@ -18,7 +18,7 @@ $$
 
 ## 推导
 
-`moment_zero` 对实多项式 $((1-X)/2)^k$ 使用 [Froissart.integral_mul_legendre_zero](../output/Froissart/Orthogonal.lean)，只需其次数不超过 $k$。这也是 [EllipseBound](../output/Froissart/EllipseBound.lean) 所用复多项式正交的实数版本。[EllipseContinuation](../output/Froissart/EllipseContinuation.lean) 对实轴使用同一个 `legendre_recurrence`，本稿无需复延拓或其草稿依赖。
+`moment_zero` 对实多项式 $((1-X)/2)^k$ 使用 [Froissart.integral_mul_legendre_zero](../output/Froissart/Orthogonal.lean)，只需其次数不超过 $k$。这也是 [EllipseBound](../output/Froissart/EllipseBound.lean) 所用复多项式正交的实数版本。[EllipseContinuation](../output/Froissart/EllipseContinuation.lean) 对实轴使用同一个 `legendre_recurrence`，本稿无需复延拓。
 
 `moment_spin_zero` 把 $z$ 换成 $u$，得到 $M_{0,k}=1/(k+1)$。`project` 对 $z=1-2u$ 应用 Bonnet 三项递推，
 

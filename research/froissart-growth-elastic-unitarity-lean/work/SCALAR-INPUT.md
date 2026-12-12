@@ -10,7 +10,7 @@
 Profile.lift (U Z) x y = transferJump (Scalar.Window.standard.trace Z) x y
 ```
 
-其中 $x\in[4,35/2]$，$4\le y$。正权给出全半带的唯一性，`read_quotient` 与 `U_unique` 说明紧支撑之外选取的延拓不影响算子。`identifies_trial h Z` 以背景 `h : Profile.Identifies F (ε • B + Rate.filteredBanks ρ)` 为输入，直接给出 [ModelFixed.lean](../draft/ModelFixed.lean) 中 `Trial.identifies` 所需的等式。取 $F=\varepsilon F_B+F_\rho$ 时，`identifies_sum` 分别接收种子与双谱项的识别证明。`Profile.Identifies.add`、`.smul` 也可单独复用。
+其中 $x\in[4,35/2]$，$4\le y$。正权给出全半带的唯一性，`read_quotient` 与 `U_unique` 说明紧支撑之外选取的延拓不影响算子。`identifies_trial h Z` 以背景 `h : Profile.Identifies F (ε • B + Rate.filteredBanks ρ)` 为输入，直接给出 [ModelFixed.lean](../output/Froissart/ModelFixed.lean) 中 `Trial.identifies` 所需的等式。取 $F=\varepsilon F_B+F_\rho$ 时，`identifies_sum` 分别接收种子与双谱项的识别证明。`Profile.Identifies.add`、`.smul` 也可单独复用。
 
 ## 构造与估计
 

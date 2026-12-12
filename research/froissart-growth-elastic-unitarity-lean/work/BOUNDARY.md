@@ -9,8 +9,8 @@
 | 前八个模块 `BoundaryHolder`、`BoundaryWave`、`Boundary`、`BoundaryFloor`、`BoundaryAlgebra`、`BoundaryLift`、`BoundaryPair`、`BoundaryParametric` | 1,500 行。各模块已编译。2026-12-12 03:40:33 UTC [声明审计](../draft/BoundaryAudit.lean) 返回 0，所列 44 个声明的传递公理均为 `propext`、`Classical.choice`、`Quot.sound`，详见 [实际输出](../draft/BoundaryAudit.log) |
 | [BoundaryDensity](../output/Froissart/BoundaryDensity.lean) | 754 行。03:51:39 UTC 同一增量队列返回 0，零警告。SHA-256 为 `67bd7148615a33aab7ffd3fd22eebc384fcdd197e826ffec356a749a17a501f5`。已在 [Core](verification/Core.log) 和 [Compact](verification/Compact.log) 中单独检查公理 |
 | [BoundaryEnergy](../output/Froissart/BoundaryEnergy.lean) 与 [BoundarySeed](../output/Froissart/BoundarySeed.lean) | 592 和 336 行。分别在 04:41:39、04:43:17 UTC 通过，均无警告。真实接口及公理见 [Compact](verification/Compact.log#L358) |
-| [BackgroundWave](../draft/BackgroundWave.lean) | 2026-12-12 04:23 UTC 已写 694 行**未编译证明稿**。依赖 `Froissart.BoundarySeed` 与 [Inversion](../output/Froissart/Inversion.lean)。本阶段未运行 Lean 或公理审计 |
-| [SeedForward](../draft/SeedForward.lean) | 2026-12-12 04:38 UTC 已写 681 行**未编译证明稿**。本地依赖 `Wave` 与 `CauchyJump` 已构建。未排 Lean 或公理核查 |
+| [BackgroundWave](../output/Froissart/BackgroundWave.lean) | 已编译，全偶波下界与组合条件见 [Seed.log](verification/Seed.log) |
+| [SeedForward](../output/Froissart/SeedForward.lean) | 一般正向系数与原稿截距导数已验，概率窗另存 [SeedSmear](../draft/SeedSmear.lean) |
 
 验证链先构建 `BoundaryDensity`、`CauchyJump`，再导入能量模块。种子平方根依赖 `BoundaryPair`。04:45 UTC 的 [审计入口](verification/Compact.lean) 含 [边界声明](../draft/BoundaryFinal.lean)，结果见完整输出。对条件引理不运行整题 Comparator。
 
@@ -67,9 +67,9 @@ $$
 
 [BoundarySeed](../output/Froissart/BoundarySeed.lean) 在 `Froissart.Background` 下对应 [延迟种子稿](../input/manuscript/work/delayed-seed.md) 的 $f(z)=(\sqrt{T}+\sqrt{T-z})^{-1}$ 及 $G=f(s)f(t)+f(t)f(u)+f(u)f(s)$。`block` 和 `product_block` 给出 $T\ge4$ 时的有界解析块，使用符号相反的平方根边值处理 $T-z$。`positive_below`、`positive_threshold`、`absorption`、`product_jump` 与 `product_gap` 分别计算延迟阈值下的正实性、两粒子阈值、阈值上的吸收公式、双跳跃和谱间隙。这里只处理背景 $G$，不含种子的对数与截距微分项，$G$ 本身没有原题的大能增长。`smallRoot_block` 将同一平方根论证用于 [滤波稿](../input/manuscript/work/conformal-spectral-filter.md) 的重割线 $[V,U]$。若 $4\le V$ 且 $U-V\ge1$，两根在同一闭象限，和的模至少为 $1$。差与和之比的模至多为 $1$，在每一张闭图上有常数 $4$ 的 $1/2$-Hölder 界。此处取分子为 $\sqrt{U-z}-\sqrt{V-z}$，实轴 $z<V$ 上对应滤波稿的 $r=-w$。
 
-## 偶波吸收下界（BackgroundWave 待验）
+## 偶波吸收下界
 
-[早期背景证明稿](../draft/BackgroundWave.lean) 对应 [种子有限能正性](../input/manuscript/work/seed-finite-energy.md) 中的背景 $G$ 和 [有限能余量](../input/manuscript/work/finite-energy-margin.md) 的前段。这里将延迟阈值固定为 $17$，取 $B_G=\operatorname{channelProductBanks}(\operatorname{chart} 17)$，$g_n(s)=\operatorname{partialWave}(B_G,n,s)$。稿中的 `Froissart.transferJump` 来自 [Projection](../output/Froissart/Projection.lean)，表示固定上侧 $s$ 时 $t$ 两侧之差除以 $2i$。前述 `Reconstruction.transferJump` 则是谱行的原始差，两者的归一化不同。
+[早期背景证明稿](../output/Froissart/BackgroundWave.lean) 对应 [种子有限能正性](../input/manuscript/work/seed-finite-energy.md) 中的背景 $G$ 和 [有限能余量](../input/manuscript/work/finite-energy-margin.md) 的前段。这里将延迟阈值固定为 $17$，取 $B_G=\operatorname{channelProductBanks}(\operatorname{chart} 17)$，$g_n(s)=\operatorname{partialWave}(B_G,n,s)$。稿中的 `Froissart.transferJump` 来自 [Projection](../output/Froissart/Projection.lean)，表示固定上侧 $s$ 时 $t$ 两侧之差除以 $2i$。前述 `Reconstruction.transferJump` 则是谱行的原始差，两者的归一化不同。
 
 * 记 $h(x)=\sqrt{\max(x-17,0)}/x$。当 $s>17$ 且 $t>4$，$u=4-s-t<17$。`Background.product_transfer` 与 `product_transfer_im` 用三项乘积中的两项跳跃给出 $\operatorname{Abs}_t G=(f(s+i0)+f(u))h(t)$，从而 $\operatorname{Im}\operatorname{Abs}_t G=h(s)h(t)\ge0$。这里保留了整个半轴，包含 $4<t\le17$ 时的零值。
 * 对偶数 $n\ge2$，`Amplitude.lower_of_transfer_strip` 复用 [反演稿](../output/Froissart/Inversion.lean) 的 `Amplitude.inversion`、[投影](../output/Froissart/Projection.lean) 的 `jump_im` 及 [Heine 积分下界](../output/Froissart/Wave.lean) 的 `scaled_qLeg_lower`。对有界转移带 $[l,r]\subset(4,\infty)$，若该带上的虚部下界为 $m\ge0$、其余处非负且 $c>1$、$c^2r\le b$，则下界为
@@ -81,9 +81,9 @@ $$
 * `Background.product_sWave_pos` 单独积分物理行 $h(s)(f(t)+f(u))$，用 $P_0=1$ 和区间非退化得到严格正性。令 $R(s)=\min(\operatorname{Im}g_0(s),\operatorname{higherReserve}(s))$。`reserve_lower` 以 $R(s)e^{-n\alpha(s,17.1)}$ 控制全部偶波，`wave_pos` 适用于每个 $s>17$。`compact_seed` 在任意非空紧集 $K\subset(17,\infty)$ 上取 $R$ 的最小值，`early_seed` 专取 $K=[35/2,22]$，可按区间包含关系接到 [Compact 稿](../output/Froissart/Compact.lean) 的早期区间。奇波沿用 `Amplitude.odd_wave`。
 * 完整延迟种子还要控制三个对数项可能带来的负吸收。上述背景估计不证明这些项的比较界，也不推出二次酉性不等式。拟核验的主要声明为 `Amplitude.lower_of_transfer_strip`、`Background.product_transfer_im`、`Background.product_sWave_pos`、`Background.wave_pos`、`Background.early_seed`。
 
-## 背景扇形与组合（BackgroundWave 待验）
+## 背景扇形与组合
 
-[同一草稿](../draft/BackgroundWave.lean) 的 `Background.productTrace` 是 $B_G$ 的缩写。`upperTrace_norm` 用 $|f(s+i0)|\le1$ 和两个实变量的 $f(t),f(u)\le1/2$ 得到物理迹范数至多 $2$，故 `wave_norm_le_one` 在所有 $s\ge4$ 和所有次数上给出 $|g_n|\le1$，并由 `forward_zero` 得到 $G$ 的归一化截面极限为零。
+[同一模块](../output/Froissart/BackgroundWave.lean) 的 `Background.productTrace` 是 $B_G$ 的缩写。`upperTrace_norm` 用 $|f(s+i0)|\le1$ 和两个实变量的 $f(t),f(u)\le1/2$ 得到物理迹范数至多 $2$，故 `wave_norm_le_one` 在所有 $s\ge4$ 和所有次数上给出 $|g_n|\le1$，并由 `forward_zero` 得到 $G$ 的归一化截面极限为零。
 
 当 $s\ge35/2$ 时，$|f(s+i0)|=1/\sqrt{s}\le 6h(s)$。若 $s\le2(17-x)$，则 $f(x)\le2/\sqrt{s}$。物理行中的 $t,u$ 至少一项满足此式，转移跳跃中的 $u$ 也满足此式。因此物理行的范数至多为其虚部的 $18$ 倍，转移跳跃有相同界。前者用于零波，后者经正权反演用于 $n\ge2$ 的偶波。由此 `wave_sector` 给出 $|g_n|\le18\operatorname{Im}g_n$，所以 $|g_n|^2\le18\operatorname{Im}g_n$。`Background.seedInput` 的目标为 [Projection](../output/Froissart/Projection.lean) 中的三项种子条件 `SeedInput productTrace 18`。它不要求 $G$ 有正的 Froissart 系数。
 
@@ -100,9 +100,9 @@ $$
   $$
   同一组合振幅继承原 $B$ 的光学极限、解析块、交叉对称性及全部种子条件。此处 $B$ 必须来自满足 `Amplitude p A B` 的同一 $A$，且 $p\ge0$。三项对数项在紧能区的比较、在高能区的直接扇形与交叉误差、以及其正向增长系数仍需独立给出。
 
-## 正向普通极限（SeedForward 待验）
+## 正向普通极限
 
-[SeedForward](../draft/SeedForward.lean) 在 `Froissart.SeedForward` 下拟验证 [延迟种子稿](../input/manuscript/work/delayed-seed.md) 的正向极限步骤。这里 $d=\gamma'(0)$、$m=\bar\lambda$，$L$ 是割线起点左侧、实参数 $1$ 处的对数平滑值。对上侧能量极限，$x-z$ 从下半平面趋向负实轴，故 $H_0=h-i\pi$。用 `exp_phase`、`principal_im` 得
+[SeedForward](../output/Froissart/SeedForward.lean) 在 `Froissart.SeedForward` 下验证 [延迟种子稿](../input/manuscript/work/delayed-seed.md) 的正向极限步骤。这里 $d=\gamma'(0)$、$m=\bar\lambda$，$L$ 是割线起点左侧、实参数 $1$ 处的对数平滑值。对上侧能量极限，$x-z$ 从下半平面趋向负实轴，故 $H_0=h-i\pi$。用 `exp_phase`、`principal_im` 得
 $$
 \operatorname{Im}\big[-dm e^{H_0/2}(H_0^2+\pi^2)\big]=dm e^{h/2}h^2.
 $$
@@ -119,7 +119,7 @@ $$
 * `beta_zero` 给出 $\beta(0)=1$，`trajectory_deriv` 由平方根恒等式微分给出 $d=g/(4a)$，$a=\sqrt{17}$。`mean_mem` 与 `selected_coefficient_pos` 处理 $g=1/2000$ 以及支撑在 $[1,2]$ 的概率分布，因 $1\le m\le2$ 而得正系数。该极限可作为 `Background.Comparison.assemble` 的光学输入。背景 $G$ 的加入保持此系数。
 * `divided_limit` 先在 $w$ 变量中处理 $\Gamma(H,r+\lambda\gamma(w))-\Gamma(H,r+\lambda\gamma(-w))$ 除以 $w$ 的复极限，再代入 $w=\sqrt v$。由 $\gamma(0)=0$，在 $\cos(\pi r/2)\ne0$ 时可去值为 $2\lambda d\,\partial_r\Gamma(H,r)$。`removed` 直接使用原商的穿孔极限。`average_eq` 利用这个值对 $\lambda$ 的线性，先对概率分布积分，避免交换求导和积分。
 * `gammaSlope_deriv_zero` 给出 $\partial_r^2\Gamma(H,0)=-e^{H/2}(H^2+\pi^2)/4$。`average_deriv` 与 `intercept_formula` 再乘原始因子 $2\beta(0)$，在每个固定的复参数 $H$ 上得到前文使用的 $F_0$。这一部分复用已有导入链中的 Mathlib 三角函数求导和差商极限，没有新加依赖。
-* 尚缺整体种子的解析构造、在同一振幅上识别该零转移项和两个交叉项、交叉项的实际界及前节的比较条件。本节是未核稿，与那些尚缺的输入分列。
+* 尚缺整体种子的解析构造、在同一振幅上识别该零转移项和两个交叉项、交叉项的实际界及前节的比较条件。概率窗相关的 OnWindow 和密度引理已单独拆出。
 
 ## 复用与范围
 

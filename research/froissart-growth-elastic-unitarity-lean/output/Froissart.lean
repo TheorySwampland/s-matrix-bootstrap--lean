@@ -1,5 +1,6 @@
 module
 
+public import Froissart.BackgroundWave
 public import Froissart.BoundaryDensity
 public import Froissart.BoundaryEnergy
 public import Froissart.BoundaryFloor
@@ -88,6 +89,22 @@ public import Froissart.ScalarInput
 public import Froissart.ScalarInputCore
 public import Froissart.ScalarOperator
 public import Froissart.ScalarSubtraction
+public import Froissart.SeedBackground
+public import Froissart.SeedBackgroundExtension
+public import Froissart.SeedEllipse
+public import Froissart.SeedEllipseComparison
+public import Froissart.SeedEllipseCore
+public import Froissart.SeedEllipseLog
+public import Froissart.SeedEllipseOptical
+public import Froissart.SeedEllipseSlope
+public import Froissart.SeedForward
+public import Froissart.SeedJump
+public import Froissart.SeedLog
+public import Froissart.SeedLogAsymptotic
+public import Froissart.SeedMoment
+public import Froissart.SeedReserve
+public import Froissart.SeedWeight
+public import Froissart.SeedWindow
 public import Froissart.Signed
 public import Froissart.State
 public import Froissart.TrialBridge

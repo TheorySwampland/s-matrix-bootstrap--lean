@@ -43,3 +43,7 @@ uv run --no-project work/check.py ../work/verification/Core.lean
 ## Reduction to seed data
 
 [SeedReduction.lean](SeedReduction.lean) finished at 05:47:47 UTC on 2026-12-12 with 149 successful axiom checks. All returned exactly the same three standard axioms. The eight main audits cover 1,240 distinct declarations. The final check repeats `Model.exists_of_seed` after printing its component structures. See [the analytic seed](SeedReduction.log#L811), [seed profiles](SeedReduction.log#L1072), [the exact type and axiom report](SeedReduction.log#L1236), and the [explanation of the assumptions](../REDUCTION.md). The existential conclusions in ModelExistence, ModelFixed and TrialBridge match the original statement text exactly. Their extra hypotheses precede those conclusions. A separate compilation of the public import module succeeded at 05:47:58 UTC.
+
+## Optical component
+
+[Seed.lean](Seed.lean) finished at 06:02:31 UTC. The [log](Seed.log) records 233 new axiom queries. Across nine audits 1,473 distinct declarations have only the three standard axioms. See the [fixed background profile](Seed.log#L378), [uniform reserve](Seed.log#L403), [one-component reduction](Seed.log#L517), [forward error](Seed.log#L628), [conditional optical limit](Seed.log#L655), [crossed waves](Seed.log#L1005) and [comparison criterion](Seed.log#L1017). The [assumptions](../COMPONENT.md) remain necessary inputs to this reduction. The public import module also compiled at 06:02:44 UTC.

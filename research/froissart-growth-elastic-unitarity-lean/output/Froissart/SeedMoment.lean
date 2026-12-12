@@ -116,7 +116,7 @@ theorem moment_recurrences (n k : ℕ) :
     have ha' := (ih (k + 1)).1
     have hr := project (n + 2) (n + 1) n k (n + 2) (2 * n + 3) (n + 1)
       (legendre_recurrence n)
-    simp only [Nat.cast_succ, Nat.cast_add, Nat.cast_one] at ha' ⊢
+    simp only [Nat.cast_succ] at ha' ⊢
     exact advance (Nat.cast_nonneg n) (Nat.cast_nonneg k) ha ha' hb hr
 
 /-- Closed form on and above the diagonal, including the phase from the
@@ -136,7 +136,7 @@ theorem moment_add (n m : ℕ) :
     rw [ih (m + 1), Nat.factorial_succ m] at h
     rw [show n.succ + m = n + (m + 1) by omega,
       show 2 * n.succ + m + 1 = (2 * n + (m + 1) + 1) + 1 by omega,
-      Nat.factorial_succ (2 * n + (m + 1) + 1), Nat.succ_eq_add_one n, pow_succ (-1 : ℝ) n]
+      Nat.factorial_succ (2 * n + (m + 1) + 1), pow_succ (-1 : ℝ) n]
     apply mul_left_cancel₀
       (show (n : ℝ) + ((n + (m + 1) : ℕ) : ℝ) + 2 ≠ 0 by positivity)
     rw [h]

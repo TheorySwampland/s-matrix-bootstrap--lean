@@ -1,6 +1,6 @@
 # 试探双谱项的零波虚部
 
-[TrialImag](../output/Froissart/TrialImag.lean) 和 [TrialImagState](../output/Froissart/TrialImagState.lean) 已于 05:38 UTC 逐项编译通过。它们构造 [ModelFixed](../draft/ModelFixed.lean) 中 `Trial.d` 所需的标量函数。取值用实际双谱上边值的零波虚部确定。两稿均位于 `Froissart.Model.TrialImag`，不导入 `ModelFixed`。本节对应 [原稿的耦合映射](../input/manuscript/work/coupled-map.md) 和 [低波减除公式](../input/manuscript/work/elastic-low-wave.md)。
+[TrialImag](../output/Froissart/TrialImag.lean) 和 [TrialImagState](../output/Froissart/TrialImagState.lean) 已于 05:38 UTC 逐项编译通过。它们构造 [ModelFixed](../output/Froissart/ModelFixed.lean) 中 `Trial.d` 所需的标量函数。取值用实际双谱上边值的零波虚部确定。两稿均位于 `Froissart.Model.TrialImag`，不导入 `ModelFixed`。本节对应 [原稿的耦合映射](../input/manuscript/work/coupled-map.md) 和 [低波减除公式](../input/manuscript/work/elastic-low-wave.md)。
 
 ## 对应关系
 
