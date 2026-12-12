@@ -17,3 +17,7 @@ leanOptions.relaxedAutoImplicit = false
 name = "Froissart"
 leanOptions.autoImplicit = false
 leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "TauCeti"
+globs = ["TauCeti.+"]

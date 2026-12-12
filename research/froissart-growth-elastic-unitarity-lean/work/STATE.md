@@ -12,3 +12,7 @@
 ## 首次积分核验
 
 03:07 UTC。新增 [第二类函数乘积证明](PRODUCT.md)，包括 `qLeg_mul` 与 `integrableOn_qLeg_landau`。这一批净新增 Lean 源码 389 行（含注释、空行与适配），另有 Heine 的 TauCeti 裁剪 300 行。锁定环境已逐文件构建 Definition、Heine、HeineReal、Product、Landau、Neumann。经独立导入执行 `#print axioms`，所列声明只有 `propext`、`Classical.choice`、`Quot.sound`。已编译的乘积公式无振幅或偏波前提。整题仍待证明，尚无可交 Comparator 的 Solution。
+
+## 复用与 S 波
+
+03:12 UTC。已对照 TauCeti 固定提交导入 27 个与 lean-102 共用的模块，另编译 Schläfli–Laplace 积分和对称区间引理。已编过 [标量方程、Hölder 空间与实际速度权](SCALAR.md) 四个模块，净新增 456 行和 732 行复用裁剪，15 个声明单独公理核验通过。仍需确定紧支撑实部算子、输入及双谱反馈。03:09 起本机工作队列在本地文件锁内对每次编译单独申请共享 `analysis.lock`，无需重复加锁。编译日志此后为包含等待的墙钟时间。

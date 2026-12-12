@@ -1,0 +1,33 @@
+@exists_unique : ∀ {E : Type u_1} [inst : NormedCommRing E] [inst_1 : NormedAlgebra ℝ E] {T : E →L[ℝ] E} {V B e : E}
+  {δ : ℝ} [CompleteSpace E], ‖B‖ ≤ δ → ‖e‖ ≤ δ → δ ≤ threshold T V → ∃! W, SmallSolution T V B e δ W
+@solve_sub_le : ∀ {E : Type u_1} [inst : NormedCommRing E] [inst_1 : NormedAlgebra ℝ E] {T : E →L[ℝ] E}
+  {V B e B' e' : E} {δ : ℝ} [inst_2 : CompleteSpace E] (hB : ‖B‖ ≤ δ) (he : ‖e‖ ≤ δ) (hB' : ‖B'‖ ≤ δ) (he' : ‖e'‖ ≤ δ)
+  (hδ : δ ≤ threshold T V), ‖solve hB he hδ - solve hB' he' hδ‖ ≤ 8 * δ * (‖B - B'‖ + ‖V‖ * ‖e - e'‖)
+@exists_lift : ∀ {E : Type u_1} [inst : NormedCommRing E] [inst_1 : NormedAlgebra ℝ E] {T : E →L[ℝ] E} {V e : E} {δ : ℝ}
+  [CompleteSpace E] {b d : E},
+  ‖b - T d‖ ≤ δ →
+    ‖e‖ ≤ δ → δ ≤ threshold T V → ∃! Z, ‖d + Z‖ ≤ radius V δ ∧ d + Z = (b + T Z) ^ 2 + V * (e + (d + Z)) ^ 2
+@lift_sub_le_of_le : ∀ {E : Type u_1} [inst : NormedCommRing E] [inst_1 : NormedAlgebra ℝ E] {T : E →L[ℝ] E} {V e : E}
+  {δ : ℝ} [inst_2 : CompleteSpace E] {b d b' d' : E} {L D : ℝ} (hb : ‖b - T d‖ ≤ δ) (hb' : ‖b' - T d'‖ ≤ δ)
+  (he : ‖e‖ ≤ δ) (hδ : δ ≤ threshold T V),
+  ‖b - b'‖ ≤ L * D → ‖d - d'‖ ≤ L * D → ‖lift hb he hδ - lift hb' he hδ‖ ≤ 2 * L * D
+@lift_defect : ∀ {μ : ↑HolderExponent} {H : ℝ} {T : Profile μ H →L[ℝ] Profile μ H} {b d e : Profile μ H} {δ : ℝ}
+  (hb : ‖b - T d‖ ≤ δ) (he : ‖e‖ ≤ δ) (hδ : δ ≤ threshold T (weight μ H)) (s : ↑(Band H)) (a : ℂ),
+  a.re = √((↑s - 4) / ↑s) * BoundedHolder.value (b + T (lift hb he hδ)) s →
+    a.im = phaseSq ↑s * BoundedHolder.value (e + (d + lift hb he hδ)) s →
+      a.im - ‖a‖ ^ 2 = phaseSq ↑s * BoundedHolder.value e s
+'PaperLib.LipschitzSum.instCompleteSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperLib.LipschitzSum.instNormedCommRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperLib.LipschitzSum.instNormedAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.BoundedHolder.mixed_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.weight_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.threshold_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.solve_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.tendsto_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.exists_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.lift_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.lift_sub_le_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.solve_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.lift_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
