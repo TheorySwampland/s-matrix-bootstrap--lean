@@ -12,3 +12,10 @@ public import Froissart.RateMargin
 public import Froissart.RatePair
 public import Froissart.RatePositive
 public import Froissart.ScalarHolder
+public import Froissart.BoundaryPair
+public import Froissart.BoundaryParametric
+public import Froissart.CauchyBank
+public import Froissart.EllipseBound
+public import Froissart.RateClosure
+public import Froissart.RateFactor
+public import Froissart.Resolvent

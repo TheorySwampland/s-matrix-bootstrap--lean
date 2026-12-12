@@ -20,3 +20,11 @@
 ## 边值、椭圆与速率
 
 03:21 UTC。已构建闭边界与三通道模块、奇偏波、实复低次正交、椭圆投影以及固定能量割线切片。本批 1,903 行含两个 lean-DLMF 改编模块，净新增另按复用文件分列。对原有两变量边值条件直接推出两个阈值条件、所有奇波为零及切片全纯性。编译范围含 `EllipseKernel` 的预备估计。固定高度 $\tau=21/20$ 可和 $b'=83/20$ 比较，`Rate.uniform_fixed` 只在所列上下界成立时推出统一二次余量。相应真实上下界仍待连接。详见 [恢复说明](../output/README.md)。
+
+## 实轴核与复椭圆衔接
+
+03:39 UTC。累计 39 个 `Froissart/` 模块逐项编过，6,789 行。保守扣除含裁剪或上游代码改编的整个文件 Heine、ScalarSeminorm、ScalarSum、BoundaryParametric、CauchyExtension、Ellipse、EllipseProjection 和 RatePositive 共 1,919 行，净新增 4,870 行，含注释、空行及题面适配。另存 29 份 TauCeti 模块共 7,880 行和原题 Definition，均不计入净新增。本批已验证编译，单独打印公理及汇总导入另外记录。
+
+* [Resolvent](../output/Froissart/Resolvent.lean) 的 `Froissart.qLeg_eq_integral` 将实轴正核与原题 Neumann 投影对齐。`partialWave_le_integrated` 对 $s\ge16$、$1\le\tau<4$ 和任意自旋给出带 $2\log(s)/s$ 因子的椭圆上界。
+* `BoundaryPair` 处理两变量闭象限和六项交叉组合。`CauchyBank` 的可积 Banach 值 Hölder 密度给出同半平面内任意逼近及定量边值。`RateClosure` 及 `RateFactor` 给出正多项式闭包与精确滤波核分解。上述模块不预设整题的振幅存在。
+* 高阶缺陷合成、紧支撑抬升、真实密度、同一耦合常数下的全题合成均在推进。等待编译的模块尚不计入已验证范围。共享队列中有一次耗时约 688 秒的等待及检查，该用时不能当作 Lean 本身耗时。

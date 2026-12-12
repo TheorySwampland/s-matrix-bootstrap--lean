@@ -28,3 +28,8 @@
 ## 椭圆
 
 [Ellipse](../output/Froissart/Ellipse.lean) 与 [EllipseProjection](../output/Froissart/EllipseProjection.lean) 改编 [lean-DLMF 椭圆展开](https://github.com/bjbraams/lean-DLMF/blob/6f0bc49410a9759d879c784235b5f5af2c80f52a/DLMF/Legendre/AnalyticNeumannExpansion.lean) 和 [Joukowski 坐标](https://github.com/bjbraams/lean-DLMF/blob/6f0bc49410a9759d879c784235b5f5af2c80f52a/DLMFMathlib/Analysis/Complex/Joukowski.lean)，沿用 [Apache-2.0](../output/vendor/DLMF.LICENSE)。从右端点逆时针走一圈，焦点为 ±1。用圆环上的积分和显式核分解替代通用绕数理论，Neumann 积分直接使用 Atlas 的多项式。[EllipseBank](../output/Froissart/EllipseBank.lean) 的局部一致极限、[EllipseWave](../output/Froissart/EllipseWave.lean) 的动量投影及 [EllipseKernel](../output/Froissart/EllipseKernel.lean) 的 Chebyshev 比较按本题重证。
+
+## 参数积分
+
+* [BoundaryParametric](../output/Froissart/BoundaryParametric.lean) 摘自 [lean-DLMF 的多变量积分全纯性](https://github.com/bjbraams/lean-DLMF/blob/6f0bc49410a9759d879c784235b5f5af2c80f52a/DLMFMathlib/Analysis/Complex/ParametricHolomorphy.lean)，在本版以 `StrongDual.smulRightL` 替换旧名。需局部统一的可积控制，不能无条件交换微分和积分。
+* [CauchyExtension](../output/Froissart/CauchyExtension.lean) 来自 [TauCeti 的 Hölder 扩张](https://github.com/TauCetiProject/TauCeti/blob/e0c9948c9a026d0ec4127fb1b9869c43aac2c83c/TauCeti/Topology/MetricSpace/Holder.lean)。[CauchyKernel](../output/Froissart/CauchyKernel.lean)、[CauchyHolder](../output/Froissart/CauchyHolder.lean) 与 [CauchyBank](../output/Froissart/CauchyBank.lean) 直接证明所需实轴 Banach 值估计。PaperLib 的 [PerturbedSokhotski](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/Complex/HilbertTransform/PerturbedSokhotski.lean) 假设更强的光滑性和受限扰动。TauCeti 的有限测度一致可积性结果适用于弱收敛时积分的传递，当前没有把它当作 Cauchy 奇异核的界。
