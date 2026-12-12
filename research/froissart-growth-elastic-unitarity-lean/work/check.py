@@ -20,7 +20,6 @@ if not args:
     sys.exit(__doc__)
 with (cache / "queue.lock").open("a") as lock:
     fcntl.flock(lock, fcntl.LOCK_EX)
-    os.nice(5)
     path = cache / "LEAN_PATH"
     if args[0] == "lake":
         command = args
@@ -39,8 +38,8 @@ with (cache / "queue.lock").open("a") as lock:
     # On other machines this private workspace path is absent.
     shared = Path("/Users/Reiko/Project/Research/research-discussion/zoo/resource")
     if shared.is_dir() and Path("/usr/bin/lockf").exists():
-        command = ["/usr/bin/lockf", "-k", str(shared / "analysis.lock"),
-                   "/usr/bin/env", "LEAN_NUM_THREADS=1", *command]
+        command = ["/usr/bin/lockf", "-k", str(shared / "ising.lock"),
+                   "/usr/bin/nice", "-n", "12", "/usr/bin/env", "LEAN_NUM_THREADS=1", *command]
     start = monotonic()
     code = subprocess.call(command, pass_fds=(lock.fileno(),))
     with (cache / "check.tsv").open("a") as log:

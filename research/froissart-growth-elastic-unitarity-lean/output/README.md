@@ -18,7 +18,7 @@ lake exe cache get
 lake build Froissart
 ```
 
-The local research machine uses the serial [incremental checker](../work/check.py) from the parent directory, with Lake overrides. To recheck one module after its imports have been built, run `uv run --no-project work/check.py Froissart/<Name>.lean` there. A fresh standalone checkout does not require this script or access to any sibling topic. The local checker uses the analysis queue on the shared machine.
+The local research machine uses the serial [incremental checker](../work/check.py) from the parent directory, with Lake overrides. To recheck one module after its imports have been built, run `uv run --no-project work/check.py Froissart/<Name>.lean` there. A fresh standalone checkout does not require this script or access to any sibling topic. The local checker submits one actual command to the shared `ising.lock` queue at nice level 12. Large builds and full replays on that machine are deferred by the coordinator.
 
 ## Verification
 

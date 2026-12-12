@@ -1,0 +1,123 @@
+common_approach_path : ∀ (b : Bank) (p : Point),
+  ∃ f,
+    ∀ (b' : Bank),
+      (∀ (j : Channel), OnCut (coordinate j p) → 4 < (coordinate j p).re → b j = b' j) →
+        Filter.Tendsto f (nhdsWithin 0 (Set.Ioi 0)) (nhdsWithin p (approachSet b' p))
+@bank_eq_of_open_lips : ∀ {A : Point → ℂ} {B B' : Bank → Point → ℂ},
+  HasBankValues A B →
+    HasBankValues A B' →
+      ∀ {b b' : Bank} {p : Point},
+        p ∉ domain → (∀ (j : Channel), OnCut (coordinate j p) → 4 < (coordinate j p).re → b j = b' j) → B b p = B' b' p
+@upperTrace_crossing : ∀ {A : Point → ℂ} {B : Bank → Point → ℂ},
+  HasBankValues A B →
+    (∀ p ∈ domain, A p = A (p.1, coordinate Channel.u p)) →
+      ∀ {s : ℝ}, 4 ≤ s → ∀ (t : ℝ), upperTrace B s t = upperTrace B s (4 - s - t)
+partialWave_rescale : ∀ (B : Bank → Point → ℂ) (l : ℕ) {s : ℝ},
+  4 ≤ s →
+    partialWave B l s =
+      ↑(√((s - 4) / s) / 4) * ∫ (z : ℝ) in -1..1, upperTrace B s ((s - 4) / 2 * (z - 1)) * ↑(legendre l z)
+@partialWave_threshold : ∀ {A : Point → ℂ} {B : Bank → Point → ℂ},
+  HasBankValues A B →
+    ∀ (l : ℕ), Filter.Tendsto (partialWave B l) (nhdsWithin 4 (Set.Ioi 4)) (nhds 0) ∧ ContinuousAt (partialWave B l) 16
+@exists_uniform_sWave_re_floor : ∀ {S : Point → ℂ} {T : Bank → Point → ℂ},
+  HasBankValues S T →
+    0 < (upperTrace T 4 0).re →
+      ∀ {M : ℝ},
+        0 ≤ M →
+          ∃ δ ε₀ c,
+            0 < δ ∧
+              δ ≤ 1 ∧
+                0 < ε₀ ∧
+                  0 < c ∧
+                    ∀ ε ∈ Set.Ioc 0 ε₀,
+                      ∀ s ∈ Set.Icc 4 (4 + δ),
+                        ∀ {A : Point → ℂ} {B : Bank → Point → ℂ},
+                          HasBankValues A B →
+                            (∀ t ∈ Set.Icc (4 - s) 0, ‖upperTrace B s t - ↑ε * upperTrace T s t‖ ≤ M * ε ^ 2) →
+                              c * ε * √(s - 4) ≤ (partialWave B 0 s).re
+@sWave_floor_of_elastic : ∀ {B : Bank → Point → ℂ} {s c ε : ℝ},
+  4 < s →
+    0 ≤ c →
+      0 ≤ ε →
+        c * ε * √(s - 4) ≤ (partialWave B 0 s).re →
+          (partialWave B 0 s).im = ‖partialWave B 0 s‖ ^ 2 →
+            c ^ 2 * ε ^ 2 * (s - 4) ≤ (partialWave B 0 s).im ∧
+              2 * c ^ 2 * ε ^ 2 * √(s - 4) ≤ 2 / √((s - 4) / s) * (partialWave B 0 s).im
+@channelSum_of_bounded : ∀ {F : ℂ → ℂ} {G : Bool → ℂ → ℂ} {μ C M : ℝ},
+  0 < μ →
+    0 ≤ C →
+      0 ≤ M →
+        DifferentiableOn ℂ F {z | ¬OnCut z} →
+          (∀ (z : ℂ), ¬OnCut z → F (star z) = star (F z)) →
+            (∀ (z : ℂ), ¬OnCut z → ‖F z‖ ≤ M) →
+              (∀ (b : Bool) (z : ℂ), ¬OnCut z → G b z = F z) →
+                (∀ (b : Bool) (z : ℂ), OnSide b z → ∀ (w : ℂ), OnSide b w → dist (G b z) (G b w) ≤ C * dist z w ^ μ) →
+                  AnalyticBlock 0 (channelSum F) (channelBanks G)
+@PairBlock.limit : ∀ {n : ℝ} {F : Point → ℂ} {G : Bool → Bool → Point → ℂ},
+  PairBlock n F G →
+    ∀ (u v : Bool) (p : Point),
+      Filter.Tendsto F (nhdsWithin p {q | q ∈ pairDomain ∧ (OnCut p.1 → OnSide u q.1) ∧ (OnCut p.2 → OnSide v q.2)})
+        (nhds (pairBank G u v p))
+@PairBlock.sixSumBlock : ∀ {n : ℝ} {F : Point → ℂ} {G : Bool → Bool → Point → ℂ},
+  PairBlock n F G → 0 ≤ n → AnalyticBlock n (sixSum F) (sixBanks G)
+@PairBlock.upperTrace_sixBanks_im : ∀ {n : ℝ} {F : Point → ℂ} {G : Bool → Bool → Point → ℂ},
+  PairBlock n F G →
+    ∀ {s t : ℝ},
+      t ∈ Set.Icc (4 - s) 0 →
+        (upperTrace (sixBanks G) s t).im =
+          (G true true (↑s, ↑t)).im + (G true true (↑s, ↑(4 - s - t))).im + (G true true (↑t, ↑s)).im +
+            (G true true (↑(4 - s - t), ↑s)).im
+stJump_sixBanks : ∀ (G : Bool → Bool → Point → ℂ) (c : Bool) (p : Point),
+  stJump (sixBanks G) c p = jumpBoth G p + jumpBoth G (p.2, p.1)
+'Froissart.common_approach_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.approach_neBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.bank_eq_of_open_lips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.bank_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.bank_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.bank_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.upperTrace_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.continuousOn_closedFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.continuousOn_upperTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.partialWave_intervalIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.partialWave_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.continuousOn_partialWave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.partialWave_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.exists_upperTrace_re_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.sWave_re_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.exists_uniform_sWave_re_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.sWave_floor_of_elastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.bank_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.AnalyticBlock.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.AnalyticBlock.polynomialBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.AnalyticBlock.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.AnalyticBlock.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.AnalyticBlock.real_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.AnalyticBlock.smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SlitBlock.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SlitBlock.channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SlitBlock.channelSumBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.channelSum_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.channelSum_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.channelBanks_jump_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.upperTrace_channelBanks_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.channelProduct_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SlitBlock.channelProductBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.PairBlock.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.PairBlock.chart_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.PairBlock.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.PairBlock.channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.PairBlock.sixSumBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.sixSum_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.PairBlock.upperTrace_sixBanks_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.stJump_channelBanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.tJump_sixBanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.stJump_sixBanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Complex.differentiableOn_integral_of_locally_dominated : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {α : Type u_3}
+  [inst_4 : MeasurableSpace α] {μ : MeasureTheory.Measure α} [FiniteDimensional ℂ E] {Φ : E → α → F} {U : Set E},
+  IsOpen U →
+    (∀ x ∈ U, MeasureTheory.AEStronglyMeasurable (Φ x) μ) →
+      (∀ᵐ (a : α) ∂μ, DifferentiableOn ℂ (fun x => Φ x a) U) →
+        (∀ x ∈ U, ∃ V ∈ nhds x, ∃ g, MeasureTheory.Integrable g μ ∧ ∀ᵐ (a : α) ∂μ, ∀ y ∈ V, ‖Φ y a‖ ≤ g a) →
+          DifferentiableOn ℂ (fun x => ∫ (a : α), Φ x a ∂μ) U
+'Complex.differentiableOn_integral_of_locally_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]

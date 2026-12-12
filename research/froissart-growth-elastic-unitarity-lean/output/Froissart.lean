@@ -19,3 +19,6 @@ public import Froissart.EllipseBound
 public import Froissart.RateClosure
 public import Froissart.RateFactor
 public import Froissart.Resolvent
+public import Froissart.BoundaryDensity
+public import Froissart.CauchyJump
+public import Froissart.RateFilter

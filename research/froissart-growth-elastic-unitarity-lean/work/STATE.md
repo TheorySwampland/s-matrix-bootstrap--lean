@@ -28,3 +28,12 @@
 * [Resolvent](../output/Froissart/Resolvent.lean) 的 `Froissart.qLeg_eq_integral` 将实轴正核与原题 Neumann 投影对齐。`partialWave_le_integrated` 对 $s\ge16$、$1\le\tau<4$ 和任意自旋给出带 $2\log(s)/s$ 因子的椭圆上界。
 * `BoundaryPair` 处理两变量闭象限和六项交叉组合。`CauchyBank` 的可积 Banach 值 Hölder 密度给出同半平面内任意逼近及定量边值。`RateClosure` 及 `RateFactor` 给出正多项式闭包与精确滤波核分解。上述模块不预设整题的振幅存在。
 * 高阶缺陷合成、紧支撑抬升、真实密度、同一耦合常数下的全题合成均在推进。等待编译的模块尚不计入已验证范围。共享队列中有一次耗时约 688 秒的等待及检查，该用时不能当作 Lean 本身耗时。
+
+## 实际滤波行与倒能量坐标
+
+03:51 UTC。已编模块增加 1,582 行，累计 43 个模块 8,371 行。按之前的整文件扣除口径，净新增 6,452 行。项目入口扩充后尚待独立导入核验。
+
+* [CauchyJump](../output/Froissart/CauchyJump.lean) 的 `Cauchy.Regular.bank_jump` 证明 Banach 值密度在每个实点的上下边值之差。假设含密度可积与全局 Hölder 控制。实值情形另给出 `bank_im`。
+* [BoundaryDensity](../output/Froissart/BoundaryDensity.lean) 的 `Reconstruction.Rows.reconstruct` 将满足逐行解析、边值匹配、归一化 Hölder 及混合差分估计的倒能量密度变为六项重构的 `AnalyticBlock (2 - μ)`。交叉置换另证，具体行满足这些条件还须证明。
+* [RateMoment](../output/Froissart/RateMoment.lean) 与 [RateFilter](../output/Froissart/RateFilter.lean) 中的 `Rate.partialWave_im_lower` 对任意偶自旋、连续非负轻密度及相邻次数混合成立。要求给出轻区间下界、次数界、实轴行表示和明确的混合 Legendre 核界。上述三组尚待独立打印传递公理。早先八个边界模块的 [44 条独立检查](../draft/BoundaryAudit.log) 已留档。
+* 03:50 UTC 收到 Owner 调整。撤回未启动的四项旧排位，没有中止运行中的编译。子代理不再排队。当前 [检查入口](check.py) 在本端锁内仅申请 `ising.lock`，用 `nice -n 12`、单线程。只安排交付所需的短检查，暂缓大构建和整套重放。常规阶段交付与恢复点只报 t147，整题突破及需决策事项直报 t13y。
