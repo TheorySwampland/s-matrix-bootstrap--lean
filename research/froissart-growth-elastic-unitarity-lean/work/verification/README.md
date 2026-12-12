@@ -31,3 +31,7 @@ uv run --no-project work/check.py ../work/verification/Core.lean
 ## Rapidity integral and conformal filter
 
 [Rapidity.lean](Rapidity.lean) was run at 05:10:36 UTC on 2026-12-12. Its [log](Rapidity.log) contains 154 successful axiom queries, all with the three standard axioms. This brings the total across the five main audits to 548 distinct declarations. The [difference estimate](Rapidity.log#L159) is for a measured input with a uniform pointwise bound. The [coordinate identity](Rapidity.log#L193) identifies the output energy exactly. The [family constructor](Rapidity.log#L592) and [compact absorption](Rapidity.log#L616) require regular light rows and the chart estimates stated there.
+
+## Realization of the bilinear kernel
+
+[Kernel.lean](Kernel.lean) finished at 05:24:45 UTC on 2026-12-12. The [independent output](Kernel.log) contains 248 axiom queries, all with exactly the three standard axioms. The six main audits cover 796 distinct declarations. See the [reconstructed family](Kernel.log#L240), [conditional coupling](Kernel.log#L551), [conditional spectral equations](Kernel.log#L605), [transport bound](Kernel.log#L788), [two-variable substitution](Kernel.log#L885), [operator bound](Kernel.log#L1142) and [absolute integrability, existence and diagonal uniqueness](Kernel.log#L1175). The existence theorem for the operator has no analytic hypotheses. It does not assert existence of an amplitude.

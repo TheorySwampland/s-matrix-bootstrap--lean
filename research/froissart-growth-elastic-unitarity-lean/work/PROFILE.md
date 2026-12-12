@@ -57,3 +57,31 @@ c(R)|J(p',q',R',g)-J(p,q,R,f)|
 $$
 
 [KernelCoordinate](../output/Froissart/KernelCoordinate.lean) 另给出输入与输出的反向变换。$q=(\sqrt x-2)/(\sqrt x+2)$，$r_0=-\log q$，则 $t_x(u)=(x-4)(\cosh(r_0+u)-1)/2$。对于 $z\ge0$ 有 $t_x(z+\omega)=4e^z$，其中 $\omega=2\log[(2+\sqrt{4+(x-4)e^{-z}})/(2+\sqrt x)]$。这是同一输出能量的精确坐标。仍需证明积分测度的变换、实际输入及其阈值模估计。以上结果没有假设实际核已经是有界双线性算子。
+
+## 物理核实现
+
+05:24 UTC，[实际算子](../output/Froissart/KernelRealization.lean) 已证明
+
+```lean
+Froissart.Kernel.exists_realization :
+  ∃ Q : Froissart.Profile.Input →L[ℝ] Froissart.Profile.Input →L[ℝ] Froissart.Profile.State,
+    Froissart.Profile.Realizes Q
+```
+
+该命题没有额外假设。这里 $x\in[4,35/2]$，$z\in[0,\infty)$。在 $x=4$，对于任意输入 $F$ 和任意 $z$，对角输出为零。在 $x>4$、$y\ge4$，用 $W(x,y)=y^{p(x)}(1+\log(y/4))^{-2}$，用 $L_xF(y)=W(x,y)F(x,\log(y/4))$，得到
+
+$$
+W(x,y)\,Q(F,F)(x,\log(y/4))=\operatorname{quadratic}(x,L_xF,y).
+$$
+
+右端是 [原始投影代码](../output/Froissart/Projection.lean) 的物理双谱积分，角变量和正根均未替换。可积性由 [physical_integrable](verification/Kernel.log#L1175) 独立得到。任意两个实现具有相同对角值。此唯一性没有对非对角部分作断言。
+
+* [输入](KERNEL-PACKET.md) 与 [参数](KERNEL-PARAMETER.md) 把平移后的 $F,G$ 连同权重改写为统一有界的实内积。其上界与空间半范数均由 $P\|F\|\|G\|$ 控制，$P$ 由紧盒光滑性给出。
+* [二维换元](KERNEL-PHYSICAL.md) 同时替换两个积分变量，直接计算乘积测度的 Jacobian。`physical_integrable_iff` 使得变换前后的绝对可积性等价。
+* [阈值](../output/Froissart/KernelThreshold.lean) 与 [位移](../output/Froissart/KernelTransport.lean) 保留 $e^{-r_0}=q$ 一阶小量。在 $0\le m\le l$，$e^{-l}\sqrt{l-m}\le\sqrt{e^{-m}-e^{-l}}$。比较这两个能量时，取两者剩余快度的较小者做积分权重，不要求剩余快度与 $x$ 同序。
+* [完整模估计](../output/Froissart/KernelResult.lean) 对两个方向、远点、近点及阈值端点使用同一常数。[双线性封装](../output/Froissart/KernelLinear.lean) 用已证明的绝对可积性处理加法，调用 Mathlib 的 `LinearMap.mkContinuous₂`。相位正性在此处还不需要。另由 [State](../output/Froissart/State.lean) 的 `Realizes.maps` 在输入确实对应于满足相位条件的同一振幅时得到锥不变性。
+* 由此可以在耦合方程中使用该 $Q$。尚需实例化正则种子、延拓和反馈。此处没有通过额外假设要求原核已经是有界算子。
+
+## English statement
+
+A bounded real bilinear operator exists on the two deweighted half-strip spaces. Its diagonal vanishes at the elastic endpoint and agrees after reweighting with the physical double spectrum at every other point, including the moving edge. The normalization uses the real part of the product with the second input conjugated. The proof includes absolute integrability and uniqueness on the diagonal. Cone invariance is a separate implication requiring the quadrant condition for the transfer jump. The fixed point for the specific seed is still a separate obligation.

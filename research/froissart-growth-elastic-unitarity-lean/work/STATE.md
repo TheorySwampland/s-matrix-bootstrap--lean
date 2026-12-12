@@ -91,3 +91,11 @@
 ## 双快度积分和滤波行
 
 05:02–05:10 UTC。核的五个模块和滤波行的五个模块逐项通过，累计 69 个 17,046 行，按整份改编文件扣除后净增 14,791 行。[双积分推导](PROFILE.md) 和 [滤波行](RATE.md) 记录量词与前提。KernelVariation 第 35 行有一次 `Real.exp_nat_mul` 旧名警告，仍保留已编源码。[独立导入](verification/Rapidity.log) 增加 154 条传递公理记录，五组审计累计 548 个不同声明且均只有标准三公理。尚未从物理核实例化抽象双线性映射。需要继续核验谱行的全图册估计和固定延拓、延迟种子、标量输入与模型合成。
+
+## 双线性物理核与真实反馈状态
+
+05:10–05:24 UTC。已编 86 个本地模块，20,659 行，按上述口径净新增 18,404 行。新 17 个模块中 `RateGlobalModes`、`RateExtend`、`Rebuild`、`KernelPhysical`、`KernelPacket`、`KernelParameter` 有旧名或策略简化警告。本次 [实际类型及传递公理](verification/Kernel.log) 新增 248 项，六次主检查累计 796 个不同声明，均只含标准三公理。
+
+* `Kernel.exists_realization` 无前提构造 [具有物理对角值的有界双线性算子](PROFILE.md)。新证明使用 [双快度 Jacobian](KERNEL-PHYSICAL.md)、[参数控制](KERNEL-PARAMETER.md)、[两个复输入的归一化](KERNEL-PACKET.md) 和先前的精确平移界。包括 $x=4$ 的阈值、所有 $4<x\le35/2$、$y\ge4$ 的物理积分和全正象限绝对可积性。
+* `Rate.Spatial.family` 已在给定去权数据的有界性和 Hölder 前提下得到完整重构。`Profile.Realizes.maps`、`Profile.Realizes.fixed` 仍需真实转移跳跃和相位锥的条件。`Model.Input.coupled` 将双谱及标量方程送入先前的酉性证明。
+* [试探数据合成稿](TRIAL-BRIDGE.md) 已改为调用无条件的核存在定理。该归约稿待验。延迟种子、其正则性及剩余反馈和椭圆合成仍是实质工作，不是原题验收。未运行整题 Comparator。

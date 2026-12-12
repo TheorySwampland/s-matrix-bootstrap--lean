@@ -79,7 +79,7 @@ theorem damping_derivative_cost (hy : 4 ≤ y) :
   have hl := log_nonneg ((one_le_div (by norm_num : (0 : ℝ) < 4)).mpr hy)
   have h₄ := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 4)
   have he := Real.log_div hy'.ne' (by norm_num : (4 : ℝ) ≠ 0)
-  rw [damping, ← inv_pow, inv_mul_le_iff₀ (by positivity)]
+  rw [damping, inv_pow, inv_mul_le_iff₀ (by positivity)]
   unfold κ
   nlinarith [sq_nonneg (log (y/4))]
 

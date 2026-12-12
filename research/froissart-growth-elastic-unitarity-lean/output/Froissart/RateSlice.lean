@@ -45,7 +45,7 @@ theorem Slice.continuous (hg : Slice g C) : ContinuousOn g (Icc 4 18) := by
     holder_of_dist_le (fun x hx y hy => by
       rw [Real.dist_eq, Real.dist_eq]
       exact hg.holder x hx y hy)
-  exact ht.continuousOn (by norm_num [eighth])
+  exact ht.continuousOn (by change (0:ℝ) < eighth; norm_num [eighth])
 
 theorem Slice.clamp (hg : Slice g C) (x : ℝ) :
     light g x = (g (projIcc 4 18 (by norm_num) x) : ℂ) := by
@@ -169,7 +169,7 @@ theorem bump_mem (x : ℝ) : bump x ∈ Icc (0 : ℝ) 1 := by
   have h₁ := gate_mem (282/16) (283/16) x
   have h₂ := gate_mem (285/16) (286/16) x
   exact ⟨mul_nonneg h₁.1 (sub_nonneg.mpr h₂.2),
-    mul_le_one₀ h₁.2 (sub_nonneg.mpr h₂.2) (sub_le_self _ h₂.1)⟩
+    (mul_le_of_le_one_left (sub_nonneg.mpr h₂.2) h₁.2).trans (sub_le_self _ h₂.1)⟩
 
 theorem bump_left (hx : x ≤ 282/16) : bump x = 0 := by
   rw [bump, gate_left (by norm_num : (282:ℝ)/16 < 283/16) hx, zero_mul]

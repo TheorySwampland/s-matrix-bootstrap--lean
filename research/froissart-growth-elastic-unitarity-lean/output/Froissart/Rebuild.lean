@@ -49,7 +49,9 @@ theorem signed_double (h : AnalyticBlock p A B) (hx : 4 ≤ x) (hy : 4 ≤ y) :
     exact (neg_sub _ _).symm
   rw [stJump, ← neg_neg (tJump B false false (x,y)), ← he, sub_neg_eq_add, transferJump]
   generalize tJump B true false (x,y) = z
-  ext <;> simp [sq, Complex.div_im, Complex.normSq_apply] <;> ring
+  apply Complex.ext <;> simp [sq, Complex.div_im, Complex.normSq_apply] <;> ring_nf
+  norm_num [Complex.mul_re, Complex.div_re, Complex.div_im, Complex.normSq_apply]
+  <;> ring
 
 theorem stJump_add (B D : Trace) (c : Bool) (p : Point) :
     stJump (B + D) c p = stJump B c p + stJump D c p := by

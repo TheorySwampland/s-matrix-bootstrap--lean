@@ -226,11 +226,11 @@ $$
 
 这里 $P_{n,\theta}=(1-\theta)P_n+\theta P_{n+1}$。轻区 $x\in[4,18]$ 上两侧的 $w_e$ 一致，故跳跃严格等于 $2i\,\sigma_y(x)$。重割线以上 $x>20$，有 $w_e(x)=-r(2c-x)$，而轻区密度已为零，故整个跳跃为零。`regularRow_physical` 对实 $t\le0$ 给出与 `RateFilter.row` 的恒等式。
 
-[RateReconstruction.lean](../output/Froissart/RateReconstruction.lean) 的 `RegularRows.compressedRegion` 给出 `MatchesFilter` 两个区域所需的等式。`RegularRows.high_row` 从 [BoundaryEnergy.lean](../output/Froissart/BoundaryEnergy.lean) 的 `Family.high_absorption` 和同一对 $F,G$ 推出 `partialWave_im_row` 的输入。`compact_absorption` 与 `light_double_jump` 分别处理紧支撑区的吸收及双跳跃。此处尚未加入标量抬升。`RegularRows.family` 仍要求每行零延拓满足 `Cauchy.Regular`，且实际全图册具有能量 `TailEstimate` 与相同权重下的局部转移 Hölder 估计。两区域上的衰减只够用于椭圆估计，不能提供全部图册条件。这两个文件也均未编译。
+[RateReconstruction.lean](../output/Froissart/RateReconstruction.lean) 的 `RegularRows.compressedRegion` 给出 `MatchesFilter` 两个区域所需的等式。`RegularRows.high_row` 从 [BoundaryEnergy.lean](../output/Froissart/BoundaryEnergy.lean) 的 `Family.high_absorption` 和同一对 $F,G$ 推出 `partialWave_im_row` 的输入。`compact_absorption` 与 `light_double_jump` 分别处理紧支撑区的吸收及双跳跃。此处尚未加入标量抬升。`RegularRows.family` 仍要求每行零延拓满足 `Cauchy.Regular`，且实际全图册具有能量 `TailEstimate` 与相同权重下的局部转移 Hölder 估计。两区域上的衰减只够用于椭圆估计，不能提供全部图册条件。这些前提由紧接的全图册估计提供。
 
 ## 全图册的正则性估计
 
-以下推导补足 `RegularRows.family` 的两个输入。对应的全图册 Lean 证明稿尚未通过编译。在 `Deweighted` 的前提上增加 $f_y(4)=f_y(18)=0$，以及单独的空间模估计
+以下推导补足 `RegularRows.family` 的两个输入。对应的全图册估计已经编译并经独立导入核验。在 `Deweighted` 的前提上增加 $f_y(4)=f_y(18)=0$，以及单独的空间模估计
 
 $$
 |f_y(x)-f_y(x')|\le M|x-x'|^{1/8},\qquad y\ge4.
@@ -304,22 +304,22 @@ $$
 
 由于 $7/4<2-\nu$，`TailEstimate.of_log_power` 给出能量估计常数 $C$。$y<4$ 时谱行恒为零，$y<1$ 时两个相邻能量的谱行同时为零。转移估计取 $L$ 即可，并且不依赖所选紧集。`Family.ofSeparate` 再将指数降至 $1/32$，故全域增长指数 $63/32<2$。这一推导只说明给定合适的实密度后如何验证正则性。它没有证明相位锥、不动点存在性或全部偏波酉性。
 
-[RateGlobalLight.lean](../draft/RateGlobalLight.lean) 的 `Spatial` 用上述实函数的假设，`light_clamp` 用 Mathlib 的 `projIcc` 实现端点零延拓，`change_regular` 取较宽常数 $18$ 以便按 $|x-x'|\le h$ 分情况。[RateGlobalMoment.lean](../draft/RateGlobalMoment.lean) 中 `matched_moment_power` 的 $x$ 依赖指数完全消去，`bank_fixed_bound` 使用同一 Cauchy 模估计。[RateGlobalModes.lean](../draft/RateGlobalModes.lean) 的 `power_difference` 直接调用 Mathlib 的 `geom_sum₂_mul`，逐项求和得到 `modeMix_size`、`modeMix_relative` 和 `modeMix_transfer`。
+[RateGlobalLight.lean](../output/Froissart/RateGlobalLight.lean) 的 `Spatial` 用上述实函数的假设，`light_clamp` 用 Mathlib 的 `projIcc` 实现端点零延拓，`change_regular` 取较宽常数 $18$ 以便按 $|x-x'|\le h$ 分情况。[RateGlobalMoment.lean](../output/Froissart/RateGlobalMoment.lean) 中 `matched_moment_power` 的 $x$ 依赖指数完全消去，`bank_fixed_bound` 使用同一 Cauchy 模估计。[RateGlobalModes.lean](../output/Froissart/RateGlobalModes.lean) 的 `power_difference` 直接调用 Mathlib 的 `geom_sum₂_mul`，逐项求和得到 `modeMix_size`、`modeMix_relative` 和 `modeMix_transfer`。
 
-[RateGlobal.lean](../draft/RateGlobal.lean) 将这些界合成为 `Spatial.family`。`Spatial.analytic` 与 `Spatial.crossing` 使用同一 `filteredAmplitude (weighted f)` 和 `filteredBanks (weighted f)`，`Spatial.high_projection` 给出后者所有偶偏波的精确吸收行公式。`Spatial.light_double_jump` 另外假设延迟谱支撑。若 $\|f\|\le M\varepsilon^2$，`chartCost_mul` 将 $C$ 从 `chartCost (M * ε^2)` 改写为 `chartCost M * ε^2`，因而可结合 [Rebuild.lean](../draft/Rebuild.lean) 与 [EllipseFilter.lean](../draft/EllipseFilter.lean)。这一部分仍是关于给定实谱输入的条件证明稿，单谱抬升和种子加入前的解析块本身不满足整题的全部要求。
+[RateGlobal.lean](../output/Froissart/RateGlobal.lean) 将这些界合成为 `Spatial.family`。`Spatial.analytic` 与 `Spatial.crossing` 使用同一 `filteredAmplitude (weighted f)` 和 `filteredBanks (weighted f)`，`Spatial.high_projection` 给出后者所有偶偏波的精确吸收行公式。`Spatial.light_double_jump` 另外假设延迟谱支撑。若 $\|f\|\le M\varepsilon^2$，`chartCost_mul` 将 $C$ 从 `chartCost (M * ε^2)` 改写为 `chartCost M * ε^2`，因而可结合 [Rebuild.lean](../output/Froissart/Rebuild.lean) 与 [EllipseFilter.lean](../draft/EllipseFilter.lean)。这一部分仍是关于给定实谱输入的条件证明稿，单谱抬升和种子加入前的解析块本身不满足整题的全部要求。
 
 ## 固定延拓与相位
 
-本节各模块均为独立未编译证明稿。它们针对 [原稿的固定球延拓](../input/manuscript/work/coupled-map.md#fixed-ball-majorant-and-buffer) 以及 [相位条件](../input/manuscript/work/elastic-phase.md#filter-boundary-in-a-cauchy-coordinate)。原稿相位单篇以 16 为示例，装配时使用 17。以 $q_y(x)$ 表示已去权的辅助行，$M$ 为事先固定的球半径，包含耦合因子。取
+本节中 RateSlice、RateExtend 已通过独立检查，其余的状态见 [进展](STATE.md)。它们针对 [原稿的固定球延拓](../input/manuscript/work/coupled-map.md#fixed-ball-majorant-and-buffer) 以及 [相位条件](../input/manuscript/work/elastic-phase.md#filter-boundary-in-a-cauchy-coordinate)。原稿相位单篇以 16 为示例，装配时使用 17。以 $q_y(x)$ 表示已去权的辅助行，$M$ 为事先固定的球半径，包含耦合因子。取
 
 $$
 S_c=(144/7+560/27)/2,\quad
 C(x)=(\max(x,17)-17)^{1/8},\quad X(x)=\min(17,\max(4,x)).
 $$
 
-[RateSlice.lean](../draft/RateSlice.lean) 用 Mathlib 的 `Real.smoothTransition` 构造能量开关 $\chi$，在对数能量的 $[S_c,560/27]$ 过渡。取 $\theta(x)=1$ 直到 $35/2$，$x\ge141/8$ 时为零。平滑非负缓冲 $\psi$ 支撑于 $[282/16,286/16]$，在 $[283/16,285/16]$ 为一。这些函数有共同 Hölder 界 $K\ge1$。`Slice` 明确要求两端消失，包括 $4,18$，从而闭区间零延拓与截断到端点完全一致。
+[RateSlice.lean](../output/Froissart/RateSlice.lean) 用 Mathlib 的 `Real.smoothTransition` 构造能量开关 $\chi$，在对数能量的 $[S_c,560/27]$ 过渡。取 $\theta(x)=1$ 直到 $35/2$，$x\ge141/8$ 时为零。平滑非负缓冲 $\psi$ 支撑于 $[282/16,286/16]$，在 $[283/16,285/16]$ 为一。这些函数有共同 Hölder 界 $K\ge1$。`Slice` 明确要求两端消失，包括 $4,18$，从而闭区间零延拓与截断到端点完全一致。
 
-[RateExtend.lean](../draft/RateExtend.lean) 取
+[RateExtend.lean](../output/Froissart/RateExtend.lean) 取
 
 $$
 B_y(x)=\theta(x)\big(q_y(X(x))+M C(x)\big),\qquad
@@ -408,7 +408,7 @@ $$
 
 其中 $b^{-3}$ 来自二次扣除。由 $b^{-3} b^{7/4}=b^{-5/4}$，[RateLow.lean](../draft/RateLow.lean) 用统一可积函数给出其上界和两个方向的差估计。若 $y\le v\le2y$ 且 $y\le20$，则 $v-y\le40\log(v/y)$。若 $y>20$，两处同时为零。大于两倍的能量比用上确界估计。
 
-记 $Q_y(x)=\operatorname{sumValue}(f,y,x)=\operatorname{highValue}(f,y,x)+\operatorname{lowValue}(f,y,x)$。[RateSum.lean](../draft/RateSum.lean) 的接口与 [State.lean](../draft/State.lean) 所需反馈量的关系为
+记 $Q_y(x)=\operatorname{sumValue}(f,y,x)=\operatorname{highValue}(f,y,x)+\operatorname{lowValue}(f,y,x)$。[RateSum.lean](../draft/RateSum.lean) 的接口与 [State.lean](../output/Froissart/State.lean) 所需反馈量的关系为
 
 $$
 \operatorname{transferJump}(\operatorname{filteredBanks}(\operatorname{weighted} f),x,y)
@@ -430,9 +430,9 @@ $$
 
 03:50:55 收到 Owner 调低优先级的通知。此前在队的 [独立导入检查](../draft/RateProjectionCheck.lean) 退出码 143，无输出。主端在 04:14:19 通过 [Core.lean](verification/Core.lean) 统一补验了全部 20 条声明。[Core.log](verification/Core.log#L305) 第 305–324 行显示它们，包括 TauCeti 乘积定理、RateMoment 与 RateFilter 的实际波下界及合成，均只依赖标准三公理。其后八个关键类型也均已打印。04:35:46 主端编译通过 RateCompact，增加 321 行。12 个模块共计 2281 行。04:45:35 的 [紧能区统一检查](verification/Compact.log#L117) 覆盖 [原核验清单](../draft/RateCompactCheck.lean)，12 条公理核查只见标准三公理，6 个类型已打印。
 
-解析延伸证明稿的依赖顺序为 `BoundarySeed` 与 `RateFilter` 之后的 `RateAnalytic`，随后 `RateInterpolation`。`RateWeight` 及 `RateCauchy` 为两个独立分支，后者还需 `CauchyJump`。`RateReconstruction` 需 `RateCauchy` 和 `BoundaryEnergy`。五个模块在 05:02–05:08 UTC 已编译，传递公理及类型见 [Rapidity](verification/Rapidity.log)。两分支汇合后按 `RateGlobalLight`、`RateGlobalMoment`、`RateGlobalModes`、`RateGlobal` 的顺序推进。四个全图册新增模块均保留在 `draft/`，用 [RateGlobalCheck.lean](../draft/RateGlobalCheck.lean) 复核最终类型和公理。上述证明稿都没有替代题面的 `exists_froissart_amplitude`。
+解析延伸证明稿的依赖顺序为 `BoundarySeed` 与 `RateFilter` 之后的 `RateAnalytic`，随后 `RateInterpolation`。`RateWeight` 及 `RateCauchy` 为两个独立分支，后者还需 `CauchyJump`。`RateReconstruction` 需 `RateCauchy` 和 `BoundaryEnergy`。五个模块在 05:02–05:08 UTC 已编译，传递公理及类型见 [Rapidity](verification/Rapidity.log)。两分支汇合后按 `RateGlobalLight`、`RateGlobalMoment`、`RateGlobalModes`、`RateGlobal` 的顺序推进。四个全图册模块于 05:10–05:12 UTC 已逐项编译。另有 [独立核验](verification/Kernel.log) 覆盖上述全图册模块及 `RateSlice`、`RateExtend`。上述证明稿都没有替代题面的 `exists_froissart_amplitude`。
 
-后续未编译稿的依赖顺序为
+后续证明稿的依赖顺序为
 
 1. `RateGlobal → RateSlice → RateExtend → RatePhaseCore → RatePhaseWeight → RateReserve → RatePhase`，末项另依赖 `Projection`。
 2. `RatePhase → RateFeedbackWeight → RateFeedbackKernel → RateFeedbackMode → RateFeedback → RateDifference`。
