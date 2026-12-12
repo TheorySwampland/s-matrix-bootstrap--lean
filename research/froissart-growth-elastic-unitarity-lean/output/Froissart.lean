@@ -1,10 +1,12 @@
 module
 
 public import Froissart.BoundaryDensity
+public import Froissart.BoundaryEnergy
 public import Froissart.BoundaryFloor
 public import Froissart.BoundaryLift
 public import Froissart.BoundaryPair
 public import Froissart.BoundaryParametric
+public import Froissart.BoundarySeed
 public import Froissart.CauchyBank
 public import Froissart.CauchyJump
 public import Froissart.Compact
@@ -28,5 +30,6 @@ public import Froissart.RatePair
 public import Froissart.RatePositive
 public import Froissart.Resolvent
 public import Froissart.ScalarHolder
+public import Froissart.ScalarOperator
 public import Froissart.Signed
 public import Froissart.Wave

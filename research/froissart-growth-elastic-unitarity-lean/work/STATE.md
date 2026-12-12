@@ -69,3 +69,13 @@
 ## 固定紧区间与重谱控制
 
 04:33–04:39 UTC。`EllipseIntegrated`、`RateCompact`、`Compact` 和 `Signed` 已逐个无警告编译。51 个模块 12,024 行，保守净新增 10,105 行。详见 [紧能区说明](COMPACT.md)。`compact_of_bands` 与 `exists_of_bands` 在显式早期和晚期输入下成立。`signed_transfer_bound` 另将高阶有符号误差降到跳跃的轻区非负性和重区幂界。这些证明不假设有限自旋截断。全题缺具体实例。新四模块的独立公理审计待运行。
+
+## 实际重构的跳跃、延迟背景和标量算子
+
+04:41–04:45 UTC。`BoundaryEnergy`、`BoundarySeed`、`ScalarOperator` 逐项编过。54 个模块 13,421 行，净新增 11,166 行。新增 `BoundarySeed` 中三条引理移植自 TauCeti，保守按整文件扣除，9 个含移植或改编的文件共 2,255 行。
+
+* [原始能量积分与双谱](BOUNDARY.md) 中 `Family.feedback`、`Family.light_double_jump` 等已接上真实六项重构。`Family` 的行正则与谱支撑仍须由实际滤波行给出。
+* [标量算子](SCALAR.md) 已证 `Window.T_norm`。其 [Cauchy 估计](CAUCHY.md) 覆盖实轴端点。背景平方根只构成延迟种子的一部分。
+* [独立导入记录](verification/Compact.log) 111 条公理查询通过。三份主审计共覆盖 304 个不同声明，均只用标准三公理。该次检查包含上批紧能区证明。尚未运行整题 Comparator。
+
+04:46 UTC。[Ellipse](../output/Froissart/Ellipse.lean) 的第 237 行清理版已重新编译，零警告返回 0。当前 54 个已纳入模块的源码均有对应逐件成功记录。

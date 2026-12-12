@@ -1,0 +1,515 @@
+@norm_ellipseTransfer_sin : ∀ {s r : ℝ},
+  4 ≤ s → 0 < r → ∀ (θ : ℝ), ‖ellipseTransfer s r θ‖ = ellipseVertex s r + (s - 4) * Real.sin (θ / 2) ^ 2
+deriv_ellipseTransfer_sq : ∀ (s : ℝ) {r : ℝ},
+  0 < r → ∀ (θ : ℝ), deriv (ellipseTransfer s r) θ ^ 2 = ellipseTransfer s r θ * (4 - ↑s - ellipseTransfer s r θ)
+@integral_ellipseWeight_two : ∀ {s r : ℝ},
+  16 ≤ s → 1 < r → ellipseVertex s r ≤ 4 → ∫ (t : ℝ) in 0..2 * Real.pi, ellipseWeight 2 s r t ≤ 2 * Real.pi ^ 2
+@integral_ellipseWeight_one : ∀ {s r : ℝ},
+  16 ≤ s → 1 < r → ellipseVertex s r ≤ 4 → ∫ (t : ℝ) in 0..2 * Real.pi, ellipseWeight 1 s r t ≤ 8 * Real.pi * Real.log s
+@contourMass_le_localized : ∀ {A : Point → ℂ} {B : Bank → Point → ℂ},
+  HasBankValues A B →
+    DifferentiableOn ℂ A domain →
+      ∀ {s r p D : ℝ},
+        16 ≤ s →
+          1 < r →
+            ellipseVertex s r < 4 →
+              0 ≤ p →
+                0 ≤ D →
+                  (∀ θ ∈ Set.Icc 0 (2 * Real.pi),
+                      have t := ellipseTransfer s r θ;
+                      ‖bankSlice B (fun x => true) s t‖ ≤
+                        D * (s ^ p * endpointEnvelope 2 s t + endpointEnvelope 1 s t + 1 / s)) →
+                    contourMass B s r ≤ D * ((4 * Real.pi ^ 2 + 18 * Real.pi) * Real.log s * s ^ p)
+@partialWave_le_of_mass : ∀ {A : Point → ℂ} {B : Bank → Point → ℂ},
+  HasBankValues A B →
+    DifferentiableOn ℂ A domain →
+      ∀ {s τ p M C ε : ℝ},
+        16 ≤ s →
+          1 ≤ τ →
+            τ < 4 →
+              contourMass B s (ellipseScale s τ) ≤ C * ε ^ 2 * Real.log s ^ M * s ^ p →
+                ∀ (n : ℕ),
+                  ‖partialWave B n s‖ ≤
+                    2 * C * ε ^ 2 * Real.log s ^ (M + 1) * s ^ (p - 1) *
+                      Real.exp (-↑n * Real.arcosh (1 + 2 * τ / (s - 4)))
+@partialWave_le_localized : ∀ {A : Point → ℂ} {B : Bank → Point → ℂ},
+  HasBankValues A B →
+    DifferentiableOn ℂ A domain →
+      ∀ {s τ p M C ε : ℝ},
+        16 ≤ s →
+          1 ≤ τ →
+            τ < 4 →
+              0 ≤ p →
+                0 ≤ C →
+                  (∀ θ ∈ Set.Icc 0 (2 * Real.pi),
+                      have t := ellipseTransfer s (ellipseScale s τ) θ;
+                      ‖bankSlice B (fun x => true) s t‖ ≤
+                        C * ε ^ 2 * Real.log s ^ M *
+                          (s ^ p * endpointEnvelope 2 s t + endpointEnvelope 1 s t + 1 / s)) →
+                    ∀ (n : ℕ),
+                      ‖partialWave B n s‖ ≤
+                        localizationCost C * ε ^ 2 * Real.log s ^ (M + 2) * s ^ (p - 1) *
+                          Real.exp (-↑n * Real.arcosh (1 + 2 * τ / (s - 4)))
+@Cauchy.Regular.bank_decay : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E]
+  {f : ℝ → E} {μ C R : ℝ},
+  Cauchy.Regular f μ C →
+    0 ≤ R →
+      tsupport f ⊆ Set.Icc (-R) R →
+        ∀ (b : Bool) (z : ℂ),
+          ‖Cauchy.bank f b z‖ ≤ (2 + 2 * R) * (Cauchy.factor μ / 2 * C + ∫ (x : ℝ), ‖f x‖) / (1 + ‖z‖)
+@partialWave_le_ellipseMaximum : ∀ {A : Point → ℂ} {B : Bank → Point → ℂ},
+  HasBankValues A B →
+    DifferentiableOn ℂ A domain →
+      ∀ {s τ K : ℝ},
+        4 < s →
+          0 < τ →
+            τ < 4 →
+              0 ≤ K →
+                (∀ θ ∈ Set.Icc 0 (2 * Real.pi),
+                    ‖bankSlice B (fun x => true) s (ellipseTransfer s (ellipseScale s τ) θ)‖ ≤ K) →
+                  ∀ (n : ℕ),
+                    ‖partialWave B n s‖ ≤
+                      6 * K * √(s * (s - 4)) / τ * Real.exp (-↑n * Real.arcosh (1 + 2 * τ / (s - 4)))
+@partialWave_le_ellipseCompact : ∀ {A : Point → ℂ} {B : Bank → Point → ℂ},
+  HasBankValues A B →
+    DifferentiableOn ℂ A domain →
+      ∀ {s S τ K ε : ℝ},
+        4 < s →
+          s ≤ S →
+            0 < τ →
+              τ < 4 →
+                0 ≤ K →
+                  (∀ θ ∈ Set.Icc 0 (2 * Real.pi),
+                      ‖bankSlice B (fun x => true) s (ellipseTransfer s (ellipseScale s τ) θ)‖ ≤ K * ε ^ 2) →
+                    ∀ (n : ℕ),
+                      ‖partialWave B n s‖ ≤ 6 * K * S / τ * ε ^ 2 * Real.exp (-↑n * Real.arcosh (1 + 2 * τ / (s - 4)))
+'Froissart.norm_ellipsePath_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.norm_ellipsePath_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.norm_transferOfCos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.norm_ellipseTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.norm_ellipseTransfer_sin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.norm_crossed_ellipseTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.deriv_ellipseTransfer_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.norm_deriv_ellipseTransfer_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipseTransfer_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.continuous_ellipseWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipseWeight_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipseWeight_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipseWeight_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.integral_ellipseWeight_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.integral_ellipseWeight_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.ellipseWeight_half_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.integral_ellipseWeight_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.integral_ellipseWeight_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.pairedWeight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.continuous_pairedWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.integral_pairedWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.integral_localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.contourMass_le_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.partialWave_le_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.partialWave_le_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Cauchy.Regular.bank_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.norm_channelBanks_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.contourMass_channelBanks_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.contourMass_le_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.partialWave_le_ellipseMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.partialWave_le_ellipseCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.scaled_qLeg_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.resolvent_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.light_resolvent_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.compact_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.tail_projection_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.compact_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.compact_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.compact_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.compact_α_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.compact_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.partialWave_im_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.compact_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Rate.compact_kernel : ∀ {s x H : ℝ} {n : ℕ},
+  4 < s →
+    x ∈ Set.Icc 15 (31 / 2) →
+      0 < H →
+        4 * s * ↑n ≤ H ^ 2 →
+          ∀ (l : ℕ),
+            Rate.shortLength * Real.exp (-(↑l + H + 1) * Rate.α s Rate.compactPole) / (s - 4) * Rate.r 0 ^ n ≤
+              Rate.tailProjection s n l x
+@Rate.compact_tail : ∀ {s x S : ℝ} {n N : ℕ},
+  s ∈ Set.Icc 22 S →
+    x ∈ Set.Icc 15 (31 / 2) →
+      n ≤ N →
+        ∀ (l : ℕ), Rate.compactConstant S N * Real.exp (-↑l * Rate.α s Rate.compactPole) ≤ Rate.tailProjection s n l x
+@Rate.compact_row : ∀ {s S : ℝ} {n N : ℕ} {θ m : ℝ} {σ : ℝ → ℝ},
+  s ∈ Set.Icc 22 S →
+    n + 1 ≤ N →
+      θ ∈ Set.Icc 0 1 →
+        ContinuousOn σ (Set.Icc 4 18) →
+          (∀ x ∈ Set.Icc 4 18, 0 ≤ σ x) →
+            (∀ x ∈ Set.Icc 15 (31 / 2), m ≤ σ x) →
+              ∀ (l : ℕ),
+                m * (Rate.compactConstant S N * Real.exp (-↑l * Rate.α s Rate.compactPole)) / (2 * Real.pi) ≤
+                  Rate.rowProjection s σ n l θ
+@Rate.compact_comparison : ∀ {S : ℝ},
+  22 ≤ S →
+    ∀ (C : ℝ) {D : ℝ},
+      0 < D →
+        ∀ᶠ (l : ℕ) in Filter.atTop,
+          ∀ s ∈ Set.Icc 22 S,
+            ∀ (ε : ℝ) (z : ℂ),
+              ‖z‖ ≤ C * ε ^ 2 * Real.exp (-↑l * Rate.α s Rate.compactContour) →
+                D * ε ^ 4 * Real.exp (-↑l * Rate.α s Rate.compactPole) ≤ z.im → ‖z‖ ^ 2 ≤ z.im / 4
+@Rate.partialWave_im_compact : ∀ {s S : ℝ} {n N l : ℕ} {θ m ε : ℝ} {σ : ℝ → ℝ} {A : Point → ℂ} {B : Bank → Point → ℂ},
+  s ∈ Set.Icc 22 S →
+    Even l →
+      0 ≤ m →
+        n + 1 ≤ N →
+          θ ∈ Set.Icc 0 1 →
+            ContinuousOn σ (Set.Icc 4 18) →
+              (∀ x ∈ Set.Icc 4 18, 0 ≤ σ x) →
+                (∀ x ∈ Set.Icc 15 (31 / 2), m * ε ^ 4 ≤ σ x) →
+                  HasBankValues A B →
+                    (∀ t ∈ Set.Icc (4 - s) 0, (upperTrace B s t).im = Rate.row σ n θ t + Rate.row σ n θ (4 - s - t)) →
+                      m * Rate.compactConstant S N / (4 * Real.pi) * ε ^ 4 *
+                          Real.exp (-↑l * Rate.α s Rate.compactPole) ≤
+                        (partialWave B l s).im
+@Rate.compact_quarter : ∀ {S : ℝ},
+  22 ≤ S →
+    ∀ (N : ℕ) (C : ℝ) {m : ℝ},
+      0 < m →
+        ∀ᶠ (l : ℕ) in Filter.atTop,
+          Even l →
+            ∀ s ∈ Set.Icc 22 S,
+              ∀ (ε : ℝ) (n : ℕ),
+                n + 1 ≤ N →
+                  ∀ θ ∈ Set.Icc 0 1,
+                    ∀ (σ : ℝ → ℝ),
+                      ContinuousOn σ (Set.Icc 4 18) →
+                        (∀ x ∈ Set.Icc 4 18, 0 ≤ σ x) →
+                          (∀ x ∈ Set.Icc 15 (31 / 2), m * ε ^ 4 ≤ σ x) →
+                            ∀ (A : Point → ℂ) (B : Bank → Point → ℂ),
+                              HasBankValues A B →
+                                (∀ t ∈ Set.Icc (4 - s) 0,
+                                    (upperTrace B s t).im = Rate.row σ n θ t + Rate.row σ n θ (4 - s - t)) →
+                                  ‖partialWave B l s‖ ≤ C * ε ^ 2 * Real.exp (-↑l * Rate.α s Rate.compactContour) →
+                                    ‖partialWave B l s‖ ^ 2 ≤ (partialWave B l s).im / 4
+structure Froissart.Early (B : Trace) (G : ℝ → Trace) : Type
+number of parameters: 2
+fields:
+  Froissart.Early.q : ℝ
+  Froissart.Early.C : ℝ
+  Froissart.Early.D : ℝ
+  Froissart.Early.positive : 0 < self.q
+  Froissart.Early.nonneg : 0 ≤ self.C
+  Froissart.Early.cost : 0 ≤ self.D
+  Froissart.Early.seed : ∀ s ∈ Set.Ioc (35 / 2) 22,
+      ∀ (n : ℕ), Even n → self.q * Real.exp (-↑n * Rate.α s (171 / 10)) ≤ (partialWave B n s).im
+  Froissart.Early.small : ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      ∀ s ∈ Set.Ioc (35 / 2) 22,
+        OnContour (G ε) ε s (18 / 5) self.C ∧
+          ∀ (n : ℕ), Even n → -(self.D * ε ^ 2 * Real.exp (-↑n * Rate.α s 18)) ≤ (partialWave (G ε) n s).im
+constructor:
+  Froissart.Early.mk {B : Trace} {G : ℝ → Trace} (q C D : ℝ) (positive : 0 < q) (nonneg : 0 ≤ C) (cost : 0 ≤ D)
+    (seed :
+      ∀ s ∈ Set.Ioc (35 / 2) 22, ∀ (n : ℕ), Even n → q * Real.exp (-↑n * Rate.α s (171 / 10)) ≤ (partialWave B n s).im)
+    (small :
+      ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+        ∀ s ∈ Set.Ioc (35 / 2) 22,
+          OnContour (G ε) ε s (18 / 5) C ∧
+            ∀ (n : ℕ), Even n → -(D * ε ^ 2 * Real.exp (-↑n * Rate.α s 18)) ≤ (partialWave (G ε) n s).im) :
+    Early B G
+structure Froissart.Late (B : Trace) (G : ℝ → Trace) : Type
+number of parameters: 2
+fields:
+  Froissart.Late.c : ℝ
+  Froissart.Late.δ : ℝ
+  Froissart.Late.pos : 0 < self.c
+  Froissart.Late.width : 0 < self.δ
+  Froissart.Late.narrow : self.δ ≤ 1 / 100
+  Froissart.Late.seed : ∀ (s : ℝ), 22 ≤ s → ∀ (n : ℕ), Even n → 0 < (partialWave B n s).im
+  Froissart.Late.real : ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      ∀ x ∈ Set.Icc 15 (31 / 2),
+        ∀ t ∈ thresholdCell self.δ, self.c * ε ^ 2 * √(t - 4) ≤ (transferJump (ε • B + G ε) x t).re
+  Froissart.Late.contour : ∀ (S : ℝ),
+      22 ≤ S →
+        ∃ C,
+          0 ≤ C ∧ ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0), ∀ s ∈ Set.Icc 22 S, OnContour (G ε) ε s Rate.compactContour C
+constructor:
+  Froissart.Late.mk {B : Trace} {G : ℝ → Trace} (c δ : ℝ) (pos : 0 < c) (width : 0 < δ) (narrow : δ ≤ 1 / 100)
+    (seed : ∀ (s : ℝ), 22 ≤ s → ∀ (n : ℕ), Even n → 0 < (partialWave B n s).im)
+    (real :
+      ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+        ∀ x ∈ Set.Icc 15 (31 / 2), ∀ t ∈ thresholdCell δ, c * ε ^ 2 * √(t - 4) ≤ (transferJump (ε • B + G ε) x t).re)
+    (contour :
+      ∀ (S : ℝ),
+        22 ≤ S →
+          ∃ C,
+            0 ≤ C ∧
+              ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0), ∀ s ∈ Set.Icc 22 S, OnContour (G ε) ε s Rate.compactContour C) :
+    Late B G
+def Froissart.SpinCost : Trace → Trace → ℝ → ℝ → ℝ → ℕ → Prop :=
+fun B D ε L s l => 4 * ‖partialWave D l s‖ ^ 2 ≤ (partialWave D l s).im + L * ε ^ 2 * (partialWave B l s).im
+@compact_double : ∀ {s : ℝ}, 4 < s → s ≤ 22 → Rate.α s (171 / 10) ≤ 2 * Rate.α s (18 / 5)
+'Froissart.compact_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+@compact_heavy : ∀ {s : ℝ}, 4 < s → Rate.α s (171 / 10) ≤ Rate.α s 18
+'Froissart.compact_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@signed_cost : ∀ {C D ε q : ℝ} {z w : ℂ} {r : ℝ},
+  ε ∈ Set.Ioc 0 1 →
+    0 < q →
+      0 ≤ D →
+        0 ≤ r →
+          q * r ≤ z.im →
+            ‖w‖ ^ 2 ≤ C ^ 2 * ε ^ 4 * r →
+              -(D * ε ^ 2 * r) ≤ w.im → 4 * ‖w‖ ^ 2 ≤ w.im + (4 * C ^ 2 + D) / q * ε ^ 2 * z.im
+'Froissart.signed_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Early.bound : ∀ {p R U : ℝ} {B : Trace} {F : ℝ → Point → ℂ} {G : ℝ → Trace} (h : Early B G),
+  0 < R →
+    (∀ ε ∈ Set.Ioc 0 R, Coupled p ε U B (F ε) (G ε)) →
+      ∃ L,
+        ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0), ∀ s ∈ Set.Ioc (35 / 2) 22, ∀ (l : ℕ), Even l → SpinCost B (G ε) ε L s l
+'Froissart.Early.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@seed_min : ∀ {S : ℝ} {A : Point → ℂ} {B : Trace},
+  HasBankValues A B →
+    22 ≤ S →
+      (∀ s ∈ Set.Icc 22 S, ∀ (n : ℕ), Even n → 0 < (partialWave B n s).im) →
+        ∀ (N : ℕ), ∃ q, 0 < q ∧ ∀ s ∈ Set.Icc 22 S, ∀ n < N, Even n → q ≤ (partialWave B n s).im
+'Froissart.seed_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Late.bound : ∀ {p R U S : ℝ} {A : Point → ℂ} {B : Trace} {F : ℝ → Point → ℂ} {G : ℝ → Trace} (h : Late B G),
+  0 < R →
+    22 ≤ S →
+      0 ≤ p →
+        p < 2 →
+          Amplitude p A B →
+            (∀ ε ∈ Set.Ioc 0 R, Coupled p ε U B (F ε) (G ε)) →
+              ∃ L,
+                ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0), ∀ s ∈ Set.Icc 22 S, ∀ (l : ℕ), Even l → SpinCost B (G ε) ε L s l
+'Froissart.Late.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@compact_of_bands : ∀ {p K R U : ℝ} {A : Point → ℂ} {B : Trace} {F : ℝ → Point → ℂ} {G : ℝ → Trace} (h₁ : Early B G)
+  (h₂ : Late B G),
+  0 < R →
+    0 ≤ p →
+      p < 2 → Amplitude p A B → SeedInput B K → (∀ ε ∈ Set.Ioc 0 R, Coupled p ε U B (F ε) (G ε)) → CompactInput B G
+'Froissart.compact_of_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exists_of_bands : ∀ {p K R U C : ℝ} {A : Point → ℂ} {B : Trace} {F : ℝ → Point → ℂ} {G : ℝ → Trace} {M cB : ℝ},
+  0 ≤ p →
+    p < 2 →
+      0 < R →
+        Amplitude p A B →
+          SeedInput B K →
+            0 < cB →
+              Filter.Tendsto (fun s => crossSection B s / Real.log s ^ 2) Filter.atTop (nhds cB) →
+                (∀ ε ∈ Set.Ioc 0 R, Coupled p ε U B (F ε) (G ε)) →
+                  ∀ (h₁ : Early B G) (h₂ : Late B G),
+                    (∀ᶠ (t : ℝ) in Filter.atTop,
+                        ∀ ε ∈ Set.Ioc 0 R,
+                          ∀ x ∈ Set.Icc (81 / 20) Rate.b,
+                            ε * (upperTrace B t 0).im ≤ (transferJump (ε • B + G ε) x t).re) →
+                      (∀ᶠ (s : ℝ) in Filter.atTop,
+                          ∀ ε ∈ Set.Ioc 0 R,
+                            contourMass (G ε) s (ellipseScale s Rate.τ) ≤
+                              C * ε ^ 2 * Real.log s ^ M * s ^ Rate.p Rate.τ) →
+                        ∃ A B,
+                          Admissible A B ∧
+                            ∃ cLower cUpper s₀,
+                              0 < cLower ∧
+                                cLower ≤ cUpper ∧
+                                  16 < s₀ ∧
+                                    ∀ s ≥ s₀,
+                                      cLower ≤ crossSection B s / Real.log s ^ 2 ∧
+                                        crossSection B s / Real.log s ^ 2 ≤ cUpper
+'Froissart.exists_of_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+@weightQ_strip : ∀ {s t : ℝ},
+  4 < s → 18 ≤ t → ∀ (k : ℕ), weightQ s (k + 2) t ≤ Real.exp (-↑k * Rate.α s 18) * weightQ s 2 t
+'Froissart.weightQ_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@weightQ_exponential : ∀ {s t : ℝ} {n : ℕ},
+  s ∈ Set.Ioc (35 / 2) 22 → 18 ≤ t → 2 ≤ n → weightQ s n t ≤ 8 ^ 2 * 9 ^ 3 * Real.exp (-↑n * Rate.α s 18) * (t ^ 3)⁻¹
+'Froissart.weightQ_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+@signed_transfer_bound : ∀ {s p C : ℝ} {n : ℕ} {A : Point → ℂ} {B : Trace},
+  Amplitude p A B →
+    0 ≤ p →
+      p < 2 →
+        s ∈ Set.Ioc (35 / 2) 22 →
+          Even n →
+            2 ≤ n →
+              0 ≤ C →
+                (∀ t ∈ Set.Ioc 4 18, 0 ≤ (transferJump B s t).im) →
+                  (∀ (t : ℝ), 18 < t → -(C * t ^ p) ≤ (transferJump B s t).im) →
+                    -(signedConstant p C * Real.exp (-↑n * Rate.α s 18)) ≤ (partialWave B n s).im
+'Froissart.signed_transfer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Density.bank_zero : ∀ {f : ℝ → ℂ} {μ C : ℝ}, Density f μ C → ∀ (b : Bool), Cauchy.bank f b 0 = Cauchy.transform f 0
+@Density.norm_twiceBank_le : ∀ {f : ℝ → ℂ} {μ C : ℝ},
+  Density f μ C → ∀ {b : Bool} {s : ℂ}, OnSide b s → ‖twiceBank f b s‖ ≤ Cauchy.factor μ * C * ‖s‖ ^ (2 - μ)
+@TailEstimate.density : ∀ {f : ℝ → ℂ} {μ C : ℝ}, TailEstimate f μ C → Density (compress f) μ (4 * C)
+@Rows.reconstruct : ∀ {μ C : ℝ} {D : ℂ → ℝ → ℂ} {E : Bool → ℂ → ℝ → ℂ},
+  Rows D E μ C → AnalyticBlock (2 - μ) (reconstructed D) (reconstructedBanks E)
+@Family.oriented_integral : ∀ {μ C : ℝ} {F : ℝ → ℂ → ℂ} {G : ℝ → Bool → ℂ → ℂ},
+  Family F G μ C →
+    ∀ {p : Point},
+      p ∈ pairDomain →
+        MeasureTheory.IntegrableOn (energyIntegrand (fun y => F y p.2) p.1) (Set.Ioi 0) MeasureTheory.volume ∧
+          oriented (compressedRows F) p = ∫ (y : ℝ) in Set.Ioi 0, energyIntegrand (fun y => F y p.2) p.1 y
+@Family.reconstruction : ∀ {μ C : ℝ} {F : ℝ → ℂ → ℂ} {G : ℝ → Bool → ℂ → ℂ},
+  Family F G μ C →
+    0 < 2 - μ ∧
+      2 - μ < 2 ∧
+        AnalyticBlock (2 - μ) (reconstructed (compressedRows F)) (reconstructedBanks (compressedCharts G)) ∧
+          ∀ p ∈ domain,
+            reconstructed (compressedRows F) p = reconstructed (compressedRows F) (p.2, p.1) ∧
+              reconstructed (compressedRows F) p = reconstructed (compressedRows F) (p.1, coordinate Channel.u p)
+@Family.feedback : ∀ {μ C : ℝ} {F : ℝ → ℂ → ℂ} {G : ℝ → Bool → ℂ → ℂ},
+  Family F G μ C →
+    ∀ {v : ℝ},
+      0 < v →
+        ∀ (x : ℝ) (a c : Bool),
+          tJump (reconstructedBanks (compressedCharts G)) a c (↑x, ↑v) =
+            2 * Complex.I * (G v a ↑x + G v c ↑(4 - x - v)) +
+              (↑Real.pi)⁻¹ *
+                (twiceBank (compress (Reconstruction.transferJump G v)) a ↑x +
+                  twiceBank (compress (Reconstruction.transferJump G v)) c ↑(4 - x - v))
+@Family.high_absorption : ∀ {μ C : ℝ} {F : ℝ → ℂ → ℂ} {G : ℝ → Bool → ℂ → ℂ},
+  Family F G μ C →
+    ∀ {s t : ℝ},
+      4 ≤ s →
+        t ∈ Set.Icc (4 - s) 0 →
+          (∀ (y : ℝ), 0 < y → G y true ↑s = G y false ↑s) →
+            ↑(upperTrace (reconstructedBanks (compressedCharts G)) s t).im = F s ↑t + F s ↑(4 - s - t)
+@Family.compact_absorption : ∀ {μ C : ℝ} {F : ℝ → ℂ → ℂ} {G : ℝ → Bool → ℂ → ℂ} {Y : ℝ},
+  Family F G μ C →
+    Delayed G Y →
+      ∀ {s t : ℝ},
+        4 ≤ s →
+          s ≤ Y →
+            t ∈ Set.Icc (4 - s) 0 →
+              ∀ (σ : ℝ → ℝ → ℝ),
+                (∀ y > Y, Reconstruction.transferJump G s y = 2 * Complex.I * ↑(σ y s)) →
+                  (upperTrace (reconstructedBanks (compressedCharts G)) s t).im =
+                    Real.pi⁻¹ * ∫ (y : ℝ) in Set.Ioi Y, σ y s * (realKernel y t + realKernel y (4 - s - t))
+@Family.compact_feedback : ∀ {μ C : ℝ} {F : ℝ → ℂ → ℂ} {G : ℝ → Bool → ℂ → ℂ} {Y : ℝ},
+  Family F G μ C →
+    Delayed G Y →
+      0 ≤ Y →
+        ∀ {v x : ℝ},
+          0 < v →
+            v ≤ Y →
+              x < Y →
+                4 - x - v < Y →
+                  ∀ (a c : Bool) (σ : ℝ → ℝ),
+                    (∀ y > Y, Reconstruction.transferJump G v y = 2 * Complex.I * ↑(σ y)) →
+                      tJump (reconstructedBanks (compressedCharts G)) a c (↑x, ↑v) =
+                        2 * Complex.I *
+                          ↑(Real.pi⁻¹ * ∫ (y : ℝ) in Set.Ioi Y, σ y * (realKernel y x + realKernel y (4 - x - v)))
+@Family.light_double_jump : ∀ {μ C : ℝ} {F : ℝ → ℂ → ℂ} {G : ℝ → Bool → ℂ → ℂ} {Y : ℝ},
+  Family F G μ C →
+    Delayed G Y →
+      ∀ {x v : ℝ},
+        0 < x →
+          x ≤ Y →
+            0 < v →
+              ∀ (c : Bool) {η : ℂ},
+                Reconstruction.transferJump G x v = 2 * Complex.I * η →
+                  stJump (reconstructedBanks (compressedCharts G)) c (↑x, ↑v) = (2 * Complex.I) ^ 2 * η
+@transferJump_cauchy : ∀ {μ C : ℝ} {G : ℝ → Bool → ℂ → ℂ} {η : ℝ → ℂ},
+  Cauchy.Regular η μ C →
+    ∀ (y v : ℝ),
+      (∀ (b : Bool), G y b ↑v = (↑Real.pi)⁻¹ * Cauchy.bank η b ↑v) →
+        Reconstruction.transferJump G v y = 2 * Complex.I * η v
+@Family.double_jump : ∀ {μ C : ℝ} {F : ℝ → ℂ → ℂ} {G : ℝ → Bool → ℂ → ℂ},
+  Family F G μ C →
+    ∀ {x v : ℝ},
+      0 < x →
+        0 < v →
+          ∀ (c : Bool),
+            stJump (reconstructedBanks (compressedCharts G)) c (↑x, ↑v) =
+              2 * Complex.I * (Reconstruction.transferJump G v x + Reconstruction.transferJump G x v)
+@Family.ofSeparate : ∀ {μ C : ℝ} {F : ℝ → ℂ → ℂ} {G : ℝ → Bool → ℂ → ℂ},
+  (∀ (y : ℝ), 0 < y → DifferentiableOn ℂ (F y) {z | ¬OnCut z}) →
+    (∀ (y : ℝ), 0 < y → ∀ (z : ℂ), ¬OnCut z → F y (star z) = star (F y z)) →
+      (∀ (y : ℝ), 0 < y → ∀ (b : Bool) (z : ℂ), OnSide b z → ¬OnCut z → G y b z = F y z) →
+        (∀ (b : Bool) (z : ℂ), OnSide b z → TailEstimate (fun y => G y b z) μ C) →
+          (∀ (b : Bool),
+              ∀ K ⊆ {z | OnSide b z},
+                IsCompact K →
+                  ∃ L,
+                    0 ≤ L ∧
+                      ∀ t ∈ K,
+                        ∀ t' ∈ K, ∀ (y : ℝ), 1 ≤ y → dist (G y b t) (G y b t') ≤ L * y ^ (2 - μ) * dist t t' ^ μ) →
+            Family F G (μ / 2) C
+@product_block : ∀ {T : ℝ}, 4 ≤ T → AnalyticBlock 0 (channelProduct (profile T)) (channelProductBanks (chart T))
+@positive_below : ∀ {T : ℝ},
+  4 ≤ T →
+    ∀ {s t : ℝ},
+      s ≤ T →
+        t ∈ Set.Icc (4 - s) 0 →
+          0 < (upperTrace (channelProductBanks (chart T)) s t).re ∧
+            (upperTrace (channelProductBanks (chart T)) s t).im = 0
+@absorption : ∀ {T : ℝ},
+  4 ≤ T →
+    ∀ {s t : ℝ},
+      T ≤ s →
+        t ∈ Set.Icc (4 - s) 0 →
+          (upperTrace (channelProductBanks (chart T)) s t).im =
+            √(s - T) / s * (realProfile T t + realProfile T (4 - s - t))
+@product_jump : ∀ {T : ℝ},
+  4 ≤ T →
+    ∀ (s t : ℝ) (c : Bool),
+      stJump (channelProductBanks (chart T)) c (↑s, ↑t) = (2 * Complex.I) ^ 2 * ↑(√(s - T) / s * (√(t - T) / t))
+@smallRoot_block : ∀ {U V : ℝ}, 1 ≤ U - V → 4 ≤ V → SlitBlock 0 (smallRoot U V false) (smallRoot U V)
+'Froissart.Reconstruction.Density.bank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Density.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Density.agree_of_offSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Density.integral_of_offSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Density.twice_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Density.norm_twiceBank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Density.twiceBank_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.twiceBank_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.differentiableOn_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.star_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Rows.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.reconstructed_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.TailEstimate.raised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.TailEstimate.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Density.eq_energy_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Density.integrable_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Family.oriented_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Family.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.conjugate_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.physical_tJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Density.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Family.feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Family.high_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Family.transfer_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Family.compact_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Family.compact_feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Family.gap_feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Family.light_double_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.transferJump_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Family.double_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.TailEstimate.of_log_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.TailEstimate.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Reconstruction.Family.ofSeparate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex.sq_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex.sqrt_re_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex.sqrt_im_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Background.root_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Background.chart_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Background.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Background.product_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Background.positive_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Background.positive_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Background.absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Background.product_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Background.product_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Background.smallRoot_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Background.smallRoot_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Background.smallRoot_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Window.analyticBlock : ∀ (D : Window) (Z : D.Data), AnalyticBlock 0 (D.amplitude Z) (D.trace Z)
+Window.T_apply : ∀ (D : Window) (Z : D.Data) (s : ↑(Band D.H)), BoundedHolder.value (D.T Z) s = D.realProjection Z s
+Window.T_norm : ∀ (D : Window), ‖D.T‖ ≤ 3 / 2 * (D.channelBound + D.channelModulus)
+'Froissart.Scalar.Window.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.analyticBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.sample_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.projected_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.T_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.T_norm' depends on axioms: [propext, Classical.choice, Quot.sound]

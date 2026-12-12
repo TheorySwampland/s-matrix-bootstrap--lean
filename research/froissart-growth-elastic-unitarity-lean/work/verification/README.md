@@ -19,3 +19,7 @@ uv run --no-project work/check.py ../work/verification/Core.lean
 ## Transfer
 
 [Transfer.lean](Transfer.lean) and [Transfer.log](Transfer.log) cover the inversion and two pointwise floors. The check completed at 04:32:38 UTC with status 0. All 35 axiom queries returned exactly the same three standard axioms. See the complete types of [Amplitude.inversion](Transfer.log#L46), [LowInput.of_defect](Transfer.log#L48), and [exists_of_filtered](Transfer.log#L208). The final existential expression again matches the locked Challenge exactly. All additional hypotheses appear before that conclusion.
+
+## Compact intervals and spectral reconstruction
+
+[Compact.lean](Compact.lean) independently imports the compact estimates, energy reconstruction, delayed background and compact scalar operator. The [log](Compact.log) is from 04:45:35 UTC on 2026-12-12. All 111 axiom queries returned the three standard axioms. The three main logs together include 304 distinct declarations after deduplication. Relevant types include [exists_of_bands](Compact.log#L292), [signed_transfer_bound](Compact.log#L326), [Family.feedback](Compact.log#L358), [Family.light_double_jump](Compact.log#L400), [smallRoot_block](Compact.log#L455) and [Window.T_norm](Compact.log#L508). The augmentation of the audit file with the boundary and scalar checks occurred before this run.
