@@ -15,7 +15,6 @@ unit = Path(__file__).resolve().parent.parent
 project = unit / "output"
 record = unit / "work" / "verification"
 cache = unit / ".cache" / "compare"
-cache.mkdir(parents=True, exist_ok=True)
 namespace = "ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity"
 target = namespace + ".exists_froissart_amplitude"
 modules = {"challenge": "Challenge", "solution": "Froissart.Solution"}
@@ -139,6 +138,7 @@ def judge():
 
 
 if __name__ == "__main__":
+    cache.mkdir(parents=True, exist_ok=True)
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["build-challenge", "challenge", "solution", "judge"])
     stage = parser.parse_args().stage

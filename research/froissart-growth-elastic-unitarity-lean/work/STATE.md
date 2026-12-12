@@ -136,3 +136,11 @@
 * [SeedWitness.profile](verification/Completion.log#L348) 于 06:31:22 通过，[SeedWitness.high](verification/Completion.log#L1083) 于 06:35:04 通过。[主定理](../output/Froissart/Solution.lean#L12) 于 06:35:06 单独编译通过，06:35:22 的[独立检查](verification/Target.log)给出实际类型、证明项与三项标准传递公理。06:35:55 的[末批审计](verification/Completion.log)覆盖 254 条公理查询。十一份阶段检查与目标独立检查去重后共 2,058 个声明，全部仅用三项标准公理。公共入口 06:36:48 成功。
 * [题面与解答](verification/Export.json) 独立导出。解答在原始 Challenge 单独编译之前导出。题面有原始占位警告。06:41:21 的[原始 Comparator 报告](verification/Comparator.json)判定 `accepted`。锁版目标的陈述、公理与默认内核均成功。macOS 上 `sandboxed=false`。因使用两份已有导出，报告将依赖解析、两次构建和两次导出列为 `skipped`。实际分项命令见[核验表](verification/Compare.tsv)，未全编或运行其他检查器。
 * 工作目录内保留[原始输入](../input/README.md)、[源码散列](verification/Source.sha256)、[构建表](verification/Build.tsv)、导出与审计脚本。未推送或发布。本机原稿保留原版本，光学变体及新的全自旋估计不构成对原稿每个公式的复核。
+
+## 恢复与交付复核
+
+06:43–06:52 UTC。源码与判定已在本仓 `be6f0d33eabd18599f75b857cf39426b74192dc1` 保存。补齐[双语说明](../output/PROOF.md)、[原稿映射](MAP.md)、[跳跃证明](TRANSFER.md)、[复用清单](../output/REUSE.md)与[恢复步骤](../output/README.md)。以 `24a73e0` 的 Git 对象核对 33 份原稿材料，以 `72201c4` 的原始字节核对 6 份题面材料，均一致。见[输入散列](verification/Input.sha256)。
+
+* [只读复核](readback.py) 计得 2,088 次传递公理查询，2,058 个不同声明。实际解答模块的本地导入闭包有 216 个文件，另加公开总入口为 217 个，覆盖全部交付的 Lean 源码。27 个直接复用的 TauCeti 缓存均有相同版本的本地源码和哈希。
+* [恢复脚本](restore.py) 已在本单元的忽略缓存目录中独立生成约 2.7 MiB 的无构建产物源码树。217 个源码、原题及配置的哈希核对通过。仅把单独的 Challenge 库输入目录改到工程内，便于在 Linux 沙箱中读取。该副本未执行构建，已验收的工程及报告不变。
+* 重新核对了两份本机独立导出与入口 olean 的散列，均与 [Export.json](verification/Export.json) 一致。验收后未再运行 Lean。早期阶段的“尚未完成”均指该时点或相应的条件引理。原光滑概率窗的备用稿保存在 `draft/`，不属于整题导入闭包。

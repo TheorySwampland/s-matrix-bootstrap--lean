@@ -1,6 +1,6 @@
 # 割线边值与偏波投影
 
-以下定理使用 [锁定定义](../input/atlas/Definition.lean)，没有导入带占位的 Challenge。命名空间为 `Froissart`。**这些结论验证了边界、合成与投影步骤，尚未给出满足全部偏波酉性的振幅。**
+以下定理使用 [锁定定义](../input/atlas/Definition.lean)，没有导入带占位的 Challenge。命名空间为 `Froissart`。本节涵盖边界、合成与投影步骤。其余条件的完成见[双语证明索引](../output/PROOF.md)。
 
 ## 核验状态
 
@@ -59,9 +59,9 @@ $$
    $$
    \operatorname{Im}\mathcal C(s+i0,t)=\frac1\pi\int_Y^\infty\sigma_y(s)\,[K_2(y,t)+K_2(y,4-s-t)]\,dy.
    $$
-   草稿中的 `realKernel y t` 正是 $t^2/[y^2(y-t)]$，$\sigma$ 的参数顺序是先 $y$ 后 $s$。该公式只描述六项重构，种子和单谱提升的虚部需分别相加。
+   源码中的 `realKernel y t` 正是 $t^2/[y^2(y-t)]$，$\sigma$ 的参数顺序是先 $y$ 后 $s$。该公式只描述六项重构，种子和单谱提升的虚部需分别相加。
 4. 用已验的 `partialWave_rescale`，令 $v=\sqrt{(s-4)/s}$、$\delta=s-4$。在实密度可测且 $|\sigma_y(s)|\le M y^p$、$p<2$ 的条件下，换序可用 $y^{p-3}$ 控制，$t\leftrightarrow u$ 使两项相等。每项的角平均是 $J_2(s,y)=\delta^2 y^{-3}\int_0^1\theta^2/(1+\delta\theta/y)\,d\theta$，故 $\operatorname{Im}a_0[\mathcal C]=v\pi^{-1}\int_Y^\infty \sigma_y(s)J_2(s,y)\,dy$。再除以 $v^2$ 得到原稿 $d_q$，通过 $\sqrt{s}\delta^{3/2}$ 的形式连续延至阈值零值。此换序和标量算子估计由单谱投影部分另行处理。`Family.compact_absorption` 本身没有证明投影换序或弹性恒等式。
-5. 对 $\ell>0$，两次减除留下的角度无关项为 $-2/y+\delta/y^2$，利用与常数的正交性消去。奇波另由交换对称性消去。剩余偶波仍需相应的解析展开、交换积分和双谱核定理才能推出弹性关系。
+5. 对 $\ell>0$，两次减除留下的角度无关项为 $-2/y+\delta/y^2$，利用与常数的正交性消去。奇波另由交换对称性消去。剩余偶波的弹性关系由[反演与投影](DISPERSION.md)和[物理核](PROFILE.md)得到。
 
 ## 延迟背景
 
@@ -98,7 +98,7 @@ $$
   $$
   2D+\frac{2(E+18\kappa^2)}{\kappa-K}.
   $$
-  同一组合振幅继承原 $B$ 的光学极限、解析块、交叉对称性及全部种子条件。此处 $B$ 必须来自满足 `Amplitude p A B` 的同一 $A$，且 $p\ge0$。三项对数项在紧能区的比较、在高能区的直接扇形与交叉误差、以及其正向增长系数仍需独立给出。
+  同一组合振幅继承原 $B$ 的光学极限、解析块、交叉对称性及全部种子条件。此处 $B$ 必须来自满足 `Amplitude p A B` 的同一 $A$，且 $p\ge0$。光学三项的紧能区比较、高能直接扇形、交叉误差与正向增长系数见[显式光学分量](OPTICAL.md)。
 
 ## 正向普通极限
 
@@ -113,13 +113,15 @@ $$
 $$
 其上侧迹误差假设是最终不超过 $s$，可由任何固定有界误差给出。
 
+以下前三项和 `selected_coefficient_pos` 属于[原平滑窗备选稿](../draft/SeedSmear.lean)，未实编通过。其余一般系数与截距公式见[实编输出](verification/Seed.log#L655)。
+
 * `OnWindow μ` 只要求概率测度 $\mu$ 集中于 $[18,19]$。`realLog μ v` 是 $\int\log|x-v|\,d\mu(x)$，`smear μ z` 是 $\int\operatorname{Log}(x-z)\,d\mu(x)$。`OnWindow.realLog_one` 保证 $\log17\le L\le\log18$。当 $s\ge38$，$|x-s|$ 与 $|x-(4-s)|$ 均在 $[s-19,s+19]$ 中。对比值和倒数各用 $\log a\le a-1$，每项误差至多 $38/s$，`OnWindow.profile_error` 对和给出 $76/s$。
 * `OnWindow.forwardH_upper` 对实际复对数积分的 $L(z)+L(4-z)-L(1)$ 取上侧极限。在离支撑至少 $2$ 的实点 $v$ 附近，半径 $1$ 内以 $20+|v|+\pi$ 控制复对数范数，故可用支配收敛。该步骤不要求一般谱窗内部端点正则性，也没有推出它。
 * `forward_bank` 将真实振幅在 $(z,0)$ 的上半平面趋近送入锁定 `approachSet`。`OnWindow.limit_of_two` 的输入为 `HasBankValues A B`、域内正向恒等式 $A(z,0)=F_0(H_0(z))+R(z)+S(z)$ 和两个余项在足够大能量的上侧邻域各有统一常数界。无需给两个余项另行指定边值。由 `smear_density`、`realLog_density`、`limit_of_density` 可直接换回非负、归一化实密度 $\sigma$ 的 Lebesgue 积分约定。
 * `beta_zero` 给出 $\beta(0)=1$，`trajectory_deriv` 由平方根恒等式微分给出 $d=g/(4a)$，$a=\sqrt{17}$。`mean_mem` 与 `selected_coefficient_pos` 处理 $g=1/2000$ 以及支撑在 $[1,2]$ 的概率分布，因 $1\le m\le2$ 而得正系数。该极限可作为 `Background.Comparison.assemble` 的光学输入。背景 $G$ 的加入保持此系数。
 * `divided_limit` 先在 $w$ 变量中处理 $\Gamma(H,r+\lambda\gamma(w))-\Gamma(H,r+\lambda\gamma(-w))$ 除以 $w$ 的复极限，再代入 $w=\sqrt v$。由 $\gamma(0)=0$，在 $\cos(\pi r/2)\ne0$ 时可去值为 $2\lambda d\,\partial_r\Gamma(H,r)$。`removed` 直接使用原商的穿孔极限。`average_eq` 利用这个值对 $\lambda$ 的线性，先对概率分布积分，避免交换求导和积分。
 * `gammaSlope_deriv_zero` 给出 $\partial_r^2\Gamma(H,0)=-e^{H/2}(H^2+\pi^2)/4$。`average_deriv` 与 `intercept_formula` 再乘原始因子 $2\beta(0)$，在每个固定的复参数 $H$ 上得到前文使用的 $F_0$。这一部分复用已有导入链中的 Mathlib 三角函数求导和差商极限，没有新加依赖。
-* 尚缺整体种子的解析构造、在同一振幅上识别该零转移项和两个交叉项、交叉项的实际界及前节的比较条件。概率窗相关的 OnWindow 和密度引理已单独拆出。
+* [最终正向极限](../output/Froissart/SeedOpticalLimit.lean) 采用双根对数、指数平方根轨迹和无正割项，已在同一光学振幅上控制两个剩余项。
 
 ## 复用与范围
 
@@ -132,10 +134,10 @@ $$
 
 ## English summary
 
-The bank geometry is verified for the pinned two-variable definition. Every approach filter is nontrivial, including at a double endpoint. Two systems of traces for the same amplitude agree whenever their signs coincide on the open lips. Consequently the physical $t,u$ exchange and both partial-wave thresholds follow without additional boundary assumptions. Independent closed half-plane charts give the full joint limit of an oriented kernel. The six-term sum preserves the prescribed exponent, and its mixed jump counts both orientations once. These are analytic and algebraic components. A proof of the coupled spectral fixed point and all-spin margins is still required.
+The bank geometry is verified for the pinned two-variable definition. Every approach filter is nontrivial, including at a double endpoint. Two systems of traces for the same amplitude agree whenever their signs coincide on the open lips. Consequently the physical $t,u$ exchange and both partial-wave thresholds follow without additional boundary assumptions. Independent closed half-plane charts give the full joint limit of an oriented kernel. The six-term sum preserves the prescribed exponent, and its mixed jump counts both orientations once. The [complete theorem](../output/Froissart/Solution.lean) also supplies the spectral fixed point and the all-spin estimates.
 
-The compiled reciprocal-energy module proves that a common logarithmic Hölder bound yields a compact density. The oriented integral in the reciprocal coordinate extends holomorphically across zero, with compatible charts and global growth of order $2-\mu$ for $0<\mu<1$. Its transitive axiom audit is pending. The unbounded-energy substitution, support-separated feedback and explicit square-root background are drafted in `BoundaryEnergy` and `BoundarySeed`. Neither draft has been compiled yet.
+The reciprocal-energy module turns a common logarithmic Hölder bound into a compact density. The oriented integral in the reciprocal coordinate extends holomorphically across zero, with compatible charts and global growth of order $2-\mu$ for $0<\mu<1$. The energy substitution and the background are checked in [Compact](verification/Compact.log) and [Seed](verification/Seed.log).
 
-The uncompiled `BackgroundWave` draft uses the normalized transfer jump of the explicit product background. It restricts the nonnegative inversion integral to a fixed strip from 17.01 to 17.02 and treats spin zero directly. The resulting proposed estimate is uniform in every even spin on the closed energy interval from 17.5 to 22, using the enlarged transfer 17.1. The same draft derives a quadratic constant 18 for the product background and gives a conditional theorem for adding it to the actual remaining seed trace. Control of the logarithmic seed terms remains separate.
+[BackgroundWave](../output/Froissart/BackgroundWave.lean) restricts the nonnegative inversion integral to a fixed strip from 17.01 to 17.02 and treats spin zero directly. Its estimate is uniform over all even spins on the closed energy interval from 17.5 to 22. The same module proves a quadratic estimate with constant 18 for the product background and a conditional assembly theorem.
 
-The uncompiled `SeedForward` draft derives the forward intercept formula from the removable divided difference, computes its imaginary part on the upper bank and reduces the coefficient to an ordinary limit. The proposed proof obtains the bank of the actual smeared logarithm from its lower complex lip and shows an error at most $76/s$ for the real profile. With a bounded remainder, the resulting optical coefficient is $32\pi\gamma'(0)\bar\lambda\exp(-L(1)/2)$. The forward identity of the remaining seed construction and the bounds on its crossed terms are still required.
+[SeedForward](../output/Froissart/SeedForward.lean) handles the original intercept and a general limit criterion. The archived smooth-window argument in [SeedSmear](../draft/SeedSmear.lean) is unverified and outside the project. The checked solution applies the criterion to the modified component in [SeedOpticalLimit](../output/Froissart/SeedOpticalLimit.lean).

@@ -1,5 +1,9 @@
 # Independent import audit
 
+[Final theorem](#final-theorem) · [Actual type](Target.log#L62) · [Comparator](Comparator.json) · [Export hashes](Export.json) · [Build record](Build.tsv) · [Source hashes](Source.sha256)
+
+Sections below describe successive stages. Conditions in an earlier implication are supplied in later modules. For the final discharge, see [the proof map](../../output/PROOF.md).
+
 [Core.lean](Core.lean) imports the entry modules of the first 45-file core. [Core.log](Core.log) is the complete standard output and error stream of the Lean command. The run completed with status 0 on 2026-12-12 at 04:14:19 UTC. It used the pinned toolchain and Mathlib and existing compiled imports. The 184 invocations of `#print axioms` cover 177 distinct declarations. Each invocation returned exactly `propext`, `Classical.choice` and `Quot.sound`. This includes the original-source adaptations on the paths used by these theorems.
 
 * [Condition types](Core.log#L512) include the choice of a single seed, all light-band conditions, the compact input, and the precise tail hypotheses.
@@ -59,3 +63,7 @@ uv run --no-project work/check.py ../work/verification/Core.lean
 The [configuration](../../output/comparator.json) specifies one theorem and no definition holes. [The split runner](../compare.py) copies the exact list of export roots from the locked Lake implementation. Its steps are recorded in [Compare.tsv](Compare.tsv). Lean exported the solution before compiling the archived challenge. Only the [challenge log](Challenge.log) contains the warning about the original placeholder. The unmodified NDJSON files were hashed and supplied to the comparator. Their [digests and sizes](Export.json) are retained. The [raw verdict](Comparator.json) is `accepted`. The checker compared the statements, checked the axioms and rechecked the solution with Lean's default kernel. It skipped internal dependency resolution, both builds and both exports because the exports were supplied independently. The run was unsandboxed on macOS. It used no optional external kernels.
 
 [Source.sha256](Source.sha256) lists all 217 files in the public project's Lean source closure relative to `output/`. It includes the root, 186 proof modules, the pinned definition and 29 TauCeti modules. The challenge lives only under `input/`.
+
+## Static readback
+
+Run `uv run --no-project python -B work/readback.py` from the unit root. It checks the [39 input files](Input.sha256), the [project source closure](Source.sha256), the 2,088 logged axiom queries, the exact statement, the export roots, the configuration and verdict. With `--exports` it also reads the two cached export files and entry modules to check their binary hashes. This readback launches no Lean process. The source-only [staging script](../restore.py) was tested separately, with no new full build.

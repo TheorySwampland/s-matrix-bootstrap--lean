@@ -6,7 +6,7 @@
 
 [原稿的有限能区比较](../input/manuscript/work/seed-finite-energy.md#angular-comparison-lemma)中，轨迹与背景同在 $17$ 起割，需要短割线的跳跃估计。[高能交叉项](../input/manuscript/work/delayed-seed.md#explicit-delayed-froissart-seed)第 317–367 行以背景对交叉误差作全偏波比较。
 
-这里沿用[新种子方案](SEED.md)。背景起点仍为 $17$，光学部分的割线移至 $19$。对数改用[同标签的双平方根闭式](SEED-LOG.md)，其分支点为 $20,21$。光学部分减去 $L(v)$，幂因子取 $M=8$。选择 $Y\ge23$ 可用于高能扇形，下面的比较只需 $Y\ge19$ 和实际的扇形输入。谱行起点 $144/7$ 属于另一项构造。Atlas 的弹性终点仍为 $16$。
+这里沿用[新种子方案](SEED.md)。背景起点仍为 $17$，光学部分的割线移至 $19$。对数改用[同标签的双平方根闭式](SEED-LOG.md)，其分支点为 $20,21$。光学部分减去 $L(v)$，幂因子取 $M=8$。[实际高能扇形](../output/Froissart/SeedHigh.lean)取 $Y=e^{16}+100$，下面的比较只需 $Y\ge19$ 和实际的扇形输入。谱行起点 $144/7$ 属于另一项构造。Atlas 的弹性终点仍为 $16$。
 
 ## 模块和接口
 
@@ -63,7 +63,7 @@ $$
 
 记 $C_H=2\log2+3\log100+3\pi$。则 $e^{2|H_s|}\le e^{2C_H}s^2$。在 $s\ge19$ 有 $|\beta_+(s)|=(2\sqrt{19})^{16}/s^8$。另有独立的 `log_decay_le`，若使用原稿形如 $Cs^{-M+g}\log s$ 的界，$M-g>3$ 即可给出 $C/(M-g-3)s^{-3}$。
 
-令 $D(H,v)$ 为 [SeedForward.gammaSlope](../output/Froissart/SeedForward.lean#L223)，即对截距求导后的显式函数。设 $\nu$ 是实参数上的概率测度，$u,v$ 对 $\nu$ 几乎处处可测，且两者模几乎处处不超过 $1/2$。新模块中的 `crossed` 为
+以带正割因子的版本为例，令 $D(H,v)$ 为 [SeedForward.gammaSlope](../output/Froissart/SeedForward.lean#L223)，即对截距求导后的显式函数。设 $\nu$ 是实参数上的概率测度，$u,v$ 对 $\nu$ 几乎处处可测，且两者模几乎处处不超过 $1/2$。新模块中的 `crossed` 为
 
 $$
 w_s(t)=\frac{2\beta_+(s)}{\sqrt s}

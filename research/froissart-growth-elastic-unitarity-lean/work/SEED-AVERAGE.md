@@ -27,7 +27,7 @@ $$
  |J(w)|\le\frac{16e^{2C}}{|w|^2}.
 $$
 
-该常数不要求 $\operatorname{Re}w$ 有下界。它适用于新种子两侧各自的 $w=\gamma(\pm\sqrt t)H/2$，仍需核对这两个频率的实部上界与非零性。
+该常数不要求 $\operatorname{Re}w$ 有下界。它适用于新种子两侧各自的 $w=\gamma(\pm\sqrt t)H/2$，实部上界与离开零转移后的非零性见[虚轴阻尼](SEED-DAMPING.md)。
 
 ## 物理实轴
 
@@ -52,4 +52,4 @@ $$
 * 依[本单元查重记录](UPSTREAM.md) 核过本地 OpenAI、GDM 源码索引及 TauCeti `e0c9948c`、lean-DLMF `6f0bc494` 归档中的均匀卷积、三角分布和变换候选。未识别同时给出本仿射推前、复参数积分和上半实部界常数的专用声明。采用锁版 Lean 4.37.0-rc1 与 Mathlib `31ce06ea`，无新增外库移植。
 * 平均直接引用 [单位区间体积](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean#L87)、[概率测度乘积](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/MeasureTheory/Measure/Prod.lean#L329-L332)、[推前积分](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean#L1087-L1091)、[乘积积分分离](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/MeasureTheory/Integral/Prod.lean#L538-L552) 与 [intervalIntegral 的恒等函数及复指数积分](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean#L201-L252)。物理对数直接使用已有 [两岸根号及对数](SEED-LOG.md) 和 [Real.exp_one_lt_three](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Analysis/Complex/ExponentialBounds.lean#L47)。许可为 Apache-2.0。
 * 数值核对采用 $\operatorname{Re}w\in\{-10,-1,0,1,2\}$、$\operatorname{Im}w\in\{-100,-8,-1,0,1,8,100\}$。1024 等分复值 Simpson 公式核对 35 组变换，最大绝对误差小于 $6\cdot10^{-10}$。另用 $s=e^j+100$，$j=16,17,20,25,30,32$，每组全区 257 点及窄区 8 点核对上下界，1590 组中最小的 $h$ 约为 3.020272。
-* 首轮核验发现推前的谓词、积分中的恒等函数、实变量类型和 `physicalh` 展开需要显式指定，已向主端说明。主端修订后两模块已分别于 06:18:53、06:19:38 UTC [编译通过](verification/Build.tsv#L183-L184)。传递公理仍以主端审计记录为准。本项未运行整题 Comparator，尚需把频率估计、角正性和组合后的偏波上界接入同一振幅。
+* 首轮核验发现推前的谓词、积分中的恒等函数、实变量类型和 `physicalh` 展开需要显式指定，已向主端说明。主端修订后两模块已分别于 06:18:53、06:19:38 UTC [编译通过](verification/Build.tsv#L183-L184)。[扇区](SEED-SECTOR.md)与[偏波上界](SEED-L1.md)由 [SeedHigh](../output/Froissart/SeedHigh.lean) 接入同一振幅。

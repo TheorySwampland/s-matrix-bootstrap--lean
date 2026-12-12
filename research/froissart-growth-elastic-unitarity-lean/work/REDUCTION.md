@@ -15,7 +15,7 @@
           crossSection B s / (Real.log s) ^ 2 ≤ cUpper
 ```
 
-没有额外隐式参数或类型类参数。Lean 报告传递公理只有 `propext`、`Classical.choice` 和 `Quot.sound`。对比 [Challenge](../input/atlas/Challenge.lean) 与源码冒号后的存在命题，从换行起到 `:= by` 之前逐字相同。仍需提供两个输入，尚未证明原题。
+没有额外隐式参数或类型类参数。Lean 报告传递公理只有 `propext`、`Classical.choice` 和 `Quot.sound`。对比 [Challenge](../input/atlas/Challenge.lean) 与源码冒号后的存在命题，从换行起到 `:= by` 之前逐字相同。此条是条件定理。工程已通过[显式光学分量](OPTICAL.md)和[真实跳跃](TRANSFER.md)提供两个输入。
 
 ## 前提
 
@@ -41,4 +41,4 @@
 
 ## English statement
 
-The checked implication reduces the complete fixed Atlas statement to a single seed with the quantitative properties above and three regular profiles of its own trace. It contains no unproved hypothesis about a correction family, a spectral fixed point, a cone-preserving map or an elastic quadratic kernel. All energies and partial waves refer to one corrected amplitude. The seed itself has delayed absorption and a strictly positive optical limit. It need not satisfy exact low-energy unitarity. An unconditional existence theorem still requires a construction of that seed and its regular profiles.
+The checked implication reduces the complete fixed Atlas statement to a single seed with the quantitative properties above and three regular profiles of its own trace. It contains no unproved hypothesis about a correction family, a spectral fixed point, a cone-preserving map or an elastic quadratic kernel. All energies and partial waves refer to one corrected amplitude. The seed itself has delayed absorption and a strictly positive optical limit. It need not satisfy exact low-energy unitarity. The [unconditional theorem](../output/Froissart/Solution.lean) supplies the required seed and its regular profiles.

@@ -51,6 +51,6 @@ $$
 ## 来源与核验
 
 * 本机查重沿用[侧值与复平方根来源](BOUNDARY.md#延迟背景)及[上游记录](UPSTREAM.md)。本稿直接调用本单元已移植的 TauCeti 复根结果、GDM PaperLib `LipschitzSum` 乘法和 [TrialReal](../output/Froissart/TrialReal.lean#L373-L464) 的实投影。没有再移植库文件。Lean 为 4.37.0-rc1，Mathlib 为 `31ce06ea`。新用的 [最大值差](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Algebra/Order/Group/MinMax.lean#L97) 与 [倒数距离](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Analysis/Normed/Field/Basic.lean#L104-L107) 直接使用锁版 Mathlib，遵循 Apache-2.0。
-* [既有角投影审计](verification/Feedback.log#L1429-L1434) 和 [平方根侧值审计](verification/Compact.log#L495-L500) 中的相关声明仅列出 `propext`、`Classical.choice` 和 `Quot.sound`。新增模块另待主端核查实际类型和传递公理。
+* [既有角投影审计](verification/Feedback.log#L1429-L1434) 和 [平方根侧值审计](verification/Compact.log#L495-L500) 中的相关声明仅列出 `propext`、`Classical.choice` 和 `Quot.sound`。新增模块的实际类型和传递公理见 [Seed.log](verification/Seed.log)。
 * 在 $s\in\{4,4+10^{-8},5,11,16,17-10^{-8},17,17+10^{-8},17.3,17.5\}$ 上，以同一 129 点梯形求积比较原转移积分与归一化角积分，两条标量式的最大残差小于 $3\cdot10^{-17}$。该数值核对仅检验分支符号与归一化。$s=4$ 按原题零分母约定取零。
-* 光学项的标量输入现由 [SeedWindow](COMPONENT.md) 推出。同一振幅的转移跳跃和其余光学条件仍须证明。未运行整题 Comparator。
+* 光学项的标量输入现由 [SeedWindow](COMPONENT.md) 推出。同一振幅的[转移跳跃](TRANSFER.md)与[高能条件](../output/Froissart/SeedHigh.lean)已验。

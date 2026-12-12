@@ -40,7 +40,7 @@ $$
 
 * 对每个 $0<\varepsilon\le R$，修正振幅及其指定边值满足 `Amplitude` 和 `LowInput`。在 $4<x\le17$，总跳跃取闭第一象限内的值。
 * 在每个 $s\ge22$，必须有一条表示同一修正边值物理吸收的 `FilteredRow`。其密度 $\sigma$ 在 $[4,18]$ 连续非负，在 $(4,17]$ 上等于 $\Im J_{G_\varepsilon}(x,s)$。次数 $n$ 满足 $n+1\le\kappa\log s+U$，相邻次数按 $\theta\in[0,1]$ 混合。物理角域上两交叉滤波行之和须**等于**修正边值的虚部。
-* 对所有充分大的 $u$，所有同一范围的 $\varepsilon$ 及 $x\in[81/20,41/10]$，$\Re f_x(u)\ge\varepsilon\Im B(u+i0,0)$。这是未完成的种子和相位比较，能量起点须与耦合常数无关。
+* 对所有充分大的 $u$，所有同一范围的 $\varepsilon$ 及 $x\in[81/20,41/10]$，$\Re f_x(u)\ge\varepsilon\Im B(u+i0,0)$。该种子和相位比较由 [ModelExistence](../output/Froissart/ModelExistence.lean) 提供，能量起点与耦合常数无关。
 
 `forward_linear` 使用光学定理推出充分大 $u$ 时 $\Im B(u+i0,0)\ge c_Bu/(32\pi)$。取 $m_0=\varepsilon^2(c_B/(32\pi))^2$。套用实轴混合核和 [滤波行定理](RATE.md)，`TailInput` 的常数可取
 
@@ -50,7 +50,7 @@ c=\frac{(c_B/(32\pi))^2}{1280000\pi}
 \frac{\operatorname{arcosh}(201/200)\exp[-U\phi(b)]}{40\pi}.
 $$
 
-实际的振幅族和滤波行见证仍需构造。
+实际振幅族与滤波行由 [ModelExistence](../output/Froissart/ModelExistence.lean#L121) 选出。
 
 ## English statement
 

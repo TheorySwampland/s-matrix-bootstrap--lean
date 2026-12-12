@@ -2,7 +2,7 @@
 
 ## 已证结论的范围
 
-[Projection](../output/Froissart/Projection.lean) 中的 `Froissart.exists_of_estimates` 含有额外前提。它的结论逐字沿用 [Challenge](../input/atlas/Challenge.lean) 中的存在式。这里没有引入名为 `exists_froissart_amplitude` 的新声明。需要为全部输入构造见证才能交 Comparator。
+[Projection](../output/Froissart/Projection.lean) 中的 `Froissart.exists_of_estimates` 含有额外前提。它的结论逐字沿用 [Challenge](../input/atlas/Challenge.lean) 中的存在式。这里没有引入名为 `exists_froissart_amplitude` 的新声明。工程中的 [Solution](../output/Froissart/Solution.lean) 已为最终归约提供全部输入，[Comparator](verification/Comparator.json) 验收通过。
 
 `Point` 为 $\mathbb C^2$，`Bank` 是从三个通道到布尔值的函数，`Trace` 是 `Bank → Point → ℂ`。隐参数是实数 $p,K,R,C,M,c,N,a,c_B$，内部函数 $A$，边值 $B$，以及分别以实数为参数的修正族 $F_\varepsilon,D_\varepsilon$。没有额外类型类参数。令 $b_n,d_n,w_n$ 分别为 $B,D_\varepsilon,\varepsilon B+D_\varepsilon$ 的题面偏波。所有自旋指数均为自然数。
 

@@ -6,7 +6,7 @@
 
 对应 [耦合映射稿的 S 波消去](../input/manuscript/work/coupled-map.md#s-wave-elimination-with-a-prescribed-positive-defect) 与 [有限能裕量](../input/manuscript/work/finite-energy-margin.md)。实部数据属于 [标准窗口](../output/Froissart/ScalarOperator.lean) 的 `standard.Data`，即 $H=35/2$、$\mu=1/8$ 的有界 Hölder 空间，使用上确界与最优半范数之和。
 
-令 $Y=144/7$，$B_f=\operatorname{filteredBanks}(\operatorname{weighted} f)$，$t_s(z)=(s-4)(z-1)/2$。对 `Rate.Spatial f M` 和 `Rate.DelayedRows (Rate.weighted f) (144/7)`，草稿直接构造
+令 $Y=144/7$，$B_f=\operatorname{filteredBanks}(\operatorname{weighted} f)$，$t_s(z)=(s-4)(z-1)/2$。对 `Rate.Spatial f M` 和 `Rate.DelayedRows (Rate.weighted f) (144/7)`，已编模块直接构造
 $$
 b_f(s)=\tfrac14\operatorname{Re}\int_{-1}^{1} B_f(s+i0,t_s(z))\,dz,
 \qquad
@@ -47,9 +47,9 @@ $$
 L_b=\|Z\|+C\,\operatorname{coreSize}(Q,r,J)
        +\|T\|\operatorname{TrialImag.trialCost}(J,\Lambda)M_0.
 $$
-这是 `Model.trialRealCost Z Q r J`。`TrialReal.trialLip J` 是 $b$ 的差分常数。合并入全试探数据时仍须统一其他分量的常数。
+这是 `Model.trialRealCost Z Q r J`。`TrialReal.trialLip J` 是 $b$ 的差分常数。与其他分量统一的常数见[试探族](TRIAL-BRIDGE.md)。
 
-## 复用与待验项
+## 复用与核验
 
 * 复查本机三家查重记录与缓存公开 Lean 源码，未发现能直接给出本题六方向滤波修正实部的声明。沿用本单元 [ScalarHolder](../output/Froissart/ScalarHolder.lean) 对 Mathlib Snowflaking 和 PaperLib 的实现，以及 [ScalarCompletion](../output/Froissart/ScalarCompletion.lean) 原有的角投影方法。其 `exists_real_profile` 只保证某个可用指数，本处重新给出指定指数与常数的估计。版本与许可见 [SCALAR](SCALAR.md) 和 [BOUNDARY](BOUNDARY.md)。两稿没有新增外部代码或依赖仓。
 * [统一记录](STATE.md) 标明实部投影和上层合成各自的核验范围。

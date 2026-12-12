@@ -187,7 +187,7 @@ $$
 
 这与 [RateFilter](../output/Froissart/RateFilter.lean) 中 `uniform_row` 的上界前提相同。这里的 $C$ 同时依赖标量窗口和两个源范数常数，独立于自旋和能量。滤波行表示只要求在左侧半平面和右侧高能实轴上成立。全局边值正则性、物理吸收行恒等式、轻条带下界等仍有独立前提，不能由该上界推出。
 
-[RateReconstruction](../output/Froissart/RateReconstruction.lean) 的 `RegularRows.compressedRegion` 对实际的 `filteredChart` 给出上述等式，所以 `Family.filtered_mass`、`Family.filtered_wave` 和 `Family.filtered_compact` 直接作用于同一个 `filteredBanks` 与同一个标量修正。仍需建立全域族估计和相应去权谱的性质。
+[RateReconstruction](../output/Froissart/RateReconstruction.lean) 的 `RegularRows.compressedRegion` 对实际的 `filteredChart` 给出上述等式，所以 `Family.filtered_mass`、`Family.filtered_wave` 和 `Family.filtered_compact` 直接作用于同一个 `filteredBanks` 与同一个标量修正。全域族估计和相应去权谱的性质分别见 [RateGlobal](../output/Froissart/RateGlobal.lean) 与 [Profile](PROFILE.md)。
 
 ## Delayed transfer strip
 

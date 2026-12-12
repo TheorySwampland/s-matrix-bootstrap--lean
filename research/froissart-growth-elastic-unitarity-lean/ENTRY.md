@@ -4,6 +4,8 @@
 
 本机使用 Lean 4.37.0-rc1、Mathlib `31ce06ea` 与题面 `72201c4`。按调度分项导出，陈述、公理和 Lean 默认内核均通过。macOS 的沙箱未启用，没有运行干净全编或扩展检查器。
 
+[恢复与核验](output/README.md) · [双语定理说明](output/PROOF.md) · [原稿逐节映射](work/MAP.md) · [独立模块索引](output/REUSE.md) · [上游复用](work/UPSTREAM.md)
+
 ## 任务
 
 ### 形式化目标

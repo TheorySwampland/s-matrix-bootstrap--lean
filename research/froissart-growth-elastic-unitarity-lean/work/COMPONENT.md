@@ -1,6 +1,6 @@
 # 单一光学分量归约
 
-[SeedWindow.exists_of_component](../output/Froissart/SeedWindow.lean) 的[完整 Lean 类型](verification/Seed.log#L517)已核验。存在结论与 [Atlas 0061](../input/atlas/Challenge.lean) 逐字相同。前提仍须证明。记 $B$ 为同一个 $A$ 的岸值，$a_n$ 为 $B$ 的第 $n$ 个物理偏波，$g_n$ 为固定背景 $G$ 的对应偏波。
+[SeedWindow.exists_of_component](../output/Froissart/SeedWindow.lean) 的[完整 Lean 类型](verification/Seed.log#L517)已核验。存在结论与 [Atlas 0061](../input/atlas/Challenge.lean) 逐字相同。该归约的前提现已在[显式构造](OPTICAL.md)与[跳跃估计](TRANSFER.md)中给出。记 $B$ 为同一个 $A$ 的岸值，$a_n$ 为 $B$ 的第 $n$ 个物理偏波，$g_n$ 为固定背景 $G$ 的对应偏波。
 
 | 输入 | 量词与意义 |
 | --- | --- |
@@ -15,8 +15,8 @@
 
 * 紧实物理窗口上所有通道实部都小于 $19$。给此窗口取紧加厚，应用复 Banach 空间球上的 Schwarz 引理，得到与角度无关的 Lipschitz 常数。这给出未缩放光学项的零波输入，包含阈值 $s=4$。
 * 正背景的[标量输入](SEED-BACKGROUND.md)、[去权跳跃](verification/Seed.log#L378)和[全偶波吸收下界](SEED-RESERVE.md)已单独证明。取同一个 $\kappa>K$ 使阈值实部严格正，$\kappa G+B$ 即可应用[单种子归约](REDUCTION.md)。耦合修正后给出最终同一振幅和岸值。
-* [SeedEllipse.comparison_of_crossed](verification/Seed.log#L1017) 给出比较条件的一组充分条件。允许任意 $Y\ge19$。紧能区和交叉项已经处理，仍需同一高能迹在整个物理角区间的分解、参数约束，以及直接项偶波的统一上界和扇形不等式。参见[交叉投影](SEED-ELLIPSE.md)。
+* [SeedEllipse.comparison_of_crossed](verification/Seed.log#L1017) 给出比较条件的一组充分条件。允许任意 $Y\ge19$。[SeedWitness](../output/Froissart/SeedWitness.lean) 给出同一高能迹在整个物理角区间的分解和参数约束。[SeedHigh](../output/Froissart/SeedHigh.lean) 给出直接项偶波的统一上界和扇形不等式。参见[交叉投影](SEED-ELLIPSE.md)。
 
 ## English statement for use in the manuscript
 
-The checked reduction constructs an admissible amplitude with pointwise two-sided Froissart growth from a single optical component. That component must have the bank values and crossing symmetries in the locked problem, growth of order at most $2-1/32$, a holomorphic continuation to the domain with all cuts beginning at 19, a comparison with the fixed positive background at every even angular momentum, a positive ordinary optical limit, and one weighted Hölder transfer profile. The comparison constants are uniform in energy and angular momentum. The reduction supplies the low-energy scalar profiles, the positive background, the coupled correction and its unitarity estimates. The construction of the required optical component remains open in this formalization.
+The checked reduction constructs an admissible amplitude with pointwise two-sided Froissart growth from a single optical component. That component must have the bank values and crossing symmetries in the locked problem, growth of order at most $2-1/32$, a holomorphic continuation to the domain with all cuts beginning at 19, a comparison with the fixed positive background at every even angular momentum, a positive ordinary optical limit, and one weighted Hölder transfer profile. The comparison constants are uniform in energy and angular momentum. The reduction supplies the low-energy scalar profiles, the positive background, the coupled correction and its unitarity estimates. The explicit component is constructed in [SeedOptical](../output/Froissart/SeedOptical.lean).

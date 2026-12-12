@@ -28,11 +28,11 @@ On the positive half-line $m'=k$ and $m(\infty)=2$. For $h\ge0$, the gain on $(-
 
 ## 接续条件
 
-[方程组](../output/Froissart/ModelExistence.lean) 及 [试探数据](../output/Froissart/ModelFixed.lean) 已编译，见[单种子归约](REDUCTION.md)。给定种子、物理核的有界双线性实现及闭球上对每份试探数据的统一控制，先在固定的半径系数上处理缓冲延拓，再取共同的小正耦合区间。相位须先对任意满足标量方程的试探态成立，才能用核的物理等式推出闭锥保持性。该条件不同于仅在某个未知解上要求相位。核与试探输入已完成，光学分量仍有[明确条件](COMPONENT.md)。当前已编范围及独立类型与公理记录以 [进展](STATE.md) 为准。
+[方程组](../output/Froissart/ModelExistence.lean) 及 [试探数据](../output/Froissart/ModelFixed.lean) 已编译，见[单种子归约](REDUCTION.md)。给定种子、物理核的有界双线性实现及闭球上对每份试探数据的统一控制，先在固定的半径系数上处理缓冲延拓，再取共同的小正耦合区间。相位须先对任意满足标量方程的试探态成立，才能用核的物理等式推出闭锥保持性。该条件不同于仅在某个未知解上要求相位。核与试探输入已完成，光学分量的[对应条件](COMPONENT.md)已经[实际构造](OPTICAL.md)满足。当前已编范围及独立类型与公理记录以 [进展](STATE.md) 为准。
 
 ## 移动边界核验
 
-2026-12-12 04:59 UTC，[KernelTail](../output/Froissart/KernelTail.lean) 所列原函数、精确平移等式和带权位移控制均编译通过。后一估计给出非负可积包络 $4|k(d+h)-k(d)|+8h k(d+h)$，在 $0\le h\le1$ 时积分不超过 $32\sqrt h$。见 [实际类型](verification/Scalar.log#L377)。这处理了奇异因子，尚需和无奇异因子及实际的测度变换配合。
+2026-12-12 04:59 UTC，[KernelTail](../output/Froissart/KernelTail.lean) 所列原函数、精确平移等式和带权位移控制均编译通过。后一估计给出非负可积包络 $4|k(d+h)-k(d)|+8h k(d+h)$，在 $0\le h\le1$ 时积分不超过 $32\sqrt h$。见 [实际类型](verification/Scalar.log#L377)。该估计与[物理换元](KERNEL-PHYSICAL.md)和[光滑参数](KERNEL-PARAMETER.md)配合使用。
 
 ## 双快度积分
 
@@ -56,7 +56,7 @@ c(R)|J(p',q',R',g)-J(p,q,R,f)|
 \end{aligned}
 $$
 
-[KernelCoordinate](../output/Froissart/KernelCoordinate.lean) 另给出输入与输出的反向变换。$q=(\sqrt x-2)/(\sqrt x+2)$，$r_0=-\log q$，则 $t_x(u)=(x-4)(\cosh(r_0+u)-1)/2$。对于 $z\ge0$ 有 $t_x(z+\omega)=4e^z$，其中 $\omega=2\log[(2+\sqrt{4+(x-4)e^{-z}})/(2+\sqrt x)]$。这是同一输出能量的精确坐标。仍需证明积分测度的变换、实际输入及其阈值模估计。以上结果没有假设实际核已经是有界双线性算子。
+[KernelCoordinate](../output/Froissart/KernelCoordinate.lean) 另给出输入与输出的反向变换。$q=(\sqrt x-2)/(\sqrt x+2)$，$r_0=-\log q$，则 $t_x(u)=(x-4)(\cosh(r_0+u)-1)/2$。对于 $z\ge0$ 有 $t_x(z+\omega)=4e^z$，其中 $\omega=2\log[(2+\sqrt{4+(x-4)e^{-z}})/(2+\sqrt x)]$。这是同一输出能量的精确坐标。积分测度的变换、实际输入及阈值模由下节处理。以上结果没有假设实际核已经是有界双线性算子。
 
 ## 物理核实现
 
@@ -80,7 +80,7 @@ $$
 * [二维换元](KERNEL-PHYSICAL.md) 同时替换两个积分变量，直接计算乘积测度的 Jacobian。`physical_integrable_iff` 使得变换前后的绝对可积性等价。
 * [阈值](../output/Froissart/KernelThreshold.lean) 与 [位移](../output/Froissart/KernelTransport.lean) 保留 $e^{-r_0}=q$ 一阶小量。在 $0\le m\le l$，$e^{-l}\sqrt{l-m}\le\sqrt{e^{-m}-e^{-l}}$。比较这两个能量时，取两者剩余快度的较小者做积分权重，不要求剩余快度与 $x$ 同序。
 * [完整模估计](../output/Froissart/KernelResult.lean) 对两个方向、远点、近点及阈值端点使用同一常数。[双线性封装](../output/Froissart/KernelLinear.lean) 用已证明的绝对可积性处理加法，调用 Mathlib 的 `LinearMap.mkContinuous₂`。相位正性在此处还不需要。另由 [State](../output/Froissart/State.lean) 的 `Realizes.maps` 在输入确实对应于满足相位条件的同一振幅时得到锥不变性。
-* 由此可以在耦合方程中使用该 $Q$。尚需实例化正则种子、延拓和反馈。此处没有通过额外假设要求原核已经是有界算子。
+* 由此可以在耦合方程中使用该 $Q$。正则种子及反馈的合成见[原稿映射](MAP.md)。此处没有通过额外假设要求原核已经是有界算子。
 
 ## English statement
 

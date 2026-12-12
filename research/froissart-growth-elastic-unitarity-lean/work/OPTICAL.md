@@ -1,6 +1,6 @@
 # 显式光学分量
 
-[SeedWitness](../output/Froissart/SeedWitness.lean) 使用同一个概率分布、三个根号与对数的同一组岸标、同一个振幅和光学截面归一化。这里的 $A$ 仅表示光学项。满足 Atlas 非线性酉性的最终振幅还要加上背景并施行[耦合修正](REDUCTION.md)。
+[SeedWitness](../output/Froissart/SeedWitness.lean) 使用同一个概率分布、三个根号与对数的同一组岸标、同一个振幅和光学截面归一化。这里的 $A$ 仅表示光学项。满足 Atlas 非线性酉性的最终振幅已加上背景并施行[耦合修正](REDUCTION.md)。
 
 ## 构造
 
@@ -34,7 +34,7 @@ $$
 | [SeedWitness.delayed](../output/Froissart/SeedWitness.lean) | 三条割线延迟到 19 的域上，振幅本身为全纯函数 |
 | [SeedWitness.positive_limit](../output/Froissart/SeedWitness.lean) | 同一振幅的普通光学极限与严格正性 |
 | [SeedWitness.physical_split](../output/Froissart/SeedWitness.lean) | 物理实段上等于直接项的对称和加已验的[交叉项](SEED-ELLIPSE.md)，包含前向和后向端点 |
-| [SeedWitness.exists_of_direct](../output/Froissart/SeedWitness.lean) | 仍有下节的两个条件。存在结论与锁定题面逐字相同 |
+| [SeedWitness.exists_of_direct](../output/Froissart/SeedWitness.lean) | 这个归约保留下节的两个输入。存在结论与锁定题面逐字相同 |
 
 $H_0=h_0-i\pi$ 时本变体有 $F_0=-\frac32 d e^{H_0/2}H_0^2$。[SeedOptical.forward_error](../output/Froissart/SeedOpticalLimit.lean) 处理与原稿多出的 $\pi^2$ 项之间的差。其他两个转移的 $H$ 有界，并由[全域估计](../output/Froissart/SeedGrowth.lean)给出振幅的常数界。[双根对数](SEED-LOG.md)给出 $h_0-2\log s\to-L(0)$，所以
 
@@ -45,11 +45,13 @@ $$
 
 [原稿](../input/manuscript/work/delayed-seed.md) 使用不同的对数窗、轨迹、正割项、平滑平均和能量分离，见[分界](SEED.md)。上述常数只用于变体施加共同正缩放之前。
 
-## 归约的剩余条件
+## 已满足的两个输入
+
+[SeedHigh](../output/Froissart/SeedHigh.lean#L91) 和 [SeedTransfer](../output/Froissart/SeedTransfer.lean#L61) 分别给出以下两项。[最终定理](../output/Froissart/Solution.lean) 将两者代入同一个条件归约。
 
 * 存在 $M\ge0$ 使直接项的对称和在 $s>e^{16}+100$ 及每个偶数 $n$ 的偏波 $d_n(s)$ 满足 $0\le\Im d_n(s)\le M$ 和 $|\Re d_n(s)|\le100\Im d_n(s)$。这个内部能量范围由[紧区与交叉项估计](SEED-ELLIPSE.md)补全。$h-8$ 的 Legendre 正性只需比较 $8$ 与角度展开中心处的 $\Re L_+(s)$。后向端点 $h$ 的极限为 $L(0)<8$，全区强行要求 $h\ge8$ 将不成立。
 * 存在 $F$ 属于半条带 $1/8$-Hölder 空间，其带权读出等于同一振幅的转移跳跃。$4<x\le35/2$，$y>4$，包括任意高的转移能量，见[精确输入](COMPONENT.md)。
 
 ## English summary
 
-The optical component is a symmetric sum of three averaged exponential divided differences. Its analytic continuation uses the half-sum of the two inner square roots, which stays in the half-plane with real part at least one. The sum is holomorphic on the delayed domain, has compatible traces on all closed bank pieces, satisfies the global polynomial bound, and has a positive ordinary Froissart coefficient. The subsequent construction needs a uniform sector estimate for the direct angular pair and a weighted transfer profile of the same trace. The positive limit here is for the optical component before the common scaling and unitarity correction.
+The optical component is a symmetric sum of three averaged exponential divided differences. Its analytic continuation uses the half-sum of the two inner square roots, which stays in the half-plane with real part at least one. The sum is holomorphic on the delayed domain, has compatible traces on all closed bank pieces, satisfies the global polynomial bound, and has a positive ordinary Froissart coefficient. The subsequent construction supplies a uniform sector estimate for the direct angular pair and a weighted transfer profile of the same trace. The positive limit here is for the optical component before the common scaling and unitarity correction.

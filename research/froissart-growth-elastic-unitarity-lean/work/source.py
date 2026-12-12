@@ -1,7 +1,8 @@
 """Check source identity and print the local import closure. No compilation.
 
-Run from the unit with uv run --no-project work/source.py.  The optional
+Run from the unit with uv run --no-project work/source.py. The optional
 --hash argument prints a sha256sum-compatible list relative to output/.
+With --module, restrict counts and the build order to one or more roots.
 """
 import argparse
 from collections import Counter
@@ -14,6 +15,7 @@ output = root / 'output'
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--hash', action='store_true')
 parser.add_argument('--order', action='store_true')
+parser.add_argument('--module', action='append', metavar='Froissart.NAME')
 args = parser.parse_args()
 expected = '3716bf8158169aa813ed1ea9b17e4764f88d9032194f547780aaf32eac42b407'
 atlas = 'ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Definition'
@@ -74,7 +76,10 @@ for line in (output / 'vendor' / 'TauCeti.sha256').read_text().splitlines():
     hash_, filename = line.split(maxsplit=1)
     match(output / filename, hash_)
     pinned.add(output / filename)
-visit('Froissart')
+for mod in args.module or ['Froissart']:
+    if not re.fullmatch(r'Froissart(?:\.\w+)*', mod):
+        raise SystemExit('Select a module in Froissart')
+    visit(mod)
 if any(p not in pinned for n, p in compiled.items() if n.startswith('TauCeti.')):
     raise SystemExit('Missing vendor hash')
 if args.hash:
@@ -89,6 +94,7 @@ else:
         print(key, counts[key])
     print('Froissart.lines less whole adaptation files',
           counts['Froissart.lines'] - counts['adaptation.lines'])
-    print('Outside the public import closure')
-    for path in sorted(set((output / 'Froissart').rglob('*.lean')) - set(compiled.values())):
-        print(path.relative_to(output))
+    if not args.module:
+        print('Outside the public import closure')
+        for path in sorted(set((output / 'Froissart').rglob('*.lean')) - set(compiled.values())):
+            print(path.relative_to(output))
