@@ -1,0 +1,27 @@
+# Atlas 61 · Froissart growth with exact elastic unitarity
+
+This is a standalone Lean library for the proof of [Atlas 61](../input/atlas/statement.md). It contains intermediate results. The original existence theorem remains open in this project. The public entry is [Froissart.lean](Froissart.lean).
+
+## Build
+
+Use elan with the pinned [Lean 4.37.0-rc1 toolchain](lean-toolchain) and [Mathlib 31ce06ea](lake-manifest.json). To reuse an existing checkout with all listed dependencies, run the following from this directory.
+
+```sh
+uv run --no-project ../work/share.py <mathlib-directory>
+```
+
+On a clean standalone system with no shared cache, the manifest suffices to fetch the locked sources. Run the cache command only when the artifacts are missing.
+
+```sh
+export LEAN_NUM_THREADS=1
+lake exe cache get
+lake build Froissart
+```
+
+The local research machine uses the serial [incremental checker](../work/check.py) from the parent directory, with Lake overrides. To recheck one module after its imports have been built, run `uv run --no-project work/check.py Froissart/<Name>.lean` there. A fresh standalone checkout does not require this script or access to any sibling topic. The local checker uses the analysis queue on the shared machine.
+
+## Verification
+
+* The [definition](ResearchAtlas/Atlas0061FroissartGrowthElasticUnitarity/Definition.lean) is identical to the fixed input, SHA-256 `3716bf8158169aa813ed1ea9b17e4764f88d9032194f547780aaf32eac42b407`. The challenge is outside the Lean project and is never imported.
+* The [state](../work/STATE.md) distinguishes compiled statements and assumptions from the missing construction. The [product proof](../work/PRODUCT.md) gives the kernel normalization. [S-wave notes](../work/SCALAR.md) specify the small-data assumptions.
+* [Source record](../work/UPSTREAM.md) and [third-party license files](vendor/) document the imports and adaptations. The licenses apply to the respective upstream portions. No public release of the private research inputs is authorized.
