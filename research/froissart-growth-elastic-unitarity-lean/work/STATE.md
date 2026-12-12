@@ -54,3 +54,7 @@
 * [条件定理对照表](ASSEMBLY.md) 及 [Lean 原始类型](verification/Core.log#L999) 列出全部前提。经文本核对，`exists_of_estimates` 的存在结论逐字等于锁定题面，证明中使用同一个耦合常数、内部函数和全套边值。输入仍需构造，原题未证，未运行 Comparator。
 * `weightQ_mul`、`weightQ_exchange`、`quadratic_projection`、`integrable_transferJump`、`higher_defect` 已通过核验。只有把偏波认作真实跳跃的积分投影时才需要 `Inversion`。二次核的精确归一化、换序与下端支撑均有独立证明。
 * 184 次 `#print axioms` 覆盖 177 个不同声明，全部仅含 `propext`、`Classical.choice`、`Quot.sound`。此次导入与本阶段入口相同的模块列表。伞模块本身和 `Ellipse` 第 237 行去除冗余的 `<;>` 后的版本待单项检查。
+
+## 闭上半平面的反演
+
+04:24 UTC。[Inversion](../output/Froissart/Inversion.lean) 746 行，零警告通过。累计 46 个模块 10,221 行，按上述口径净新增 8,302 行。最后一次单项检查用时 122.71 秒，含共享锁等待。现已证明 [双割线反演](DISPERSION.md)。`Amplitude.inversion` 只要求 `Amplitude p A B`、$0\le p<2$、$s>4$、偶数 $n\ge2$。`LowInput.of_defect` 对总振幅和修正项分别调用该定理，故后续只需给出标量缺陷、低能双谱等式及其上方的主要化。尚未从具体种子及固定点构造出整题见证。独立导入的传递公理审计另记。

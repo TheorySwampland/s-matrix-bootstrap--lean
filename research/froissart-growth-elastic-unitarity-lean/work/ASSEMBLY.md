@@ -30,7 +30,7 @@ $$
 `LowInput` 要求以下四项。
 
 * 对 $4<s\le17.5$，$\Im w_0-|w_0|^2=\varepsilon\Im b_0$。
-* 在相同能量，所有偶数 $n\ge2$ 对 $W$ 和 $D_\varepsilon$ 分别满足 [反演](DISPERSION.md) $a_n=P_s\int_4^\infty q_n(t)J(s,t)\,dt$。此处 $a_n$ 指对应的偏波。
+* 在相同能量，所有偶数 $n\ge2$ 对 $W$ 和 $D_\varepsilon$ 分别满足 [反演](DISPERSION.md) $a_n=P_s\int_4^\infty q_n(t)J(s,t)\,dt$。此处 $a_n$ 指对应的偏波。04:24 UTC 起 `LowInput.of_defect` 已能从解析振幅和 $0\le p<2$ 推出本项。
 * 对 $4<s\le17$ 和每个 $t>4$，$\Delta(s,t)=0$。
 * 对 $17<s\le17.5$ 和每个 $t>4$，$\Delta(s,t)\ge0$。
 

@@ -2,7 +2,7 @@
 
 ## 状态
 
-本节为 2026-12-12 的独立推导。对应的三段 Lean 证明稿依次为 [同一文件内的矩形积分、投影和原题切片](../output/Froissart/Inversion.lean)。状态以 [核验记录](STATE.md) 为准。推导在验证前不能计作已形式化的 `Inversion`。原稿使用的减除和偶偏波见 [存在性论证](../input/manuscript/output/existence-proof.md) 及 [谱重构](../input/manuscript/work/filtered-reconstruction.md)。
+本节为 2026-12-12 的独立推导。[同一文件内的矩形积分、投影和原题切片](../output/Froissart/Inversion.lean) 已在锁定环境独立编译通过，记录见 [状态](STATE.md)。`Amplitude.inversion` 给出反演，`LowInput.of_defect` 从标量缺陷和双谱条件自动补齐两条反演。原稿使用的减除和偶偏波见 [存在性论证](../input/manuscript/output/existence-proof.md) 及 [谱重构](../input/manuscript/work/filtered-reconstruction.md)。
 
 ## 切片与角变量
 

@@ -10,6 +10,7 @@ public import Froissart.CauchyJump
 public import Froissart.EllipseBound
 public import Froissart.EllipseKernel
 public import Froissart.EllipseWave
+public import Froissart.Inversion
 public import Froissart.Landau
 public import Froissart.Odd
 public import Froissart.Orthogonal
