@@ -1,0 +1,3 @@
+module
+
+public import ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Definition

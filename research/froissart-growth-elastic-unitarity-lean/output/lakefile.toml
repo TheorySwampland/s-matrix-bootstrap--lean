@@ -1,0 +1,19 @@
+name = "froissart_elastic"
+version = "0.1.0"
+defaultTargets = ["Froissart"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+[[lean_lib]]
+name = "ResearchAtlas"
+globs = ["ResearchAtlas.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Froissart"
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false

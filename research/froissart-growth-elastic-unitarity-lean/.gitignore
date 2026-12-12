@@ -1,0 +1,5 @@
+output/.lake/
+.cache/
+*.olean*
+*.ilean
+.DS_Store

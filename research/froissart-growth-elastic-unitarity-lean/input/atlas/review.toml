@@ -1,0 +1,16 @@
+[[review]]
+by = "ai"
+reviewer = "gpt-6.2-astra ultra"
+date = 2026-11-26
+scope = ["Main"]
+verdict = "pass"
+note = "The cut domain, crossing generators and signed boundary limits refer to one holomorphic amplitude. The local Hölder condition includes thresholds, the Legendre projection has the Kupsch normalization, and unitarity is imposed for every spin on both sides of 16. The optical theorem gives the two-sided logarithm-squared bound at every sufficiently large energy."
+
+[[review]]
+by = "ai"
+reviewer = "gpt-6.2-astra ultra"
+date = 2026-11-26
+scope = ["Main"]
+fingerprint = "9237ce1dcb26e990"
+verdict = "pass"
+note = "Renaming OnCut and OnSide retains the incident-bank approach filters and compact Hölder test. The field documentation and reordered reading guide agree with the same upper trace feeding the Legendre projection, exact elastic identity, inelastic disk and eventual two-sided cross-section growth."

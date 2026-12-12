@@ -1,0 +1,81 @@
+\begin{tikzpicture}[font=\small]
+
+\tikzset{
+  block/.style = {draw, line width=1.5pt,
+                  minimum width=3.4cm, minimum height=1.0cm,
+                  align=center},
+  % tallblock/.style = {draw, line width=1.5pt,
+  %                     minimum width=1.4cm, minimum height=4.6cm,
+  %                     align=center},
+  tallblock/.style = {draw, line width=1.5pt,
+                      minimum width=4.6cm, minimum height=1.4cm,
+                      align=center},
+  conn/.style = {->, thick},
+}
+%--------------------------------------------------------
+% Input coordinate
+%--------------------------------------------------------
+\node (input) at (-4.5,0) {$
+% \left(
+% \begin{aligned}
+% % x &= \frac{4m^2}{s} \\
+% % y &= \frac{4m^2}{t}
+% \,s\, \\
+% \,t\,
+% \end{aligned}\right)
+\big(\,s,t\,\big)
+$
+};
+
+%--------------------------------------------------------
+% Input splits
+%--------------------------------------------------------
+% \node (x)    at (-1.2,  1.8) {$\big(x,\;y\big)$};
+% \node (xlogy) at (-1.2,  0.6) {$\big(x,\;\log(y)\big)$};
+% \node (logxy) at (-1.2, -0.6) {$\big(\log(x),\;y\big)$};
+% \node (logxlogy) at (-1.2, -1.8) {$\big(\log(x),\;\log(y)\big)$};
+
+\node (x)    at (-1.2,  1.8) {$\big(s,\;t\big)$};
+\node (xlogy) at (-1.2,  0.6) {$\big(s,\;\log(t)\big)$};
+\node (logxy) at (-1.2, -0.6) {$\big(\log(s),\;t\big)$};
+\node (logxlogy) at (-1.2, -1.8) {$\big(\log(s),\;\log(t)\big)$};
+
+
+%\draw[conn] (input.east) -- (x.west);
+\draw[conn,line width=1.5pt] (input.east) -- ++(0.5,0) |- (x.west);
+\draw[conn,line width=1.5pt] (input.east) -- ++(0.5,0) |- (xlogy.west);
+\draw[conn,line width=1.5pt] (input.east) -- ++(0.5,0) |- (logxy.west);
+\draw[conn,line width=1.5pt] (input.east) -- ++(0.5,0) |- (logxlogy.west);
+
+%--------------------------------------------------------
+% Sub-networks
+%--------------------------------------------------------
+\node[block] (NNlow) at (2.5,  1.8) {Low-energy\\network};
+\node[block] (NNt)   at (2.5,  0.6) {Mixed-energy\\$t$-asymptotic network};
+\node[block] (NNs)   at (2.5, -0.6) {Mixed-energy\\$s$-asymptotic network};
+\node[block] (NNas)  at (2.5, -1.8) {Asymptotic\\network};
+
+\draw[conn, shorten >=2pt,line width=1.5pt] (x.east) -- (NNlow.west);
+\draw[conn, shorten >=2pt,line width=1.5pt] (xlogy.east) -- (NNt.west);
+\draw[conn, shorten >=2pt,line width=1.5pt] (logxy.east) -- (NNs.west);
+\draw[conn, shorten >=2pt,line width=1.5pt] (logxlogy.east) -- (NNas.west);
+
+%--------------------------------------------------------
+% Intertwining layers
+%--------------------------------------------------------
+%\node[tallblock] (merge) at (6.0,0) {Intertwining\\layers};
+\node[tallblock,rotate=90] (merge) at (6.2,0) {Intertwining\\layers};
+
+\draw[conn, shorten >=2pt,line width=1.5pt] (NNlow.east) -- (merge.north |- NNlow.east);
+\draw[conn, shorten >=2pt,line width=1.5pt] (NNt.east)   -- (merge.north |- NNt.east);
+\draw[conn, shorten >=2pt,line width=1.5pt] (NNs.east)   -- (merge.north |- NNs.east);
+\draw[conn, shorten >=2pt,line width=1.5pt] (NNas.east)  -- (merge.north |- NNas.east);
+
+%--------------------------------------------------------
+% Output
+%--------------------------------------------------------
+\node (out) at (8.4,0) {$\rho(s,t)$};
+%\draw[conn] (merge.east) -- (out.west);
+\draw[conn,line width=1.5pt] (merge.south) -- (out.west);
+
+\end{tikzpicture}

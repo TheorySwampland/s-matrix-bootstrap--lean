@@ -1,0 +1,7 @@
+formalization = { value = "Drafted" }
+
+[[statement]]
+name = "Main"
+declaration = "exists_froissart_amplitude"
+literature = { value = "Proposed proof", note = "The pinned Atlas entry reports supported open. A subsequent manuscript in the research-task topic repository claims a construction with a positive limiting coefficient and explicitly records that independent review is outstanding.", ref = ["https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/61-froissart-growth-elastic-unitarity.md", "https://github.com/ACACIA0047/s-matrix-bootstrap/blob/24a73e0d7c19ea565a487a7d06c62f5df3103600/research/froissart-growth-elastic-unitarity/output/existence-proof.md"], date = 2026-11-26 }
+lean_proof = { value = "None", note = "The proposed construction is a prose manuscript. No Lean solution to the amplitude-existence statement was identified.", date = 2026-11-26 }
