@@ -79,7 +79,7 @@ if any(p not in pinned for n, p in compiled.items() if n.startswith('TauCeti.'))
     raise SystemExit('Missing vendor hash')
 if args.hash:
     for path in sorted(compiled.values()):
-        print(digest(path), ' ', path.relative_to(output), sep='')
+        print(digest(path), '  ', path.relative_to(output), sep='')
 elif args.order:
     for path in compiled.values():
         print(path.relative_to(output))

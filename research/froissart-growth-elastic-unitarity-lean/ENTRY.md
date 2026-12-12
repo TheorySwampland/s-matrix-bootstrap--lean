@@ -1,4 +1,8 @@
-# Lean 形式化
+# Atlas 61 · Lean 形式化
+
+**整题已证明，锁定版 Comparator 判定为 `accepted`。** [主定理](output/Froissart/Solution.lean#L12) · [实际类型与传递公理](work/verification/Target.log) · [原始判定](work/verification/Comparator.json) · [独立导出散列](work/verification/Export.json)
+
+本机使用 Lean 4.37.0-rc1、Mathlib `31ce06ea` 与题面 `72201c4`。按调度分项导出，陈述、公理和 Lean 默认内核均通过。macOS 的沙箱未启用，没有运行干净全编或扩展检查器。
 
 ## 任务
 
@@ -10,7 +14,7 @@
 
 ### 已有材料
 
-从 [状态](work/STATE.md) 接续。已验的 [光学项](work/OPTICAL.md) 给出同一振幅的全域解析要求和正光学极限。接续时检查直接项的高能界和去权转移跳跃。查重与外部结论范围见 [上游记录](work/UPSTREAM.md)。[原稿状态](input/manuscript/output/status.md) 标明待独立复核。
+从 [状态](work/STATE.md) 接续。已验的 [光学项](work/OPTICAL.md) 给出同一振幅的全域解析要求和正光学极限。[直接项的高能界](output/Froissart/SeedHigh.lean#L91) 和[真实去权跳跃](output/Froissart/SeedTransfer.lean#L61) 已对同一分量证明。查重与外部结论范围见 [上游记录](work/UPSTREAM.md)。[原稿状态](input/manuscript/output/status.md) 标明待独立复核。
 
 ### 资源和权限
 

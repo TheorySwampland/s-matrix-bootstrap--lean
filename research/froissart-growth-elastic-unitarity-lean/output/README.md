@@ -1,6 +1,6 @@
 # Atlas 61 · Froissart growth with exact elastic unitarity
 
-This is a standalone Lean library for the proof of [Atlas 61](../input/atlas/statement.md). Its [explicit optical amplitude](../work/OPTICAL.md) has the required analytic properties and a positive ordinary optical limit. The checked reduction to this amplitude still assumes a direct angular bound and a weighted transfer profile. The original existence theorem remains open in this project. The public entry is [Froissart.lean](Froissart.lean).
+[The full theorem](Froissart/Solution.lean#L12) is proved without additional hypotheses. Its type agrees with the [pinned statement](../input/atlas/Challenge.lean). The [independent import](../work/verification/Target.log) lists only `propext`, `Classical.choice` and `Quot.sound`. The [comparator report](../work/verification/Comparator.json) records `accepted` for statement matching, permitted axioms and the Lean default kernel. The local run used two [independent exports](../work/verification/Export.json) and no sandbox on macOS. It did not run a clean full rebuild or the optional external checkers.
 
 ## Build
 

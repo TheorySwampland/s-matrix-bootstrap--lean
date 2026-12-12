@@ -128,3 +128,11 @@
 
 * [显式振幅](OPTICAL.md) 的全域增长、全部复岸值、交叉、延迟全纯性和同一迹的正截面普通极限已核验。实际[正测度](SEED-LEVY.md)和[角正性](SEED-LOG-ANGULAR.md)均已编。
 * [SeedWitness.exists_of_direct](verification/Optical.log#L1023) 的存在结论逐字匹配锁定 Challenge。它仍假定给出高能双直接项的统一扇形和同一光学分量的真实去权跳跃。当前不具备整题 Comparator 的无条件候选。
+
+## 原题完成
+
+06:24–06:41 UTC。光学项两组剩余条件已消去。新增 23 个构建通过的模块，累计 186 个本地模块 39,219 行，含注释和空行。扣除 12 个含移植的文件 3,305 行，保守净新增 35,914 行。另有公共入口、逐字原定义 103 行与 TauCeti 的 29 个模块 7,880 行。复用其中 27 个同版本构建缓存。时间包含共享锁等待。账号总用量不归因到本单元。
+
+* [SeedWitness.profile](verification/Completion.log#L348) 于 06:31:22 通过，[SeedWitness.high](verification/Completion.log#L1083) 于 06:35:04 通过。[主定理](../output/Froissart/Solution.lean#L12) 于 06:35:06 单独编译通过，06:35:22 的[独立检查](verification/Target.log)给出实际类型、证明项与三项标准传递公理。06:35:55 的[末批审计](verification/Completion.log)覆盖 254 条公理查询。十一份阶段检查与目标独立检查去重后共 2,058 个声明，全部仅用三项标准公理。公共入口 06:36:48 成功。
+* [题面与解答](verification/Export.json) 独立导出。解答在原始 Challenge 单独编译之前导出。题面有原始占位警告。06:41:21 的[原始 Comparator 报告](verification/Comparator.json)判定 `accepted`。锁版目标的陈述、公理与默认内核均成功。macOS 上 `sandboxed=false`。因使用两份已有导出，报告将依赖解析、两次构建和两次导出列为 `skipped`。实际分项命令见[核验表](verification/Compare.tsv)，未全编或运行其他检查器。
+* 工作目录内保留[原始输入](../input/README.md)、[源码散列](verification/Source.sha256)、[构建表](verification/Build.tsv)、导出与审计脚本。未推送或发布。本机原稿保留原版本，光学变体及新的全自旋估计不构成对原稿每个公式的复核。

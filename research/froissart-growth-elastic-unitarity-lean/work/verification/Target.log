@@ -1,0 +1,79 @@
+structure ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible (A : Point → ℂ) (B : Bank → Point → ℂ) :
+  Prop
+number of parameters: 2
+fields:
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.holomorphic : DifferentiableOn ℂ A domain
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.hermitian : ∀ p ∈ domain,
+      A (star p.1, star p.2) = star (A p)
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.crossing : ∀ p ∈ domain,
+      A p = A (p.2, p.1) ∧ A p = A (p.1, coordinate Channel.u p)
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.polynomialBound : ∃ C n,
+      0 < C ∧ 0 < n ∧ ∀ p ∈ domain, ‖A p‖ ≤ C * (1 + ‖p.1‖ + ‖p.2‖) ^ n
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.boundary : HasBankValues A B
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.elastic : ∀ (l : ℕ) (s : ℝ),
+      4 < s → s ≤ 16 → (partialWave B l s).im = ‖partialWave B l s‖ ^ 2
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.inelastic : ∀ (l : ℕ) (s : ℝ),
+      16 < s → ‖partialWave B l s‖ ^ 2 ≤ (partialWave B l s).im ∧ (partialWave B l s).im ≤ 1
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.threshold : ∀ (l : ℕ),
+      Filter.Tendsto (partialWave B l) (nhdsWithin 4 (Set.Ioi 4)) (nhds 0) ∧ ContinuousAt (partialWave B l) 16
+constructor:
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible.mk {A : Point → ℂ} {B : Bank → Point → ℂ}
+    (holomorphic : DifferentiableOn ℂ A domain) (hermitian : ∀ p ∈ domain, A (star p.1, star p.2) = star (A p))
+    (crossing : ∀ p ∈ domain, A p = A (p.2, p.1) ∧ A p = A (p.1, coordinate Channel.u p))
+    (polynomialBound : ∃ C n, 0 < C ∧ 0 < n ∧ ∀ p ∈ domain, ‖A p‖ ≤ C * (1 + ‖p.1‖ + ‖p.2‖) ^ n)
+    (boundary : HasBankValues A B)
+    (elastic : ∀ (l : ℕ) (s : ℝ), 4 < s → s ≤ 16 → (partialWave B l s).im = ‖partialWave B l s‖ ^ 2)
+    (inelastic :
+      ∀ (l : ℕ) (s : ℝ), 16 < s → ‖partialWave B l s‖ ^ 2 ≤ (partialWave B l s).im ∧ (partialWave B l s).im ≤ 1)
+    (threshold :
+      ∀ (l : ℕ),
+        Filter.Tendsto (partialWave B l) (nhdsWithin 4 (Set.Ioi 4)) (nhds 0) ∧ ContinuousAt (partialWave B l) 16) :
+    Admissible A B
+structure ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues (A : Point → ℂ) (B : Bank → Point → ℂ) :
+  Prop
+number of parameters: 2
+fields:
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues.limit : ∀ (b : Bank),
+      ∀ p ∉ domain, Filter.Tendsto A (nhdsWithin p (approachSet b p)) (nhds (B b p))
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues.holder : ∃ μ,
+      0 < μ ∧
+        μ ≤ 1 / 2 ∧
+          ∀ (j : Channel) (b : Bank),
+            ∀ K ⊆ closedFace j b, IsCompact K → ∃ C, 0 ≤ C ∧ ∀ x ∈ K, ∀ y ∈ K, dist (B b x) (B b y) ≤ C * dist x y ^ μ
+constructor:
+  ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues.mk {A : Point → ℂ} {B : Bank → Point → ℂ}
+    (limit : ∀ (b : Bank), ∀ p ∉ domain, Filter.Tendsto A (nhdsWithin p (approachSet b p)) (nhds (B b p)))
+    (holder :
+      ∃ μ,
+        0 < μ ∧
+          μ ≤ 1 / 2 ∧
+            ∀ (j : Channel) (b : Bank),
+              ∀ K ⊆ closedFace j b,
+                IsCompact K → ∃ C, 0 ≤ C ∧ ∀ x ∈ K, ∀ y ∈ K, dist (B b x) (B b y) ≤ C * dist x y ^ μ) :
+    HasBankValues A B
+def ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave : (Bank → Point → ℂ) → ℕ → ℝ → ℂ :=
+fun B l s => (∫ (t : ℝ) in 4 - s..0, upperTrace B s t * ↑(legendre l (1 + 2 * t / (s - 4)))) / ↑(2 * √(s * (s - 4)))
+def ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.crossSection : (Bank → Point → ℂ) → ℝ → ℝ :=
+fun B s => 8 * Real.pi * (upperTrace B s 0).im / √(s * (s - 4))
+Froissart.SeedWitness.high : ∃ M, 0 ≤ M ∧ Froissart.SeedWitness.High M
+'Froissart.SeedWitness.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Froissart.SeedWitness.profile : ∃ F, Froissart.Profile.Identifies F Froissart.SeedWitness.trace
+'Froissart.SeedWitness.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+exists_froissart_amplitude : ∃ A B,
+  Admissible A B ∧
+    ∃ cLower cUpper s₀,
+      0 < cLower ∧
+        cLower ≤ cUpper ∧
+          16 < s₀ ∧ ∀ s ≥ s₀, cLower ≤ crossSection B s / Real.log s ^ 2 ∧ crossSection B s / Real.log s ^ 2 ≤ cUpper
+theorem ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.exists_froissart_amplitude : ∃ A B,
+  Admissible A B ∧
+    ∃ cLower cUpper s₀,
+      0 < cLower ∧
+        cLower ≤ cUpper ∧
+          16 < s₀ ∧ ∀ s ≥ s₀, cLower ≤ crossSection B s / Real.log s ^ 2 ∧ crossSection B s / Real.log s ^ 2 ≤ cUpper :=
+Exists.casesOn Froissart.SeedWitness.high fun M h =>
+  And.casesOn h fun hm hd =>
+    Exists.casesOn Froissart.SeedWitness.profile fun F hf => Froissart.SeedWitness.exists_of_direct hm hd hf
+'ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.exists_froissart_amplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

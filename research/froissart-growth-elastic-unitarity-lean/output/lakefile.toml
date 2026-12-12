@@ -21,3 +21,10 @@ leanOptions.relaxedAutoImplicit = false
 [[lean_lib]]
 name = "TauCeti"
 globs = ["TauCeti.+"]
+
+# An independent target for the comparator. It is outside the default build.
+[[lean_lib]]
+name = "Challenge"
+srcDir = "../input/atlas"
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false

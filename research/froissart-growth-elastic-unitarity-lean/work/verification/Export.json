@@ -1,0 +1,68 @@
+{
+  "roots": [
+    "Quot",
+    "Quot.mk",
+    "Quot.lift",
+    "Quot.ind",
+    "ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.exists_froissart_amplitude",
+    "propext",
+    "Quot.sound",
+    "Classical.choice",
+    "Nat.add",
+    "Nat.sub",
+    "Nat.mul",
+    "Nat.pow",
+    "Nat.gcd",
+    "Nat.div",
+    "Nat.mod",
+    "Nat.beq",
+    "Nat.ble",
+    "Nat.land",
+    "Nat.lor",
+    "Nat.xor",
+    "Nat.shiftLeft",
+    "Nat.shiftRight",
+    "String.ofList",
+    "Char.ofNat",
+    "List",
+    "eagerReduce",
+    "Nat",
+    "String",
+    "String.mk",
+    "Char",
+    "optParam",
+    "autoParam",
+    "semiOutParam",
+    "outParam"
+  ],
+  "exports": [
+    {
+      "module": "Challenge",
+      "file": "Challenge.ndjson",
+      "bytes": 179010155,
+      "sha256": "f3cf8a9ee69bdc65a905e3593edce79f3a854b7025ca323705e05b2854fdd86c",
+      "source_sha256": "926898a8680fb3610888df1c2c7f3c1645453264cd9f2b4b85994c204e71dff5",
+      "olean_sha256": "6d1d08161890708fcfb6ac33ca9a2354de7c8eb9692b91f926685a67ae1e3fe5"
+    },
+    {
+      "module": "Froissart.Solution",
+      "file": "Solution.ndjson",
+      "bytes": 520355159,
+      "sha256": "4a3fd79baa0435ada3d2c3839fb7f6c6be9b8cab1c1a6c4a67ecc9d9f6eff8ef",
+      "source_sha256": "0fa09902db20f9df910ed8543d89806bdec59b02cbb887a9b32f0aac34ae71d0",
+      "olean_sha256": "90a8255e7509eb40f7ae3f2c92bd7e1388a82497ed1b9ed0b6d0cc329a1360bd"
+    }
+  ],
+  "command": [
+    "lake",
+    "comparator",
+    "--inadvisably-no-sandbox",
+    "--json",
+    "--challenge-from-export",
+    "../.cache/compare/Challenge.ndjson",
+    "--solution-from-export",
+    "../.cache/compare/Solution.ndjson"
+  ],
+  "statement_sha256": "31e3fc22bf095b1c635f6e4760100933ad950cad0682d3a1d1f3c5d49d7bab97",
+  "definition_sha256": "3716bf8158169aa813ed1ea9b17e4764f88d9032194f547780aaf32eac42b407"
+}

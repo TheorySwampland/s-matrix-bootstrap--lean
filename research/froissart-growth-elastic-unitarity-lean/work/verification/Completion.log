@@ -1,0 +1,1101 @@
+SeedTransfer.delta_nonneg : ∀ (x x' : ↑Profile.X) (z z' : ↑Profile.Time), 0 ≤ SeedTransfer.delta x x' z z'
+SeedTransfer.delta_comm : ∀ (x x' : ↑Profile.X) (z z' : ↑Profile.Time),
+  SeedTransfer.delta x' x z' z = SeedTransfer.delta x x' z z'
+SeedTransfer.space_le_delta : ∀ (x x' : ↑Profile.X) (z z' : ↑Profile.Time), dist x x' ≤ SeedTransfer.delta x x' z z'
+SeedTransfer.time_le_delta : ∀ (x x' : ↑Profile.X) (z z' : ↑Profile.Time), dist z z' ≤ SeedTransfer.delta x x' z z'
+SeedTransfer.energy_pos : ∀ (z : ↑Profile.Time), 0 < Profile.energy z
+SeedTransfer.log_energy_nonneg : ∀ (z : ↑Profile.Time), 0 ≤ Real.log (Profile.energy z)
+@SeedTransfer.energy_dist : ∀ {z z' : ↑Profile.Time},
+  dist z z' ≤ 1 → dist (Profile.energy z) (Profile.energy z') ≤ 2 * Profile.energy z * dist z z'
+@SeedTransfer.energy_le : ∀ {z z' : ↑Profile.Time}, dist z z' ≤ 1 → Profile.energy z' ≤ 3 * Profile.energy z
+SeedTransfer.coordinate_s : ∀ (x : ↑Profile.X) (z : ↑Profile.Time), coordinate Channel.s (SeedTransfer.point x z) = ↑↑x
+SeedTransfer.coordinate_t : ∀ (x : ↑Profile.X) (z : ↑Profile.Time),
+  coordinate Channel.t (SeedTransfer.point x z) = ↑(Profile.energy z)
+SeedTransfer.coordinate_u : ∀ (x : ↑Profile.X) (z : ↑Profile.Time),
+  coordinate Channel.u (SeedTransfer.point x z) = ↑(4 - ↑x - Profile.energy z)
+SeedTransfer.coordinate_onSide : ∀ (i : Channel) (b : Bool) (x : ↑Profile.X) (z : ↑Profile.Time),
+  OnSide b (coordinate i (SeedTransfer.point x z))
+SeedTransfer.coordinate_s_dist : ∀ (x x' : ↑Profile.X) (z z' : ↑Profile.Time),
+  dist (coordinate Channel.s (SeedTransfer.point x z)) (coordinate Channel.s (SeedTransfer.point x' z')) = dist x x'
+SeedTransfer.coordinate_t_dist : ∀ (x x' : ↑Profile.X) (z z' : ↑Profile.Time),
+  dist (coordinate Channel.t (SeedTransfer.point x z)) (coordinate Channel.t (SeedTransfer.point x' z')) =
+    dist (Profile.energy z) (Profile.energy z')
+@SeedTransfer.point_dist : ∀ {x x' : ↑Profile.X} {z z' : ↑Profile.Time},
+  SeedTransfer.delta x x' z z' ≤ 1 →
+    dist (SeedTransfer.point x z) (SeedTransfer.point x' z') ≤ 2 * Profile.energy z * SeedTransfer.delta x x' z z'
+@SeedTransfer.coordinate_dist : ∀ {x x' : ↑Profile.X} {z z' : ↑Profile.Time} (i : Channel),
+  SeedTransfer.delta x x' z z' ≤ 1 →
+    dist (coordinate i (SeedTransfer.point x z)) (coordinate i (SeedTransfer.point x' z')) ≤
+      4 * Profile.energy z * SeedTransfer.delta x x' z z'
+SeedTransfer.coordinate_s_norm : ∀ (x : ↑Profile.X) (z : ↑Profile.Time),
+  ‖coordinate Channel.s (SeedTransfer.point x z)‖ = ↑x
+SeedTransfer.coordinate_t_norm : ∀ (x : ↑Profile.X) (z : ↑Profile.Time),
+  ‖coordinate Channel.t (SeedTransfer.point x z)‖ = Profile.energy z
+SeedTransfer.coordinate_u_norm : ∀ (x : ↑Profile.X) (z : ↑Profile.Time),
+  ‖coordinate Channel.u (SeedTransfer.point x z)‖ = ↑x + Profile.energy z - 4
+SeedTransfer.coordinate_norm_le : ∀ (i : Channel) (x : ↑Profile.X) (z : ↑Profile.Time),
+  ‖coordinate i (SeedTransfer.point x z)‖ ≤ 5 * Profile.energy z
+@SeedTransfer.energy_le_coordinate : ∀ {i : Channel},
+  i ≠ Channel.s → ∀ (x : ↑Profile.X) (z : ↑Profile.Time), Profile.energy z ≤ ‖coordinate i (SeedTransfer.point x z)‖
+SeedTransfer.L_re_ge : ∀ (b : Bool) (v : ℂ), -2 ≤ (SeedLog.L b v).re
+SeedTransfer.L_re_le : ∀ (i : Channel) (b : Bool) (x : ↑Profile.X) (z : ↑Profile.Time),
+  (SeedLog.L b (coordinate i (SeedTransfer.point x z))).re ≤ Real.log (Profile.energy z) + 4
+SeedTransfer.H_re_le : ∀ (i j k : Channel) (b : Bank) (x : ↑Profile.X) (z : ↑Profile.Time),
+  (SeedOptical.H i j k b (SeedTransfer.point x z)).re ≤ 2 * Real.log (Profile.energy z) + 10
+SeedTransfer.H_re_ge : ∀ (i j k : Channel) (b : Bank) (x : ↑Profile.X) (z : ↑Profile.Time),
+  -Real.log (Profile.energy z) - 8 ≤ (SeedOptical.H i j k b (SeedTransfer.point x z)).re
+SeedTransfer.H_im_le : ∀ (i j k : Channel) (b : Bank) (p : Point), |(SeedOptical.H i j k b p).im| ≤ 3 * Real.pi
+SeedTransfer.H_norm_le_sharp : ∀ (i j k : Channel) (b : Bank) (x : ↑Profile.X) (z : ↑Profile.Time),
+  ‖SeedOptical.H i j k b (SeedTransfer.point x z)‖ ≤ 2 * Real.log (Profile.energy z) + 22
+SeedTransfer.H_norm_le : ∀ (i j k : Channel) (b : Bank) (x : ↑Profile.X) (z : ↑Profile.Time),
+  ‖SeedOptical.H i j k b (SeedTransfer.point x z)‖ ≤ 3 * Real.log (Profile.energy z) + 24
+'Froissart.SeedTransfer.delta_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.delta_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.space_le_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.time_le_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.energy_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.log_energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.energy_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.coordinate_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.coordinate_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.coordinate_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.coordinate_onSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.coordinate_s_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.coordinate_t_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.point_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.coordinate_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.coordinate_s_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.coordinate_t_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.coordinate_u_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.coordinate_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.energy_le_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.L_re_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.L_re_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.H_re_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.H_re_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.H_im_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.H_norm_le_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.H_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SeedTransfer.L_dist_of_scale : ∀ {b : Bool} {v w : ℂ} {y d : ℝ},
+  OnSide b v →
+    OnSide b w →
+      (SeedLog.L b v).im = (SeedLog.L b w).im →
+        y ≤ 16 * ‖SeedLog.logArg b v‖ ^ 2 →
+          y ≤ 16 * ‖SeedLog.logArg b w‖ ^ 2 →
+            0 ≤ d → dist v w ≤ 4 * y * d → dist (SeedLog.L b v) (SeedLog.L b w) ≤ 16 * √d
+@SeedTransfer.L_im_eq : ∀ {z z' : ↑Profile.Time} (i : Channel) (b : Bool) (x x' : ↑Profile.X),
+  21 ≤ Profile.energy z →
+    21 ≤ Profile.energy z' →
+      (SeedLog.L b (coordinate i (SeedTransfer.point x z))).im =
+        (SeedLog.L b (coordinate i (SeedTransfer.point x' z'))).im
+@SeedTransfer.logArg_sq_floor : ∀ {i : Channel},
+  i ≠ Channel.s →
+    ∀ (b : Bool) (x : ↑Profile.X) (z : ↑Profile.Time),
+      Profile.energy z - 21 ≤ ‖SeedLog.logArg b (coordinate i (SeedTransfer.point x z))‖ ^ 2
+@SeedTransfer.L_dist_large : ∀ {x x' : ↑Profile.X} {z z' : ↑Profile.Time} {i : Channel},
+  i ≠ Channel.s →
+    ∀ (b : Bool),
+      100 ≤ Profile.energy z →
+        SeedTransfer.delta x x' z z' ≤ 1 →
+          dist (SeedLog.L b (coordinate i (SeedTransfer.point x z)))
+              (SeedLog.L b (coordinate i (SeedTransfer.point x' z'))) ≤
+            16 * √(SeedTransfer.delta x x' z z')
+@SeedTransfer.L_dist : ∀ {x x' : ↑Profile.X} {z z' : ↑Profile.Time} (i : Channel) (b : Bool),
+  SeedTransfer.delta x x' z z' ≤ 1 →
+    dist (SeedLog.L b (coordinate i (SeedTransfer.point x z))) (SeedLog.L b (coordinate i (SeedTransfer.point x' z'))) ≤
+      160 * √(SeedTransfer.delta x x' z z')
+@SeedTransfer.H_dist : ∀ {x x' : ↑Profile.X} {z z' : ↑Profile.Time} (i j k : Channel) (b : Bank),
+  SeedTransfer.delta x x' z z' ≤ 1 →
+    dist (SeedOptical.H i j k b (SeedTransfer.point x z)) (SeedOptical.H i j k b (SeedTransfer.point x' z')) ≤
+      480 * √(SeedTransfer.delta x x' z z')
+@SeedTransfer.H_holder : ∀ {x x' : ↑Profile.X} {z z' : ↑Profile.Time} (i j k : Channel) (b : Bank),
+  SeedTransfer.delta x x' z z' ≤ 1 →
+    dist (SeedOptical.H i j k b (SeedTransfer.point x z)) (SeedOptical.H i j k b (SeedTransfer.point x' z')) ≤
+      480 * SeedTransfer.delta x x' z z' ^ (1 / 2)
+'Froissart.SeedTransfer.L_dist_of_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.L_im_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.logArg_sq_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.L_dist_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.L_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.H_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.H_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+SeedTransfer.weight_pos : ∀ (z : ↑Profile.Time), 0 < SeedTransfer.weight z
+SeedTransfer.log_energy : ∀ (z : ↑Profile.Time), Real.log (Profile.energy z) = Real.log 4 + ↑z
+SeedTransfer.weight_ratio : ∀ (z t : ↑Profile.Time),
+  SeedTransfer.weight t / SeedTransfer.weight z = Real.exp ((↑t - ↑z) * SeedWeight.budget)
+@SeedTransfer.ratio_dist : ∀ {z t : ↑Profile.Time},
+  dist z t ≤ 1 / 2 → |SeedTransfer.weight t / SeedTransfer.weight z - 1| ≤ 4 * dist z t
+SeedTransfer.norm_normalized : ∀ (a : ℂ) (z : ↑Profile.Time),
+  ‖SeedTransfer.normalized a z‖ = ‖a‖ / SeedTransfer.weight z
+SeedTransfer.normalized_dist : ∀ (a b : ℂ) {z t : ↑Profile.Time},
+  dist z t ≤ 1 / 2 →
+    dist (SeedTransfer.normalized a z) (SeedTransfer.normalized b t) ≤
+      dist a b / SeedTransfer.weight z + ‖SeedTransfer.normalized b t‖ * (4 * dist z t)
+SeedTransfer.restore : ∀ (a : ℂ) (z : ↑Profile.Time),
+  ↑(Profile.energy z ^ SeedWeight.budget) * SeedTransfer.normalized a z = a
+'Froissart.SeedTransfer.weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.log_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.weight_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.ratio_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.norm_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.normalized_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+SeedTransfer.cost_ge : ∀ (i : Channel) (x : ↑Profile.X) (z : ↑Profile.Time), 1 ≤ SeedTransfer.cost i x z
+SeedTransfer.cost_pos : ∀ (i : Channel) (x : ↑Profile.X) (z : ↑Profile.Time), 0 < SeedTransfer.cost i x z
+SeedTransfer.cost_norm : ∀ (i : Channel) (x : ↑Profile.X) (z : ↑Profile.Time),
+  ‖coordinate i (SeedTransfer.point x z)‖ ≤ SeedTransfer.cost i x z
+@SeedTransfer.sqrt_delta : ∀ {x x' : ↑Profile.X} {z z' : ↑Profile.Time},
+  SeedTransfer.delta x x' z z' ≤ 1 → SeedTransfer.delta x x' z z' ≤ √(SeedTransfer.delta x x' z z')
+@SeedTransfer.coord_delta : ∀ {x x' : ↑Profile.X} {z z' : ↑Profile.Time} (i : Channel),
+  SeedTransfer.delta x x' z z' ≤ 1 →
+    dist (coordinate i (SeedTransfer.point x z)) (coordinate i (SeedTransfer.point x' z')) ≤
+      4 * SeedTransfer.cost i x z * SeedTransfer.delta x x' z z'
+@SeedTransfer.sheet_delta : ∀ {x x' : ↑Profile.X} {z z' : ↑Profile.Time} (i : Channel) (b : Bool),
+  SeedTransfer.delta x x' z z' ≤ 1 →
+    dist (SeedSheet.S b (coordinate i (SeedTransfer.point x z)))
+        (SeedSheet.S b (coordinate i (SeedTransfer.point x' z'))) ≤
+      2 * SeedTransfer.cost i x z * √(SeedTransfer.delta x x' z z')
+@SeedTransfer.tag_dist : ∀ {x x' : ↑Profile.X} {z z' : ↑Profile.Time} (i j k : Channel) (b : Bank),
+  SeedTransfer.delta x x' z z' ≤ 1 →
+    dist (SeedTransfer.tag i j k b x z) (SeedTransfer.tag i j k b x' z') ≤
+      480 * SeedTransfer.cost i x z * √(SeedTransfer.delta x x' z z')
+'Froissart.SeedTransfer.cost_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.cost_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.cost_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.sqrt_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.coord_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.sheet_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.tag_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+SeedNeighborhood.S_lower : ∀ (b : Bool) (v : ℂ), 5 / 4 ≤ ‖SeedSheet.S b v‖
+@SeedNeighborhood.S_le : ∀ {b : Bool} {v s : ℂ}, dist s (SeedSheet.S b v) ≤ 1 / 4 → ‖SeedSheet.S b v‖ ≤ ‖s‖ + 1 / 4
+@SeedNeighborhood.one_le_norm_s : ∀ {b : Bool} {v s : ℂ}, dist s (SeedSheet.S b v) ≤ 1 / 4 → 1 ≤ ‖s‖
+@SeedNeighborhood.s_ne : ∀ {b : Bool} {v s : ℂ}, dist s (SeedSheet.S b v) ≤ 1 / 4 → s ≠ 0
+@SeedNeighborhood.shift_norm : ∀ {v q : ℂ} (b : Bool), q ^ 2 = v → ‖q / (2 * SeedSheet.S b v)‖ ≤ ‖SeedSheet.S b v‖
+@SeedNeighborhood.root_norm : ∀ {v q : ℂ} (b : Bool), q ^ 2 = v → ‖q‖ ≤ 2 * ‖SeedSheet.S b v‖ ^ 2
+SeedNeighborhood.coord_norm : ∀ (b : Bool) (v : ℂ), ‖v‖ ≤ 4 * ‖SeedSheet.S b v‖ ^ 4
+@SeedNeighborhood.coord_le : ∀ {b : Bool} {v s : ℂ}, dist s (SeedSheet.S b v) ≤ 1 / 4 → 1 + ‖v‖ ≤ 65 * ‖s‖ ^ 4
+@SeedNeighborhood.damp_le_pow : ∀ {b : Bool} {v s : ℂ},
+  dist s (SeedSheet.S b v) ≤ 1 / 4 → ∀ {m : ℕ}, m ≤ 8 → ‖SeedOptical.damp s‖ ≤ SeedSheet.a ^ 16 * 65 ^ m / (1 + ‖v‖) ^ m
+SeedNeighborhood.K_pos : 0 < SeedNeighborhood.K
+@SeedNeighborhood.damp_le : ∀ {b : Bool} {v s : ℂ},
+  dist s (SeedSheet.S b v) ≤ 1 / 4 → ‖SeedOptical.damp s‖ ≤ SeedNeighborhood.K / (1 + ‖v‖) ^ 2
+SeedNeighborhood.beta_le : ∀ (b : Bool) (v : ℂ), ‖SeedOptical.beta b v‖ ≤ SeedNeighborhood.K / (1 + ‖v‖) ^ 2
+@SeedNeighborhood.nearby_root : ∀ {v z q : ℂ}, dist z v ≤ 1 / 4 → q ^ 2 = z → ∃ p, p ^ 2 = v ∧ ‖q - p‖ ≤ 1 / 2
+@SeedNeighborhood.shift_diff : ∀ {b : Bool} {v s q : ℂ},
+  dist s (SeedSheet.S b v) ≤ 1 / 4 →
+    ∀ {p : ℂ}, p ^ 2 = v → ‖q - p‖ ≤ 1 / 2 → ‖q / (2 * s) - p / (2 * SeedSheet.S b v)‖ ≤ 1
+@SeedNeighborhood.shift_re : ∀ {b : Bool} {v s z q : ℂ},
+  dist s (SeedSheet.S b v) ≤ 1 / 4 → dist z v ≤ 1 / 4 → q ^ 2 = z → (q / (2 * s)).re ≤ s.re + 2
+@SeedNeighborhood.shift_abs_re : ∀ {b : Bool} {v s z q : ℂ},
+  dist s (SeedSheet.S b v) ≤ 1 / 4 → dist z v ≤ 1 / 4 → q ^ 2 = z → |(q / (2 * s)).re| ≤ s.re + 2
+@SeedNeighborhood.V_le : ∀ {b : Bool} {v s z : ℂ},
+  dist s (SeedSheet.S b v) ≤ 1 / 4 → dist z v ≤ 1 / 4 → ‖SeedTrajectory.V s z‖ ≤ 10 * SeedTrajectory.g
+@SeedNeighborhood.value_le : ∀ {b : Bool} {v s z q : ℂ},
+  dist s (SeedSheet.S b v) ≤ 1 / 4 →
+    dist z v ≤ 1 / 4 → q ^ 2 = z → ‖SeedTrajectory.U s z + q * SeedTrajectory.V s z‖ ≤ 10 * SeedTrajectory.g
+@SeedNeighborhood.expDiv_le : ∀ {b : Bool} {v s z : ℂ},
+  dist s (SeedSheet.S b v) ≤ 1 / 4 →
+    dist z v ≤ 1 / 4 →
+      ∀ (w : ℂ),
+        ‖SeedEntire.expDiv (SeedTrajectory.U s z) (SeedTrajectory.V s z) w z‖ ≤
+          2 * ‖w‖ * (10 * SeedTrajectory.g) * Real.exp (‖w‖ * (10 * SeedTrajectory.g))
+'Froissart.SeedNeighborhood.S_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.S_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.one_le_norm_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.s_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.shift_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.root_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.coord_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.coord_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.damp_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.K_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.damp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.beta_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.nearby_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.shift_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.shift_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.shift_abs_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.V_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.value_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.expDiv_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SeedNeighborhood.primitive_le : ∀ {b : Bool} {v s z : ℂ} {r : ℝ},
+  dist s (SeedSheet.S b v) ≤ 1 / 4 →
+    dist z v ≤ 1 / 4 →
+      ∀ (H : ℂ),
+        r ∈ Set.Icc 1 2 →
+          ‖SeedTrajectory.primitive s z H r‖ ≤
+            20 * SeedTrajectory.g * ‖H‖ ^ 2 * Real.exp (H.re / 2 + 10 * SeedTrajectory.g * ‖H‖)
+@SeedNeighborhood.integral_le : ∀ {b : Bool} {v s z : ℂ} {ν : MeasureTheory.Measure ℝ}
+  [MeasureTheory.IsProbabilityMeasure ν],
+  SeedTrajectory.Supported ν →
+    dist s (SeedSheet.S b v) ≤ 1 / 4 →
+      dist z v ≤ 1 / 4 →
+        ∀ (H : ℂ),
+          ‖SeedTrajectory.integral ν (s, z, H)‖ ≤
+            20 * SeedTrajectory.g * ‖H‖ ^ 2 * Real.exp (H.re / 2 + 10 * SeedTrajectory.g * ‖H‖)
+@SeedNeighborhood.kernel_norm : ∀ {b : Bool} {v s z : ℂ} {ν : MeasureTheory.Measure ℝ}
+  [MeasureTheory.IsProbabilityMeasure ν],
+  SeedTrajectory.Supported ν →
+    dist s (SeedSheet.S b v) ≤ 1 / 4 →
+      dist z v ≤ 1 / 4 →
+        ∀ (H : ℂ),
+          ‖SeedOptical.kernel ν (s, z, H)‖ ≤
+            SeedNeighborhood.K / (1 + ‖v‖) ^ 2 *
+              (20 * SeedTrajectory.g * ‖H‖ ^ 2 * Real.exp (H.re / 2 + 10 * SeedTrajectory.g * ‖H‖))
+@SeedNeighborhood.absorb_half : ∀ {r : ℝ},
+  0 ≤ r →
+    ∀ (u : ℝ),
+      r ^ 2 * Real.exp (u + 10 * SeedTrajectory.g * r) ≤
+        4 * SeedOptical.powerCost * Real.exp (u + SeedOptical.headroom * r)
+@SeedNeighborhood.exp_budget : ∀ {H J : ℂ} {y : ℝ},
+  4 ≤ y →
+    H.re ≤ 2 * Real.log y + 10 →
+      ‖H‖ ≤ 3 * Real.log y + 24 →
+        dist J H ≤ 1 / 4 → Real.exp (J.re / 2 + SeedOptical.headroom * ‖J‖) ≤ Real.exp 6 * y ^ SeedWeight.budget
+SeedNeighborhood.boundCost_pos : 0 < SeedNeighborhood.boundCost
+SeedNeighborhood.C_pos : 0 < SeedNeighborhood.C
+@SeedNeighborhood.coordinates : ∀ {b : Bool} {v H : ℂ} {p : SeedTrajectory.Triple},
+  dist p (SeedSheet.S b v, v, H) ≤ 1 / 4 →
+    dist p.1 (SeedSheet.S b v) ≤ 1 / 4 ∧ dist p.2.1 v ≤ 1 / 4 ∧ dist p.2.2 H ≤ 1 / 4
+SeedNeighborhood.ball_regular : ∀ (b : Bool) (v H : ℂ),
+  Metric.ball (SeedSheet.S b v, v, H) (1 / 4) ⊆ SeedTrajectory.regular
+@SeedNeighborhood.kernel_bound : ∀ {b : Bool} {v H : ℂ} {y : ℝ} {p : SeedTrajectory.Triple}
+  {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure ν],
+  SeedTrajectory.Supported ν →
+    4 ≤ y →
+      H.re ≤ 2 * Real.log y + 10 →
+        ‖H‖ ≤ 3 * Real.log y + 24 →
+          dist p (SeedSheet.S b v, v, H) ≤ 1 / 4 →
+            ‖SeedOptical.kernel ν p‖ ≤ SeedNeighborhood.boundCost * y ^ SeedWeight.budget / (1 + ‖v‖) ^ 2
+@SeedNeighborhood.kernel_le : ∀ {b : Bool} {v H : ℂ} {y : ℝ} {p : SeedTrajectory.Triple} {ν : MeasureTheory.Measure ℝ}
+  [MeasureTheory.IsProbabilityMeasure ν],
+  SeedTrajectory.Supported ν →
+    4 ≤ y →
+      H.re ≤ 2 * Real.log y + 10 →
+        ‖H‖ ≤ 3 * Real.log y + 24 →
+          dist p (SeedSheet.S b v, v, H) ≤ 1 / 4 →
+            ‖SeedOptical.kernel ν p‖ ≤ SeedNeighborhood.C * y ^ SeedWeight.budget / (1 + ‖v‖) ^ 2
+@SeedNeighborhood.kernel_dist_le : ∀ {b : Bool} {v H : ℂ} {y : ℝ} {p : SeedTrajectory.Triple}
+  {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure ν],
+  SeedTrajectory.Supported ν →
+    4 ≤ y →
+      H.re ≤ 2 * Real.log y + 10 →
+        ‖H‖ ≤ 3 * Real.log y + 24 →
+          dist p (SeedSheet.S b v, v, H) < 1 / 4 →
+            dist (SeedOptical.kernel ν p) (SeedOptical.kernel ν (SeedSheet.S b v, v, H)) ≤
+              SeedNeighborhood.C * y ^ SeedWeight.budget / (1 + ‖v‖) ^ 2 * dist p (SeedSheet.S b v, v, H)
+'Froissart.SeedNeighborhood.primitive_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.integral_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.kernel_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.absorb_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.exp_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.boundCost_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.C_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.ball_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.kernel_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedNeighborhood.kernel_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SeedTransfer.row_size : ∀ {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure ν],
+  SeedTrajectory.Supported ν →
+    ∀ (i j k : Channel) (b : Bank) (x : ↑Profile.X) (z : ↑Profile.Time),
+      ‖SeedTransfer.row ν i j k b x z‖ ≤ SeedNeighborhood.C / SeedTransfer.cost i x z
+@SeedTransfer.row_bound : ∀ {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure ν],
+  SeedTrajectory.Supported ν →
+    ∀ (i j k : Channel) (b : Bank) (x : ↑Profile.X) (z : ↑Profile.Time),
+      ‖SeedTransfer.row ν i j k b x z‖ ≤ SeedNeighborhood.C
+@SeedTransfer.row_far : ∀ {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure ν] {x x' : ↑Profile.X}
+  {z z' : ↑Profile.Time},
+  SeedTrajectory.Supported ν →
+    ∀ (i j k : Channel) (b : Bank),
+      SeedTransfer.delta x x' z z' ≤ 1 →
+        1 / 4 ≤ dist (SeedTransfer.tag i j k b x z) (SeedTransfer.tag i j k b x' z') →
+          ‖SeedTransfer.row ν i j k b x z‖ ≤ 1920 * SeedNeighborhood.C * √(SeedTransfer.delta x x' z z')
+@SeedTransfer.row_near : ∀ {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure ν] {x x' : ↑Profile.X}
+  {z z' : ↑Profile.Time},
+  SeedTrajectory.Supported ν →
+    ∀ (i j k : Channel) (b : Bank),
+      SeedTransfer.delta x x' z z' ≤ 1 →
+        dist (SeedTransfer.tag i j k b x z) (SeedTransfer.tag i j k b x' z') < 1 / 4 →
+          dist (SeedOptical.term ν i j k b (SeedTransfer.point x z))
+                (SeedOptical.term ν i j k b (SeedTransfer.point x' z')) /
+              SeedTransfer.weight z ≤
+            480 * SeedNeighborhood.C * √(SeedTransfer.delta x x' z z')
+@SeedTransfer.row_dist : ∀ {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure ν] {x x' : ↑Profile.X}
+  {z z' : ↑Profile.Time},
+  SeedTrajectory.Supported ν →
+    ∀ (i j k : Channel) (b : Bank),
+      SeedTransfer.delta x x' z z' ≤ 1 →
+        dist (SeedTransfer.row ν i j k b x z) (SeedTransfer.row ν i j k b x' z') ≤
+          4000 * SeedNeighborhood.C * √(SeedTransfer.delta x x' z z')
+@SeedTransfer.row_fits : ∀ {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure ν],
+  SeedTrajectory.Supported ν → ∀ (i j k : Channel) (b : Bank), SeedJump.Fits (SeedTransfer.row ν i j k b)
+'Froissart.SeedTransfer.row_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.row_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.row_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.row_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.row_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SeedTransfer.bank_fits : ∀ {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure ν],
+  SeedTrajectory.Supported ν →
+    ∀ (b : Bank), SeedJump.Fits fun x z => SeedTransfer.normalized (SeedOptical.banks ν b (SeedTransfer.point x z)) z
+@SeedTransfer.jump_fits : ∀ {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure ν],
+  SeedTrajectory.Supported ν →
+    SeedJump.Fits fun x z => SeedTransfer.normalized (transferJump (SeedOptical.banks ν) (↑x) (Profile.energy z)) z
+@SeedTransfer.identifies : ∀ {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure ν],
+  SeedTrajectory.Supported ν → ∃ F, Profile.Identifies F (SeedOptical.banks ν)
+SeedWitness.profile : ∃ F, Profile.Identifies F SeedWitness.trace
+'Froissart.SeedTransfer.bank_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.jump_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedTransfer.identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedWitness.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Froissart.SeedSector.Small (d b : ℝ) : Prop
+number of parameters: 2
+fields:
+  Froissart.SeedSector.Small.nonneg : 0 ≤ d
+  Froissart.SeedSector.Small.upper : d ≤ 1 / 500000
+  Froissart.SeedSector.Small.base : b ∈ Set.Icc 0 1
+constructor:
+  Froissart.SeedSector.Small.mk {d b : ℝ} (nonneg : 0 ≤ d) (upper : d ≤ 1 / 500000) (base : b ∈ Set.Icc 0 1) :
+    SeedSector.Small d b
+@SeedSector.Small.of_parameters : ∀ {b g lam : ℝ},
+  g ∈ Set.Icc 0 (1 / 1000000) → lam ∈ Set.Icc 1 2 → b ∈ Set.Icc 0 1 → SeedSector.Small (lam * g) b
+@SeedSector.Small.one : ∀ {d b : ℝ}, SeedSector.Small d b → d ≤ 1
+@SeedSector.Small.product : ∀ {d b : ℝ}, SeedSector.Small d b → d * b ≤ 1
+SeedSector.test_mul_real : ∀ (τ : ℝ) (z : ℂ) (x : ℝ), SeedSector.test τ (z * ↑x) = SeedSector.test τ z * x
+SeedSector.test_real_mul : ∀ (τ x : ℝ) (z : ℂ), SeedSector.test τ (↑x * z) = x * SeedSector.test τ z
+SeedSector.test_sub : ∀ (τ : ℝ) (z w : ℂ), SeedSector.test τ (z - w) = SeedSector.test τ z - SeedSector.test τ w
+@SeedSector.test_hasSum : ∀ {z : ℂ} {F : ℕ → ℂ} (τ : ℝ),
+  HasSum F z → HasSum (fun m => SeedSector.test τ (F m)) (SeedSector.test τ z)
+@SeedSector.test_abs : ∀ {τ : ℝ}, |τ| ≤ 1 / 100 → ∀ (z : ℂ), |SeedSector.test τ z| ≤ 2 * ‖z‖
+SeedSector.anchor_re : SeedSector.anchor.re = 8
+SeedSector.anchor_im : SeedSector.anchor.im = -Real.pi
+SeedSector.anchor_norm : ‖SeedSector.anchor‖ ≤ 12
+@SeedSector.allowed : ∀ {A : ℂ}, A = 1 ∨ A = SeedSector.anchor → SeedSector.Allowed A
+@SeedSector.allowed_shift : ∀ {A : ℂ}, A = 1 ∨ A = SeedSector.anchor → SeedSector.Allowed (A * SeedSector.anchor)
+@SeedSector.Allowed.norm : ∀ {A : ℂ}, SeedSector.Allowed A → ‖A‖ ≤ 144
+@SeedSector.Allowed.test_ge : ∀ {τ : ℝ} {A : ℂ}, SeedSector.Allowed A → |τ| ≤ 1 / 100 → 1 ≤ SeedSector.test τ A
+@SeedSector.Small.step_norm : ∀ {d b : ℝ}, SeedSector.Small d b → ‖SeedSector.step d‖ ≤ 1 / 50000
+@SeedSector.Small.phase_error : ∀ {d b : ℝ}, SeedSector.Small d b → ‖SeedSector.phase d b - 1‖ ≤ 1 / 10000
+@SeedSector.Small.phase_norm : ∀ {d b : ℝ}, SeedSector.Small d b → ‖SeedSector.phase d b‖ ≤ 2
+@SeedSector.Small.lead : ∀ {d b τ : ℝ} {A : ℂ},
+  SeedSector.Small d b → SeedSector.Allowed A → |τ| ≤ 1 / 100 → 1 / 2 ≤ SeedSector.test τ (SeedSector.phase d b * A)
+@SeedSector.Small.coeff_norm : ∀ {d b : ℝ} {A : ℂ},
+  SeedSector.Small d b → SeedSector.Allowed A → ∀ (j m : ℕ), ‖SeedSector.coeff d b A j m‖ ≤ 300 * (1 / 50000) ^ m
+@SeedSector.Small.coeff_test : ∀ {d b τ : ℝ} {A : ℂ},
+  SeedSector.Small d b →
+    SeedSector.Allowed A →
+      |τ| ≤ 1 / 100 → ∀ (j m : ℕ), |SeedSector.test τ (SeedSector.coeff d b A j m)| ≤ 600 * (1 / 50000) ^ m
+@SeedSector.Small.coeff_zero : ∀ {d b τ : ℝ} {A : ℂ},
+  SeedSector.Small d b →
+    SeedSector.Allowed A →
+      |τ| ≤ 1 / 100 →
+        ∀ {j : ℕ},
+          j = 0 ∨ j = 1 →
+            1 / 2 ≤ SeedSector.test τ (SeedSector.coeff d b A j 0) ∧
+              SeedSector.test τ (SeedSector.coeff d b A j 0) ≤ 600
+SeedSector.share_sum : ∀ (a : ℝ), HasSum (SeedSector.share a) a
+SeedSector.succ_le_pow_two : ∀ (n : ℕ), ↑n + 1 ≤ 2 ^ n
+@SeedSector.Small.coeff_share : ∀ {d b τ : ℝ} {A : ℂ},
+  SeedSector.Small d b →
+    SeedSector.Allowed A →
+      |τ| ≤ 1 / 100 →
+        ∀ {j : ℕ},
+          j = 0 ∨ j = 1 →
+            ∀ (m : ℕ),
+              (↑(m + 1) + 1) * |SeedSector.test τ (SeedSector.coeff d b A j (m + 1))| ≤
+                SeedSector.share (SeedSector.test τ (SeedSector.coeff d b A j 0)) m
+'Froissart.SeedSector.Small.of_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Small.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Small.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.test_mul_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.test_real_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.test_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.test_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.test_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.anchor_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.anchor_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.anchor_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.allowed_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Allowed.norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Allowed.test_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Small.step_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Small.phase_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Small.phase_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Small.lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Small.coeff_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Small.coeff_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Small.coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.share_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.succ_le_pow_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Small.coeff_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Froissart.SeedSector.Modes (P : ℕ → ℝ → ℝ) (B : ℝ) : Prop
+number of parameters: 2
+fields:
+  Froissart.SeedSector.Modes.zero : ∀ u ∈ Set.Icc (-1) 1, P 0 u = 0
+  Froissart.SeedSector.Modes.positive : ∀ (n : ℕ), Rate.PosLimit (B * ↑n) (P n)
+  Froissart.SeedSector.Modes.dominated : ∀ (n m : ℕ),
+      1 ≤ n → Rate.PosLimit (2 * (↑n + ↑m + 1) * B) fun u => (↑m + 1) * P n u - P (n + m) u
+constructor:
+  Froissart.SeedSector.Modes.mk {P : ℕ → ℝ → ℝ} {B : ℝ} (zero : ∀ u ∈ Set.Icc (-1) 1, P 0 u = 0)
+    (positive : ∀ (n : ℕ), Rate.PosLimit (B * ↑n) (P n))
+    (dominated : ∀ (n m : ℕ), 1 ≤ n → Rate.PosLimit (2 * (↑n + ↑m + 1) * B) fun u => (↑m + 1) * P n u - P (n + m) u) :
+    SeedSector.Modes P B
+structure Froissart.SeedSector.Sector (C : ℝ) (F : ℝ → ℂ) : Prop
+number of parameters: 2
+fields:
+  Froissart.SeedSector.Sector.real : Rate.PosLimit C fun u => (F u).re
+  Froissart.SeedSector.Sector.plus : Rate.PosLimit C fun u => 100 * (F u).re + (F u).im
+  Froissart.SeedSector.Sector.minus : Rate.PosLimit C fun u => 100 * (F u).re - (F u).im
+constructor:
+  Froissart.SeedSector.Sector.mk {C : ℝ} {F : ℝ → ℂ} (real : Rate.PosLimit C fun u => (F u).re)
+    (plus : Rate.PosLimit C fun u => 100 * (F u).re + (F u).im)
+    (minus : Rate.PosLimit C fun u => 100 * (F u).re - (F u).im) : SeedSector.Sector C F
+@SeedSector.Modes.nonneg : ∀ {P : ℕ → ℝ → ℝ} {B : ℝ}, SeedSector.Modes P B → 0 ≤ B
+@SeedSector.Modes.pair : ∀ {P : ℕ → ℝ → ℝ} {B a c : ℝ} {n : ℕ},
+  SeedSector.Modes P B →
+    1 ≤ n → ∀ (m : ℕ), (↑m + 1) * |c| ≤ a → Rate.PosLimit (5 * a * (↑n + 1) * B) fun u => a * P n u + c * P (n + m) u
+@SeedSector.Modes.series : ∀ {P : ℕ → ℝ → ℝ} {B : ℝ} {n : ℕ} {f : ℝ → ℝ},
+  SeedSector.Modes P B →
+    1 ≤ n →
+      ∀ {v : ℕ → ℝ},
+        (∀ (m : ℕ), (↑(m + 1) + 1) * |v (m + 1)| ≤ SeedSector.share (v 0) m) →
+          (∀ u ∈ Set.Icc (-1) 1, HasSum (fun m => v m * P (n + m) u) (f u)) → Rate.PosLimit (5 * v 0 * (↑n + 1) * B) f
+@SeedSector.Sector.mono : ∀ {C B : ℝ} {F : ℝ → ℂ}, SeedSector.Sector C F → C ≤ B → SeedSector.Sector B F
+@SeedSector.Sector.congr : ∀ {C : ℝ} {F G : ℝ → ℂ},
+  SeedSector.Sector C F → Set.EqOn F G (Set.Icc (-1) 1) → SeedSector.Sector C G
+@SeedSector.Sector.of_test : ∀ {C : ℝ} {F : ℝ → ℂ},
+  (∀ (τ : ℝ), |τ| ≤ 1 / 100 → Rate.PosLimit C fun u => SeedSector.test τ (F u)) → SeedSector.Sector (100 * C) F
+@SeedSector.Sector.add : ∀ {C B : ℝ} {F G : ℝ → ℂ},
+  SeedSector.Sector C F → SeedSector.Sector B G → SeedSector.Sector (C + B) fun u => F u + G u
+@SeedSector.Sector.mul : ∀ {C B : ℝ} {F : ℝ → ℂ} {f : ℝ → ℝ},
+  SeedSector.Sector C F → Rate.PosLimit B f → SeedSector.Sector (B * C) fun u => ↑(f u) * F u
+@SeedSector.Sector.bound : ∀ {C : ℝ} {F : ℝ → ℂ}, SeedSector.Sector C F → ∀ {u : ℝ}, u ∈ Set.Icc (-1) 1 → ‖F u‖ ≤ 2 * C
+@SeedSector.Sector.summable : ∀ {U : ℕ → ℝ → ℂ} {M : ℕ → ℝ},
+  (∀ (n : ℕ), SeedSector.Sector (M n) (U n)) → Summable M → ∀ {u : ℝ}, u ∈ Set.Icc (-1) 1 → Summable fun n => U n u
+@SeedSector.Sector.of_hasSum : ∀ {C : ℝ} {F : ℝ → ℂ} {U : ℕ → ℝ → ℂ} {M : ℕ → ℝ},
+  (∀ (n : ℕ), SeedSector.Sector (M n) (U n)) →
+    HasSum M C → (∀ u ∈ Set.Icc (-1) 1, HasSum (fun n => U n u) (F u)) → SeedSector.Sector C F
+@SeedSector.Sector.tsum : ∀ {C : ℝ} {U : ℕ → ℝ → ℂ} {M : ℕ → ℝ},
+  (∀ (n : ℕ), SeedSector.Sector (M n) (U n)) → HasSum M C → SeedSector.Sector C fun u => ∑' (n : ℕ), U n u
+'Froissart.SeedSector.Modes.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Modes.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Modes.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Sector.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Sector.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Sector.of_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Sector.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Sector.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Sector.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Sector.summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Sector.of_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Sector.tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+SeedSector.row_factor : ∀ (P : ℕ → ℝ → ℝ) (d b : ℝ) (A : ℂ) (n : ℕ) (u : ℝ),
+  SeedSector.row P d b A n u =
+    SeedSector.phase d b * A * ∑' (m : ℕ), SeedSector.step d ^ m / ↑m.factorial * ↑(P (n + m) u)
+SeedSector.degree_le : ∀ (n m : ℕ), ↑(n + m) ≤ (↑n + 1) * 2 ^ m
+@SeedSector.Modes.shifted_summable : ∀ {P : ℕ → ℝ → ℝ} {d b B u : ℝ} {A : ℂ},
+  SeedSector.Modes P B →
+    SeedSector.Small d b →
+      SeedSector.Allowed A →
+        ∀ (j n : ℕ), u ∈ Set.Icc (-1) 1 → Summable fun m => SeedSector.coeff d b A j m * ↑(P (n + m) u)
+@SeedSector.Modes.shifted_test : ∀ {P : ℕ → ℝ → ℝ} {d b B τ : ℝ} {A : ℂ} {j n : ℕ},
+  SeedSector.Modes P B →
+    SeedSector.Small d b →
+      SeedSector.Allowed A →
+        j = 0 ∨ j = 1 →
+          1 ≤ n →
+            |τ| ≤ 1 / 100 →
+              Rate.PosLimit (3000 * (↑n + 1) * B) fun u => SeedSector.test τ (SeedSector.shifted P d b A j n u)
+@SeedSector.Modes.shifted_sector : ∀ {P : ℕ → ℝ → ℝ} {d b B : ℝ} {A : ℂ} {j n : ℕ},
+  SeedSector.Modes P B →
+    SeedSector.Small d b →
+      SeedSector.Allowed A →
+        j = 0 ∨ j = 1 → 1 ≤ n → SeedSector.Sector (300000 * (↑n + 1) * B) (SeedSector.shifted P d b A j n)
+@SeedSector.Modes.row_zero : ∀ {P : ℕ → ℝ → ℝ} {d b B u : ℝ} {A : ℂ},
+  SeedSector.Modes P B →
+    SeedSector.Small d b →
+      A = 1 ∨ A = SeedSector.anchor →
+        u ∈ Set.Icc (-1) 1 →
+          SeedSector.row P d b A 0 u = ↑(d / 2) * SeedSector.shifted P d b (A * SeedSector.anchor) 1 1 u
+@SeedSector.Modes.row_sector : ∀ {P : ℕ → ℝ → ℝ} {d b B : ℝ} {A : ℂ},
+  SeedSector.Modes P B →
+    SeedSector.Small d b →
+      A = 1 ∨ A = SeedSector.anchor → ∀ (n : ℕ), SeedSector.Sector (300000 * (↑n + 1) * B) (SeedSector.row P d b A n)
+'Froissart.SeedSector.row_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Modes.shifted_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Modes.shifted_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Modes.shifted_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Modes.row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Modes.row_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SeedSector.Modes.combination_sector : ∀ {P : ℕ → ℝ → ℝ} {B X d b : ℝ} {x : ℝ → ℝ},
+  SeedSector.Modes P B →
+    SeedSector.Small d b →
+      Rate.PosLimit X x →
+        ∀ (n : ℕ), SeedSector.Sector ((↑n + 1) * SeedSector.major B X) (SeedSector.combination P d b x n)
+@SeedSector.Small.power_positive : ∀ {X d b : ℝ} {x : ℝ → ℝ},
+  SeedSector.Small d b →
+    Rate.PosLimit X x → ∀ (n : ℕ), Rate.PosLimit ((d * X / 2) ^ n / ↑n.factorial) (SeedSector.power d x n)
+@SeedSector.Modes.term_sector : ∀ {P : ℕ → ℝ → ℝ} {B X d b : ℝ} {x : ℝ → ℝ},
+  SeedSector.Modes P B →
+    SeedSector.Small d b →
+      Rate.PosLimit X x →
+        ∀ (n : ℕ), SeedSector.Sector ((d * X) ^ n / ↑n.factorial * SeedSector.major B X) (SeedSector.term P d b x n)
+SeedSector.major_sum : ∀ (B X d : ℝ),
+  HasSum (fun n => (d * X) ^ n / ↑n.factorial * SeedSector.major B X) (Real.exp (d * X) * SeedSector.major B X)
+@SeedSector.Modes.term_summable : ∀ {P : ℕ → ℝ → ℝ} {B X d b u : ℝ} {x : ℝ → ℝ},
+  SeedSector.Modes P B →
+    SeedSector.Small d b → Rate.PosLimit X x → u ∈ Set.Icc (-1) 1 → Summable fun n => SeedSector.term P d b x n u
+@SeedSector.Modes.outer_sector : ∀ {P : ℕ → ℝ → ℝ} {B X d b : ℝ} {x : ℝ → ℝ},
+  SeedSector.Modes P B →
+    SeedSector.Small d b →
+      Rate.PosLimit X x → SeedSector.Sector (Real.exp (d * X) * SeedSector.major B X) (SeedSector.outer P d b x)
+@SeedSector.Small.prefactor_positive : ∀ {X d b : ℝ} {x : ℝ → ℝ},
+  SeedSector.Small d b →
+    Rate.PosLimit X x → Rate.PosLimit (SeedSector.prefactor d b X) fun u => SeedSector.prefactor d b (x u)
+@SeedSector.Modes.direct_sector : ∀ {P : ℕ → ℝ → ℝ} {B X d b : ℝ} {x : ℝ → ℝ},
+  SeedSector.Modes P B →
+    SeedSector.Small d b → Rate.PosLimit X x → SeedSector.Sector (SeedSector.cost B X d b) (SeedSector.direct P d b x)
+structure Froissart.SeedSector.Absorptive (C : ℝ) (F : ℝ → ℂ) : Prop
+number of parameters: 2
+fields:
+  Froissart.SeedSector.Absorptive.imag : Rate.PosLimit C fun u => (F u).im
+  Froissart.SeedSector.Absorptive.plus : Rate.PosLimit C fun u => 100 * (F u).im + (F u).re
+  Froissart.SeedSector.Absorptive.minus : Rate.PosLimit C fun u => 100 * (F u).im - (F u).re
+constructor:
+  Froissart.SeedSector.Absorptive.mk {C : ℝ} {F : ℝ → ℂ} (imag : Rate.PosLimit C fun u => (F u).im)
+    (plus : Rate.PosLimit C fun u => 100 * (F u).im + (F u).re)
+    (minus : Rate.PosLimit C fun u => 100 * (F u).im - (F u).re) : SeedSector.Absorptive C F
+@SeedSector.Sector.rotate : ∀ {B : ℝ} {F : ℝ → ℂ},
+  SeedSector.Sector B F → SeedSector.Absorptive B fun u => Complex.I * F u
+@SeedSector.Modes.absorptive : ∀ {P : ℕ → ℝ → ℝ} {B X d b : ℝ} {x β : ℝ → ℝ} {Y : ℝ},
+  SeedSector.Modes P B →
+    SeedSector.Small d b →
+      Rate.PosLimit X x →
+        Rate.PosLimit Y β →
+          SeedSector.Absorptive (Y * SeedSector.cost B X d b) fun u =>
+            Complex.I * (↑(β u) * SeedSector.direct P d b x u)
+'Froissart.SeedSector.Modes.combination_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Small.power_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Modes.term_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.major_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Modes.term_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Modes.outer_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Small.prefactor_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Modes.direct_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Sector.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Modes.absorptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+SeedSector.H_eq : ∀ (y : ℝ), SeedSector.H y = ↑(8 + y) - ↑Real.pi * Complex.I
+SeedSector.power_series : ∀ (r z : ℂ), HasSum (fun n => r ^ n / ↑n.factorial * z ^ n) (Complex.exp (r * z))
+SeedSector.power_cast : ∀ (d : ℝ) (x : ℝ → ℝ) (n : ℕ) (u : ℝ),
+  ↑(SeedSector.power d x n u) = ↑(d * x u / 2) ^ n / ↑n.factorial
+@SeedSector.row_quotient : ∀ {P : ℕ → ℝ → ℝ} {u : ℝ} {U V v : ℂ} (d b : ℝ) (A : ℂ) (n : ℕ),
+  (∀ (k : ℕ), ↑(P k u) = (U ^ k - V ^ k) / v) →
+    SeedSector.row P d b A n u =
+      SeedSector.phase d b * A *
+        ((U ^ n * Complex.exp (SeedSector.step d * U) - V ^ n * Complex.exp (SeedSector.step d * V)) / v)
+@SeedSector.term_quotient : ∀ {P : ℕ → ℝ → ℝ} {u : ℝ} {U V v : ℂ} (d b : ℝ) (x : ℝ → ℝ),
+  (∀ (k : ℕ), ↑(P k u) = (U ^ k - V ^ k) / v) →
+    HasSum (fun n => SeedSector.term P d b x n u)
+      (SeedSector.phase d b * SeedSector.H (x u) *
+        ((Complex.exp (SeedSector.step d * U) * Complex.exp (↑(d * x u / 2) * U) -
+            Complex.exp (SeedSector.step d * V) * Complex.exp (↑(d * x u / 2) * V)) /
+          v))
+SeedSector.merge_exp : ∀ (d b y : ℝ) (z : ℂ),
+  ↑(SeedSector.prefactor d b y) * SeedSector.phase d b *
+      (Complex.exp (SeedSector.step d * z) * Complex.exp (↑(d * y / 2) * z)) =
+    ↑(Real.exp ((8 + y) / 2)) * SeedSector.bump d b y z
+@SeedSector.direct_quotient : ∀ {P : ℕ → ℝ → ℝ} {u : ℝ} {U V v : ℂ} (d b : ℝ) (x : ℝ → ℝ),
+  (∀ (k : ℕ), ↑(P k u) = (U ^ k - V ^ k) / v) → SeedSector.direct P d b x u = SeedSector.quotient d b (x u) U V v
+SeedSector.delta_add : ∀ (n m : ℕ) (z : ℂ),
+  SeedSector.delta (n + m) z = SeedSector.delta n z * z ^ m + z ^ n * SeedSector.delta m z
+SeedSector.delta_series : ∀ (r z : ℂ),
+  HasSum (fun n => r ^ n / ↑n.factorial * SeedSector.delta n z) (r * Complex.exp (r * z))
+@SeedSector.row_diagonal : ∀ {P : ℕ → ℝ → ℝ} {u : ℝ} {c : ℂ} (d b : ℝ) (A : ℂ) (n : ℕ),
+  (∀ (k : ℕ), ↑(P k u) = c * SeedSector.delta k ↑b) →
+    SeedSector.row P d b A n u = A * c * (SeedSector.delta n ↑b + SeedSector.step d * ↑b ^ n)
+@SeedSector.term_diagonal : ∀ {P : ℕ → ℝ → ℝ} {u : ℝ} {c : ℂ} (d b : ℝ) (x : ℝ → ℝ),
+  (∀ (k : ℕ), ↑(P k u) = c * SeedSector.delta k ↑b) →
+    HasSum (fun n => SeedSector.term P d b x n u)
+      (SeedSector.H (x u) * c *
+        (↑(d * x u / 2) * Complex.exp (↑(d * x u / 2) * ↑b) + SeedSector.step d * Complex.exp (↑(d * x u / 2) * ↑b)))
+@SeedSector.direct_diagonal : ∀ {P : ℕ → ℝ → ℝ} {u : ℝ} {c : ℂ} (d b : ℝ) (x : ℝ → ℝ),
+  (∀ (k : ℕ), ↑(P k u) = c * SeedSector.delta k ↑b) → SeedSector.direct P d b x u = SeedSector.diagonal d (x u) c
+@SeedSector.Modes.formula_sector : ∀ {P : ℕ → ℝ → ℝ} {B X d b : ℝ} {x : ℝ → ℝ},
+  SeedSector.Modes P B →
+    SeedSector.Small d b →
+      Rate.PosLimit X x →
+        ∀ (U V v : ℝ → ℂ) (c : ℂ),
+          (∀ u ∈ Set.Ico (-1) 1, ∀ (n : ℕ), ↑(P n u) = (U u ^ n - V u ^ n) / v u) →
+            (∀ (n : ℕ), ↑(P n 1) = c * SeedSector.delta n ↑b) →
+              SeedSector.Sector (SeedSector.cost B X d b) fun u =>
+                if u = 1 then SeedSector.diagonal d (x u) c else SeedSector.quotient d b (x u) (U u) (V u) (v u)
+'Froissart.SeedSector.H_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.power_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.power_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.row_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.term_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.merge_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.direct_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.delta_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.delta_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.row_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.term_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.direct_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Modes.formula_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SeedSector.mode_pos_index : ∀ {n : ℕ} (k : ℝ), 1 ≤ n → SeedSector.mode k n = SeedLevy.D SeedSheet.a n k
+@SeedSector.mass_unit : ∀ {n : ℕ}, 1 ≤ n → SeedLevy.mass SeedSheet.a n ≤ 1
+SeedSector.mode_positive : ∀ (k : ℝ) (n : ℕ), Rate.PosLimit (1 * ↑n) (SeedSector.mode k n)
+SeedSector.mode_dominated : ∀ (k : ℝ) (n m : ℕ),
+  1 ≤ n → Rate.PosLimit (2 * (↑n + ↑m + 1) * 1) fun u => (↑m + 1) * SeedSector.mode k n u - SeedSector.mode k (n + m) u
+SeedSector.mode_data : ∀ (k : ℝ), SeedSector.Modes (SeedSector.mode k) 1
+@SeedSector.mode_quotient : ∀ {k u : ℝ},
+  0 < k →
+    u < 1 →
+      ∀ (n : ℕ),
+        ↑(SeedSector.mode k n u) =
+          (SeedLevy.W SeedSheet.a (SeedSector.point k u) ^ n - SeedLevy.W SeedSheet.a (-SeedSector.point k u) ^ n) /
+            SeedSector.point k u
+SeedSector.W_base : SeedLevy.W SeedSheet.a 0 = ↑SeedTrajectory.base
+SeedSector.mode_diagonal : ∀ (k : ℝ) (n : ℕ),
+  ↑(SeedSector.mode k n 1) = SeedSector.slope₀ * SeedSector.delta n ↑SeedTrajectory.base
+@SeedSector.small_parameter : ∀ {r : ℝ}, r ∈ Set.Icc 1 2 → SeedSector.Small (r * SeedTrajectory.g) SeedTrajectory.base
+@SeedSector.levy_sector : ∀ {k r X : ℝ} {x : ℝ → ℝ},
+  0 < k →
+    r ∈ Set.Icc 1 2 →
+      Rate.PosLimit X x →
+        SeedSector.Sector (SeedSector.cost 1 X (r * SeedTrajectory.g) SeedTrajectory.base) fun u =>
+          if u = 1 then SeedSector.diagonal (r * SeedTrajectory.g) (x u) SeedSector.slope₀
+          else
+            SeedSector.quotient (r * SeedTrajectory.g) SeedTrajectory.base (x u)
+              (SeedLevy.W SeedSheet.a (SeedSector.point k u)) (SeedLevy.W SeedSheet.a (-SeedSector.point k u))
+              (SeedSector.point k u)
+'Froissart.SeedSector.mode_pos_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.mass_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.mode_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.mode_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.mode_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.mode_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.W_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.mode_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.small_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.levy_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SeedSector.physical_nonpos : ∀ {q u : ℝ}, 0 ≤ q → u ≤ 1 → SeedSector.physicalTransfer q u ≤ 0
+@SeedSector.point_sq : ∀ {q u : ℝ},
+  0 ≤ q → u ≤ 1 → SeedSector.point (√(q / 2)) u ^ 2 = ↑(SeedSector.physicalTransfer q u)
+SeedSector.exp_H : ∀ (y : ℝ), Complex.exp (SeedSector.H y / 2) = ↑(Real.exp ((8 + y) / 2)) * -Complex.I
+@SeedSector.primitive_ordinary : ∀ {t w : ℂ},
+  w ^ 2 = t →
+    w.re = 0 →
+      w ≠ 0 →
+        ∀ (y r : ℝ),
+          SeedTrajectory.primitive (SeedSheet.S false t) t (SeedSector.H y) r =
+            Complex.I *
+              SeedSector.quotient (r * SeedTrajectory.g) SeedTrajectory.base y (SeedLevy.W SeedSheet.a w)
+                (SeedLevy.W SeedSheet.a (-w)) w
+SeedSector.primitive_forward : ∀ (y r : ℝ),
+  SeedTrajectory.primitive (SeedSheet.S false 0) 0 (SeedSector.H y) r =
+    Complex.I * SeedSector.diagonal (r * SeedTrajectory.g) y SeedSector.slope₀
+@SeedSector.sample_eq : ∀ {q u : ℝ},
+  0 < q →
+    ∀ (x : ℝ → ℝ) (r : ℝ),
+      u ∈ Set.Icc (-1) 1 →
+        SeedSector.sample q x u r =
+          Complex.I *
+            (↑(SeedSector.damping q u) *
+              SeedSector.direct (SeedSector.mode √(q / 2)) (r * SeedTrajectory.g) SeedTrajectory.base x u)
+@SeedSector.Absorptive.congr : ∀ {C : ℝ} {F G : ℝ → ℂ},
+  SeedSector.Absorptive C F → Set.EqOn F G (Set.Icc (-1) 1) → SeedSector.Absorptive C G
+@SeedSector.sample_absorptive : ∀ {q r X : ℝ} {x : ℝ → ℝ},
+  0 < q → Rate.PosLimit X x → r ∈ Set.Icc 1 2 → ∃ C, SeedSector.Absorptive C fun u => SeedSector.sample q x u r
+SeedSector.averaged_eq : ∀ (ν : MeasureTheory.Measure ℝ) (q : ℝ) (x : ℝ → ℝ) (u : ℝ),
+  SeedSector.averaged ν q x u = ∫ (r : ℝ), SeedSector.sample q x u r ∂ν
+@SeedSector.averaged_piece : ∀ {q u : ℝ} (ν : MeasureTheory.Measure ℝ),
+  0 ≤ q →
+    ∀ (x : ℝ → ℝ),
+      u ≤ 1 →
+        SeedSector.averaged ν q x u =
+          SeedOptical.piece ν false (↑(SeedSector.physicalTransfer q u)) (SeedSector.H (x u))
+SeedSector.damping_continuous : ∀ (q : ℝ), Continuous (SeedSector.damping q)
+SeedSector.parameters_regular : ∀ (q : ℝ) (x : ℝ → ℝ) (u : ℝ), SeedSector.parameters q x u ∈ SeedTrajectory.regular
+@SeedSector.parameters_continuous : ∀ {q : ℝ} {x : ℝ → ℝ},
+  0 ≤ q → ContinuousOn x (Set.Icc (-1) 1) → ContinuousOn (SeedSector.parameters q x) (Set.Icc (-1) 1)
+@SeedSector.sample_continuous : ∀ {q : ℝ} {x : ℝ → ℝ},
+  0 ≤ q →
+    ContinuousOn x (Set.Icc (-1) 1) →
+      ContinuousOn (Function.uncurry (SeedSector.sample q x)) (Set.Icc (-1) 1 ×ˢ Set.Icc 1 2)
+@SeedSector.averaged_continuous : ∀ {q : ℝ} {x : ℝ → ℝ} {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure ν],
+  SeedTrajectory.Supported ν →
+    0 ≤ q → ContinuousOn x (Set.Icc (-1) 1) → ContinuousOn (SeedSector.averaged ν q x) (Set.Icc (-1) 1)
+'Froissart.SeedSector.physical_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.point_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.exp_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.primitive_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.primitive_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.sample_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Absorptive.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.sample_absorptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.averaged_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.averaged_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.damping_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.parameters_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.parameters_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.sample_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.averaged_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SeedSector.WaveSector.scale : ∀ {z : ℂ}, SeedSector.WaveSector z → ∀ {a : ℝ}, 0 ≤ a → SeedSector.WaveSector (↑a * z)
+@SeedSector.WaveSector.integral : ∀ {ν : MeasureTheory.Measure ℝ} {f : ℝ → ℂ},
+  MeasureTheory.Integrable f ν →
+    (∀ᵐ (r : ℝ) ∂ν, SeedSector.WaveSector (f r)) → SeedSector.WaveSector (∫ (r : ℝ), f r ∂ν)
+@SeedSector.project_components : ∀ {F : ℝ → ℂ},
+  ContinuousOn F (Set.Icc (-1) 1) →
+    ∀ (n : ℕ),
+      (SeedSector.project F n).re = 2 * Rate.pair (fun u => (F u).re) (legendre n) ∧
+        (SeedSector.project F n).im = 2 * Rate.pair (fun u => (F u).im) (legendre n)
+@SeedSector.Absorptive.project_sector : ∀ {C : ℝ} {F : ℝ → ℂ},
+  SeedSector.Absorptive C F →
+    ContinuousOn F (Set.Icc (-1) 1) → ∀ (n : ℕ), SeedSector.WaveSector (SeedSector.project F n)
+@SeedSector.weighted_integrable : ∀ {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure ν],
+  SeedTrajectory.Supported ν →
+    ∀ {G : ℝ → ℝ → ℂ},
+      ContinuousOn (Function.uncurry G) (Set.Icc (-1) 1 ×ˢ Set.Icc 1 2) →
+        ∀ (n : ℕ),
+          MeasureTheory.Integrable (Function.uncurry fun u r => G u r * ↑(legendre n u))
+            ((MeasureTheory.volume.restrict (Set.Ioc (-1) 1)).prod ν)
+@SeedSector.projected_integral : ∀ {ν : MeasureTheory.Measure ℝ} {F : ℝ → ℂ} [MeasureTheory.IsFiniteMeasure ν],
+  SeedTrajectory.Supported ν →
+    ∀ {G : ℝ → ℝ → ℂ},
+      ContinuousOn (Function.uncurry G) (Set.Icc (-1) 1 ×ˢ Set.Icc 1 2) →
+        ∀ (n : ℕ),
+          (∀ (u : ℝ), F u = ∫ (r : ℝ), G u r ∂ν) →
+            (∀ r ∈ Set.Icc 1 2, ∃ B, SeedSector.Absorptive B fun u => G u r) →
+              SeedSector.WaveSector (SeedSector.project F n)
+@SeedSector.averaged_sector : ∀ {ν : MeasureTheory.Measure ℝ} {q X : ℝ} {x : ℝ → ℝ} [MeasureTheory.IsFiniteMeasure ν],
+  SeedTrajectory.Supported ν →
+    0 < q →
+      Rate.PosLimit X x →
+        ContinuousOn x (Set.Icc (-1) 1) →
+          ∀ (n : ℕ), SeedSector.WaveSector (SeedSector.project (SeedSector.averaged ν q x) n)
+@SeedSector.project_symmetric : ∀ {F : ℝ → ℂ},
+  ContinuousOn F (Set.Icc (-1) 1) →
+    ∀ {n : ℕ}, Even n → ∫ (u : ℝ) in -1..1, (F u + F (-u)) * ↑(legendre n u) = 2 * SeedSector.project F n
+@SeedSector.wave_sector : ∀ {ν : MeasureTheory.Measure ℝ} {X s : ℝ} {x : ℝ → ℝ} [MeasureTheory.IsFiniteMeasure ν],
+  SeedTrajectory.Supported ν →
+    4 < s →
+      Rate.PosLimit X x →
+        ContinuousOn x (Set.Icc (-1) 1) →
+          ∀ {d : ℂ → ℂ},
+            (∀ u ∈ Set.Icc (-1) 1,
+                d (transferOfCos s ↑u) =
+                  SeedSector.averaged ν ((s - 4) / 2) x u + SeedSector.averaged ν ((s - 4) / 2) x (-u)) →
+              ∀ {n : ℕ},
+                Even n →
+                  0 ≤ (SeedEllipse.wave d n s).im ∧ |(SeedEllipse.wave d n s).re| ≤ 100 * (SeedEllipse.wave d n s).im
+'Froissart.SeedSector.WaveSector.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.WaveSector.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.project_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.Absorptive.project_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.weighted_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.projected_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.averaged_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.project_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedSector.wave_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+SeedDamping.root_re : ∀ (a w : ℝ), (↑a - SeedLevy.iw w).sqrt.re = SeedDamping.height a w
+@SeedDamping.height_mono : ∀ {δ w : ℝ} (a : ℝ), |δ| ≤ |w| → SeedDamping.height a δ ≤ SeedDamping.height a w
+@SeedDamping.height_zero : ∀ {a : ℝ}, 0 ≤ a → SeedDamping.height a 0 = √a
+@SeedDamping.height_gt : ∀ {a w : ℝ}, 0 ≤ a → w ≠ 0 → √a < SeedDamping.height a w
+@SeedDamping.W_zero : ∀ {a : ℝ}, 0 ≤ a → SeedLevy.W a 0 = ↑(Real.exp (-√a))
+SeedDamping.norm_W : ∀ (a w : ℝ), ‖SeedLevy.W a (SeedLevy.iw w)‖ = Real.exp (-SeedDamping.height a w)
+@SeedDamping.norm_W_le : ∀ {δ w : ℝ} (a : ℝ),
+  |δ| ≤ |w| → ‖SeedLevy.W a (SeedLevy.iw w)‖ ≤ Real.exp (-SeedDamping.height a δ)
+@SeedDamping.gap_pos : ∀ {a g δ : ℝ}, 0 ≤ a → 0 < g → 0 < δ → 0 < SeedDamping.gap g a δ
+@SeedDamping.gap_zero : ∀ {a : ℝ} (g : ℝ), 0 ≤ a → SeedDamping.gap g a 0 = 0
+@SeedDamping.re_le_gap : ∀ {a g δ w : ℝ},
+  0 ≤ a → 0 ≤ g → |δ| ≤ |w| → (SeedLevy.trajectory g a (SeedLevy.iw w)).re ≤ -SeedDamping.gap g a δ
+@SeedDamping.re_le : ∀ {a g : ℝ}, 0 ≤ a → 0 ≤ g → ∀ (w : ℝ), (SeedLevy.trajectory g a (SeedLevy.iw w)).re ≤ 0
+@SeedDamping.norm_le : ∀ {a g : ℝ}, 0 ≤ a → 0 ≤ g → ∀ (w : ℝ), ‖SeedLevy.trajectory g a (SeedLevy.iw w)‖ ≤ 2 * g
+@SeedDamping.gap_le : ∀ {a g δ w : ℝ},
+  0 ≤ a → 0 ≤ g → |δ| ≤ |w| → SeedDamping.gap g a δ ≤ ‖SeedLevy.trajectory g a (SeedLevy.iw w)‖
+@SeedDamping.lower_near_zero : ∀ {f : ℂ → ℂ} {d : ℂ},
+  HasDerivAt f d 0 → f 0 = 0 → d ≠ 0 → ∃ δ > 0, ∀ (z : ℂ), ‖z‖ < δ → ‖d‖ / 2 * ‖z‖ ≤ ‖f z‖
+SeedDamping.norm_iw : ∀ (w : ℝ), ‖SeedLevy.iw w‖ = |w|
+SeedDamping.iw_neg : ∀ (w : ℝ), SeedLevy.iw (-w) = -SeedLevy.iw w
+@SeedDamping.exists_lower : ∀ {a g : ℝ},
+  0 < a → 0 < g → ∃ c > 0, ∀ (w : ℝ), c * min |w| 1 ≤ ‖SeedLevy.trajectory g a (SeedLevy.iw w)‖
+@SeedDamping.exists_product_lower : ∀ {a g : ℝ},
+  0 < a →
+    0 < g →
+      ∃ c > 0,
+        ∀ (w : ℝ) (H : ℂ),
+          c * min |w| 1 * ‖H‖ ≤ ‖SeedLevy.trajectory g a (SeedLevy.iw w) * H / 2‖ ∧
+            c * min |w| 1 * ‖H‖ ≤ ‖SeedLevy.trajectory g a (-SeedLevy.iw w) * H / 2‖
+@SeedDamping.product_re_le_gap : ∀ {a g δ w : ℝ},
+  0 ≤ a →
+    0 ≤ g →
+      |δ| ≤ |w| →
+        ∀ {H : ℂ},
+          0 ≤ H.re →
+            |H.im| ≤ Real.pi →
+              (SeedLevy.trajectory g a (SeedLevy.iw w) * H / 2).re ≤ g * Real.pi - SeedDamping.gap g a δ * H.re / 2
+@SeedDamping.product_re_le : ∀ {a g : ℝ},
+  0 ≤ a →
+    0 ≤ g →
+      ∀ (w : ℝ) {H : ℂ},
+        0 ≤ H.re → |H.im| ≤ Real.pi → (SeedLevy.trajectory g a (SeedLevy.iw w) * H / 2).re ≤ g * Real.pi
+@SeedDamping.scaled_re_le : ∀ {a g : ℝ},
+  0 ≤ a →
+    0 ≤ g →
+      ∀ (w : ℝ) {H : ℂ},
+        0 ≤ H.re →
+          |H.im| ≤ Real.pi →
+            ∀ {l : ℝ}, l ∈ Set.Icc 1 2 → (↑l * SeedLevy.trajectory g a (SeedLevy.iw w) * H / 2).re ≤ 2 * g * Real.pi
+@SeedDamping.physical_re_le : ∀ {a g : ℝ},
+  0 ≤ a →
+    0 ≤ g →
+      ∀ (w : ℝ) {h l : ℝ},
+        0 ≤ h →
+          l ∈ Set.Icc 1 2 →
+            (↑l * SeedLevy.trajectory g a (SeedLevy.iw w) * (↑h - ↑Real.pi * Complex.I) / 2).re ≤ 2 * g * Real.pi
+'Froissart.SeedDamping.root_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.height_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.height_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.height_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.W_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.norm_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.norm_W_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.gap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.re_le_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.re_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.lower_near_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.norm_iw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.iw_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.exists_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.exists_product_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.product_re_le_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.product_re_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.scaled_re_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.physical_re_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SeedDamping.value_eq_trajectory : ∀ {q z : ℂ} (b : Bool),
+  q ^ 2 = z → q.re < SeedSheet.a → SeedTrajectory.value b z q = SeedLevy.trajectory SeedTrajectory.g SeedSheet.a q
+@SeedDamping.iw_im : ∀ {q : ℂ}, q.re = 0 → SeedLevy.iw q.im = q
+@SeedDamping.norm_eq_im : ∀ {q : ℂ}, q.re = 0 → ‖q‖ = |q.im|
+@SeedDamping.value_eq_iw : ∀ {q z : ℂ} (b : Bool),
+  q ^ 2 = z →
+    q.re = 0 → SeedTrajectory.value b z q = SeedLevy.trajectory SeedTrajectory.g SeedSheet.a (SeedLevy.iw q.im)
+@SeedDamping.value_re_le : ∀ {q z : ℂ} (b : Bool), q ^ 2 = z → q.re = 0 → (SeedTrajectory.value b z q).re ≤ 0
+SeedDamping.exists_value_lower : ∃ c > 0,
+  ∀ (b : Bool) {q z : ℂ}, q ^ 2 = z → q.re = 0 → c * min ‖q‖ 1 ≤ ‖SeedTrajectory.value b z q‖
+SeedDamping.exists_value_product_lower : ∃ c > 0,
+  ∀ (b : Bool) {q z : ℂ}, q ^ 2 = z → q.re = 0 → ∀ (H : ℂ), c * min ‖q‖ 1 * ‖H‖ ≤ ‖SeedTrajectory.value b z q * H / 2‖
+@SeedDamping.value_product_re_le : ∀ {q z H : ℂ} (b : Bool),
+  q ^ 2 = z →
+    q.re = 0 → 0 ≤ H.re → |H.im| ≤ Real.pi → (SeedTrajectory.value b z q * H / 2).re ≤ SeedTrajectory.g * Real.pi
+@SeedDamping.param_re_le : ∀ {q z H : ℂ} (b : Bool),
+  q ^ 2 = z →
+    q.re = 0 →
+      0 ≤ H.re →
+        |H.im| ≤ Real.pi →
+          ∀ {l : ℝ}, l ∈ Set.Icc 1 2 → (SeedTrajectory.param b z q l * H / 2).re ≤ 2 * SeedTrajectory.g * Real.pi
+@SeedDamping.param_exp_le : ∀ {q z H : ℂ} (b : Bool),
+  q ^ 2 = z →
+    q.re = 0 →
+      0 ≤ H.re →
+        |H.im| ≤ Real.pi →
+          ∀ {l : ℝ},
+            l ∈ Set.Icc 1 2 →
+              ‖Complex.exp (SeedTrajectory.param b z q l * H / 2)‖ ≤ Real.exp (2 * SeedTrajectory.g * Real.pi)
+@SeedDamping.iw_sqrt_sq : ∀ {y : ℝ}, 0 ≤ y → (Complex.I * ↑√y) ^ 2 = -↑y
+SeedDamping.exists_physical_lower : ∃ c > 0,
+  ∀ (b : Bool) (y : ℝ),
+    0 ≤ y →
+      ∀ (H : ℂ),
+        c * min (√y) 1 * ‖H‖ ≤ ‖SeedTrajectory.value b (-↑y) (Complex.I * ↑√y) * H / 2‖ ∧
+          c * min (√y) 1 * ‖H‖ ≤ ‖SeedTrajectory.value b (-↑y) (-(Complex.I * ↑√y)) * H / 2‖
+'Froissart.SeedDamping.value_eq_trajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.iw_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.norm_eq_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.value_eq_iw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.value_re_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.exists_value_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.exists_value_product_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.value_product_re_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.param_re_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.param_exp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.iw_sqrt_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDamping.exists_physical_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SeedL1.integral_three : ∀ {A L U : ℝ} {g : ℝ → ℝ},
+  1 ≤ U →
+    1 ≤ L →
+      0 ≤ A →
+        ContinuousOn g (Set.Icc 0 U) →
+          (∀ y ∈ Set.Icc 0 1, g y ≤ A * L ^ 2) →
+            (∀ y ∈ Set.Ioc 0 1, g y ≤ A / (L * √y ^ 3)) →
+              (∀ y ∈ Set.Icc 1 U, g y ≤ A / y ^ 2) → ∫ (y : ℝ) in 0..U, g y ≤ 4 * A
+'Froissart.SeedL1.integral_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Froissart.SeedL1.Bounds (f : ℂ → ℂ) (s C : ℝ) : Prop
+number of parameters: 3
+fields:
+  Froissart.SeedL1.Bounds.nonneg : 0 ≤ C
+  Froissart.SeedL1.Bounds.continuous : ContinuousOn (fun t => f ↑t) (Set.Icc (4 - s) 0)
+  Froissart.SeedL1.Bounds.small : ∀ y ∈ Set.Icc 0 1, ‖f (-↑y)‖ ≤ C * s * Real.log s ^ 2
+  Froissart.SeedL1.Bounds.middle : ∀ y ∈ Set.Ioc 0 1, ‖f (-↑y)‖ ≤ C * s / (Real.log s * √y ^ 3)
+  Froissart.SeedL1.Bounds.large : ∀ y ∈ Set.Icc 1 (s - 4), ‖f (-↑y)‖ ≤ C * s / y ^ 2
+constructor:
+  Froissart.SeedL1.Bounds.mk {f : ℂ → ℂ} {s C : ℝ} (nonneg : 0 ≤ C)
+    (continuous : ContinuousOn (fun t => f ↑t) (Set.Icc (4 - s) 0))
+    (small : ∀ y ∈ Set.Icc 0 1, ‖f (-↑y)‖ ≤ C * s * Real.log s ^ 2)
+    (middle : ∀ y ∈ Set.Ioc 0 1, ‖f (-↑y)‖ ≤ C * s / (Real.log s * √y ^ 3))
+    (large : ∀ y ∈ Set.Icc 1 (s - 4), ‖f (-↑y)‖ ≤ C * s / y ^ 2) : SeedL1.Bounds f s C
+@SeedL1.Bounds.of_physical : ∀ {s C : ℝ} {f : ℂ → ℂ},
+  19 ≤ s →
+    0 ≤ C →
+      ContinuousOn (fun t => f ↑t) (Set.Icc (4 - s) 0) →
+        (∀ t ∈ Set.Icc (4 - s) 0, ‖f ↑t‖ ≤ C * s * Real.log s ^ 2) →
+          (∀ t ∈ Set.Icc (4 - s) 0, -t ∈ Set.Ioc 0 1 → ‖f ↑t‖ ≤ C * s / (Real.log s * √(-t) ^ 3)) →
+            (∀ t ∈ Set.Icc (4 - s) 0, 1 ≤ -t → ‖f ↑t‖ ≤ C * s / (-t) ^ 2) → SeedL1.Bounds f s C
+@SeedL1.Bounds.of_envelope : ∀ {s C : ℝ} {f : ℂ → ℂ},
+  19 ≤ s →
+    0 ≤ C →
+      ContinuousOn (fun t => f ↑t) (Set.Icc (4 - s) 0) →
+        (∀ y ∈ Set.Icc 0 1, ‖f (-↑y)‖ ≤ C * s * Real.log s ^ 2 / (1 + √y * Real.log s) ^ 3) →
+          (∀ y ∈ Set.Icc 1 (s - 4), ‖f (-↑y)‖ ≤ C * s / y ^ 2) → SeedL1.Bounds f s C
+@SeedL1.Bounds.integral_le : ∀ {s C : ℝ} {f : ℂ → ℂ},
+  SeedL1.Bounds f s C → 19 ≤ s → ∫ (t : ℝ) in 4 - s..0, ‖f ↑t‖ ≤ 4 * C * s
+@SeedL1.wave_transfer : ∀ {s : ℝ} (f : ℂ → ℂ) (n : ℕ),
+  4 ≤ s →
+    SeedEllipse.wave f n s = (∫ (t : ℝ) in 4 - s..0, f ↑t * ↑(legendre n (1 + 2 * t / (s - 4)))) / ↑(2 * √(s * (s - 4)))
+@SeedL1.norm_wave_le_integral : ∀ {s : ℝ} {f : ℂ → ℂ},
+  8 ≤ s →
+    ContinuousOn (fun t => f ↑t) (Set.Icc (4 - s) 0) →
+      ∀ (n : ℕ), ‖SeedEllipse.wave f n s‖ ≤ (∫ (t : ℝ) in 4 - s..0, ‖f ↑t‖) / s
+@SeedL1.Bounds.wave_le : ∀ {s C : ℝ} {f : ℂ → ℂ},
+  SeedL1.Bounds f s C → 19 ≤ s → ∀ (n : ℕ), ‖SeedEllipse.wave f n s‖ ≤ 4 * C
+@SeedL1.symmetric_row : ∀ {n : ℕ} {g : ℝ → ℂ},
+  ContinuousOn g (Set.Icc (-1) 1) →
+    Even n → ∫ (z : ℝ) in -1..1, (g z + g (-z)) * ↑(legendre n z) = 2 * ∫ (z : ℝ) in -1..1, g z * ↑(legendre n z)
+@SeedL1.wave_pair : ∀ {s : ℝ} {f : ℂ → ℂ} {n : ℕ},
+  4 ≤ s →
+    ContinuousOn (fun t => f ↑t) (Set.Icc (4 - s) 0) →
+      Even n → SeedEllipse.wave (fun z => f z + f (4 - ↑s - z)) n s = 2 * SeedEllipse.wave f n s
+@SeedL1.Bounds.wave_pair_le : ∀ {s C : ℝ} {f : ℂ → ℂ} {n : ℕ},
+  SeedL1.Bounds f s C → 19 ≤ s → Even n → ‖SeedEllipse.wave (fun z => f z + f (4 - ↑s - z)) n s‖ ≤ 8 * C
+@SeedL1.Bounds.wave_pair_sector : ∀ {s C : ℝ} {f : ℂ → ℂ} {n : ℕ},
+  SeedL1.Bounds f s C →
+    19 ≤ s →
+      Even n →
+        ∀ {D : ℝ},
+          0 ≤ (SeedEllipse.wave f n s).im →
+            |(SeedEllipse.wave f n s).re| ≤ D * (SeedEllipse.wave f n s).im →
+              have d := SeedEllipse.wave (fun z => f z + f (4 - ↑s - z)) n s;
+              0 ≤ d.im ∧ d.im ≤ 8 * C ∧ |d.re| ≤ D * d.im
+'Froissart.SeedL1.Bounds.of_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedL1.Bounds.of_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedL1.Bounds.integral_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedL1.wave_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedL1.norm_wave_le_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedL1.Bounds.wave_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedL1.symmetric_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedL1.wave_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedL1.Bounds.wave_pair_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedL1.Bounds.wave_pair_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SeedDirect.direct_small : ∀ {s t : ℝ},
+  Real.exp 16 + 100 ≤ s →
+    t ∈ Set.Icc (4 - s) 0 → ‖SeedDirect.direct SeedAverage.ν s ↑t‖ ≤ 9 * SeedDirect.forwardCost * s * Real.log s ^ 2
+structure Froissart.SeedDirect.InverseEstimate (K : ℝ) : Prop
+number of parameters: 1
+fields:
+  Froissart.SeedDirect.InverseEstimate.nonneg : 0 ≤ K
+  Froissart.SeedDirect.InverseEstimate.bound : ∀ (s : ℝ),
+      Real.exp 16 + 100 ≤ s →
+        ∀ t ∈ Set.Icc (4 - s) 0,
+          t < 0 →
+            ‖SeedTrajectory.integral SeedAverage.ν (SeedSheet.S false ↑t, ↑t, SeedLog.physicalH s t)‖ ≤
+              K * s / (√(-t) * min (√(-t)) 1 ^ 2 * ‖SeedLog.physicalH s t‖)
+constructor:
+  Froissart.SeedDirect.InverseEstimate.mk {K : ℝ} (nonneg : 0 ≤ K)
+    (bound :
+      ∀ (s : ℝ),
+        Real.exp 16 + 100 ≤ s →
+          ∀ t ∈ Set.Icc (4 - s) 0,
+            t < 0 →
+              ‖SeedTrajectory.integral SeedAverage.ν (SeedSheet.S false ↑t, ↑t, SeedLog.physicalH s t)‖ ≤
+                K * s / (√(-t) * min (√(-t)) 1 ^ 2 * ‖SeedLog.physicalH s t‖)) :
+    SeedDirect.InverseEstimate K
+SeedDirect.exists_inverse : ∃ K, SeedDirect.InverseEstimate K
+@SeedDirect.InverseEstimate.middle : ∀ {s t K : ℝ},
+  SeedDirect.InverseEstimate K →
+    Real.exp 16 + 100 ≤ s →
+      t ∈ Set.Icc (4 - s) 0 →
+        -t ∈ Set.Ioc 0 1 → ‖SeedDirect.direct SeedAverage.ν s ↑t‖ ≤ K * s / (Real.log s * √(-t) ^ 3)
+@SeedDirect.InverseEstimate.tail_power : ∀ {s t K : ℝ},
+  SeedDirect.InverseEstimate K →
+    Real.exp 16 + 100 ≤ s →
+      t ∈ Set.Icc (4 - s) 0 →
+        1 ≤ -t → ‖SeedDirect.direct SeedAverage.ν s ↑t‖ ≤ (2 * SeedSheet.a) ^ 16 * K * s / (-t) ^ 8
+@SeedDirect.InverseEstimate.large : ∀ {s t K : ℝ},
+  SeedDirect.InverseEstimate K →
+    Real.exp 16 + 100 ≤ s →
+      t ∈ Set.Icc (4 - s) 0 →
+        1 ≤ -t → ‖SeedDirect.direct SeedAverage.ν s ↑t‖ ≤ (2 * SeedSheet.a) ^ 16 * K * s / (-t) ^ 2
+SeedDirect.totalCost_nonneg : ∀ (K : ℝ), 0 ≤ SeedDirect.totalCost K
+@SeedDirect.InverseEstimate.bounds : ∀ {s K : ℝ},
+  SeedDirect.InverseEstimate K →
+    Real.exp 16 + 100 ≤ s → SeedL1.Bounds (SeedDirect.direct SeedAverage.ν s) s (SeedDirect.totalCost K)
+SeedDirect.exists_bounds : ∃ C,
+  0 ≤ C ∧ ∀ (s : ℝ), Real.exp 16 + 100 ≤ s → SeedL1.Bounds (SeedDirect.direct SeedAverage.ν s) s C
+'Froissart.SeedDirect.direct_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDirect.exists_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDirect.InverseEstimate.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDirect.InverseEstimate.tail_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDirect.InverseEstimate.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDirect.totalCost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDirect.InverseEstimate.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedDirect.exists_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+SeedWitness.excess_continuous : ∀ (s : ℝ), Continuous (SeedWitness.excess s)
+SeedWitness.crossed_transfer : ∀ (s u : ℝ),
+  4 - s - SeedSector.physicalTransfer ((s - 4) / 2) u = SeedSector.physicalTransfer ((s - 4) / 2) (-u)
+SeedWitness.transfer_eq : ∀ (s u : ℝ), transferOfCos s ↑u = ↑(SeedSector.physicalTransfer ((s - 4) / 2) u)
+@SeedWitness.transfer_mem : ∀ {s u : ℝ},
+  4 ≤ s → u ∈ Set.Icc (-1) 1 → SeedSector.physicalTransfer ((s - 4) / 2) u ∈ Set.Icc (4 - s) 0
+@SeedWitness.excess_positive : ∀ {s : ℝ}, SeedWitness.onset ≤ s → ∃ X, Rate.PosLimit X (SeedWitness.excess s)
+@SeedWitness.direct_eq : ∀ {s u : ℝ},
+  SeedWitness.onset ≤ s →
+    u ∈ Set.Icc (-1) 1 →
+      SeedDirect.direct SeedWitness.ν s (transferOfCos s ↑u) =
+        SeedSector.averaged SeedWitness.ν ((s - 4) / 2) (SeedWitness.excess s) u
+@SeedWitness.pair_eq : ∀ {s u : ℝ},
+  SeedWitness.onset ≤ s →
+    u ∈ Set.Icc (-1) 1 →
+      SeedWitness.pair s (transferOfCos s ↑u) =
+        SeedSector.averaged SeedWitness.ν ((s - 4) / 2) (SeedWitness.excess s) u +
+          SeedSector.averaged SeedWitness.ν ((s - 4) / 2) (SeedWitness.excess s) (-u)
+@SeedWitness.direct_sector : ∀ {s : ℝ},
+  SeedWitness.onset ≤ s →
+    ∀ {n : ℕ},
+      Even n →
+        0 ≤ (SeedEllipse.wave (SeedWitness.pair s) n s).im ∧
+          |(SeedEllipse.wave (SeedWitness.pair s) n s).re| ≤ 100 * (SeedEllipse.wave (SeedWitness.pair s) n s).im
+SeedWitness.high : ∃ M, 0 ≤ M ∧ SeedWitness.High M
+'Froissart.SeedWitness.excess_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedWitness.crossed_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedWitness.transfer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedWitness.transfer_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedWitness.excess_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedWitness.direct_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedWitness.pair_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedWitness.direct_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.SeedWitness.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+exists_froissart_amplitude : ∃ A B,
+  Admissible A B ∧
+    ∃ cLower cUpper s₀,
+      0 < cLower ∧
+        cLower ≤ cUpper ∧
+          16 < s₀ ∧ ∀ s ≥ s₀, cLower ≤ crossSection B s / Real.log s ^ 2 ∧ crossSection B s / Real.log s ^ 2 ≤ cUpper
+'ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.exists_froissart_amplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

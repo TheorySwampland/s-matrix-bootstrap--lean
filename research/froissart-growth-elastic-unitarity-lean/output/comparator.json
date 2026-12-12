@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Froissart.Solution",
+  "theorem_names": [
+    "ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.exists_froissart_amplitude"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
