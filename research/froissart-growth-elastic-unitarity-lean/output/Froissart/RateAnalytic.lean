@@ -82,10 +82,11 @@ theorem SmallRoot.norm_basic (hw : SmallRoot z w) :
     2 * ‖(c : ℂ) - z‖ * ‖w‖ ≤ d * (1 + ‖w‖ ^ 2) := by
   have hd : 0 < d := by norm_num [d]
   have h := congrArg norm hw.eq
-  simp only [norm_mul, Complex.norm_real, norm_ofNat, Real.norm_of_nonneg hd.le] at h
+  simp only [norm_mul, Complex.norm_real, Complex.norm_ofNat, Real.norm_of_nonneg hd.le] at h
   rw [← h]
   apply mul_le_mul_of_nonneg_left _ hd.le
-  simpa only [norm_one, norm_pow] using norm_add_le (1 : ℂ) (w ^ 2)
+  exact (norm_add_le (1 : ℂ) (w ^ 2)).trans_eq
+    (congrArg₂ (· + ·) (show ‖(1:ℂ)‖ = 1 from norm_one) (Complex.norm_pow w 2))
 
 theorem SmallRoot.spatial_bound (hw : SmallRoot z w) : (1 + ‖z‖) * ‖w‖ ≤ 21 := by
   have hc : 0 < c := by norm_num [c]
@@ -129,7 +130,7 @@ def complexTail (n : ℕ) (x : ℝ) (w : ℂ) : ℂ :=
 theorem complexTail_real (n : ℕ) (x t : ℝ) :
     complexTail n x (r t) = (tail n x t : ℂ) := by
   unfold complexTail tail
-  push_cast <;> rfl
+  push_cast; rfl
 
 /-- Truncation-independent constants, valid for all real caps in `[0, 2]`. -/
 def geometricGap : ℝ := 1 - r 2 / r 4

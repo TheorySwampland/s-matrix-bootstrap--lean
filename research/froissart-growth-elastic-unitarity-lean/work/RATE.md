@@ -164,7 +164,7 @@ $$
 
 ## 复椭圆估计的接口
 
-以下为解析推导，已写出[逐点估计草稿](../draft/RateAnalytic.lean)，尚未作 Lean 核验。它同时处理 $\operatorname{Re}z\le\tau$ 和 $\operatorname{Re}z\ge2c-\tau$。在 [BoundarySeed.lean](../output/Froissart/BoundarySeed.lean) 的同向分支上，取 $A=\sqrt{20-z}$，$B=\sqrt{18.5-z}$，$w=(A-B)/(A+B)$。由同一象限和 $(A+B)(A-B)=2d$ 可得 $|A+B|\ge1$，$|w|\le1$。`conformal_root` 推出根的代数方程，`SmallRoot.unique` 给出与实轴小根的一致性。设小根 $w=w(z)$ 满足 $|w|\le1$ 和 $d(1+w^2)=2(c-z)w$。这里 $w$ 延拓实轴上的 $r$，与原稿用来作幂级数展开的 $w$ 相差负号。记 $\rho=|w|$，$r_\tau=r(\tau)$，$r_x=r(x)$。由方程得 $0<\rho$ 且
+[逐点估计](../output/Froissart/RateAnalytic.lean) 已通过 Lean 核验。它同时处理 $\operatorname{Re}z\le\tau$ 和 $\operatorname{Re}z\ge2c-\tau$。在 [BoundarySeed.lean](../output/Froissart/BoundarySeed.lean) 的同向分支上，取 $A=\sqrt{20-z}$，$B=\sqrt{18.5-z}$，$w=(A-B)/(A+B)$。由同一象限和 $(A+B)(A-B)=2d$ 可得 $|A+B|\ge1$，$|w|\le1$。`conformal_root` 推出根的代数方程，`SmallRoot.unique` 给出与实轴小根的一致性。设小根 $w=w(z)$ 满足 $|w|\le1$ 和 $d(1+w^2)=2(c-z)w$。这里 $w$ 延拓实轴上的 $r$，与原稿用来作幂级数展开的 $w$ 相差负号。记 $\rho=|w|$，$r_\tau=r(\tau)$，$r_x=r(x)$。由方程得 $0<\rho$ 且
 
 $$
 2(c-\tau)\rho\le 2|c-z|\rho\le d(1+\rho^2).
@@ -194,7 +194,7 @@ $$
 
 ## 插值和权重
 
-[RateInterpolation.lean](../draft/RateInterpolation.lean) 与 [RateWeight.lean](../draft/RateWeight.lean) 选用一组具体的次数。对 $y\ge4$ 取 $n=6+\lfloor\kappa\log y\rfloor$、$\theta=\kappa\log y-\lfloor\kappa\log y\rfloor$。它与原稿许可的 $6+\kappa\log(y/Y)+O(1)$ 相容。这里用分段线性插值，原稿用平滑插值。用于当前估计的是全局 Lipschitz 界。若后续证明需要能量方向可微性，应改用平滑插值并重新核查相应 Hölder 常数。高能起点的基准常数可取 $R_0=7$，在有限能区统一上限可取 $N=n(S)+1$。
+[RateInterpolation.lean](../output/Froissart/RateInterpolation.lean) 与 [RateWeight.lean](../output/Froissart/RateWeight.lean) 选用一组具体的次数。对 $y\ge4$ 取 $n=6+\lfloor\kappa\log y\rfloor$、$\theta=\kappa\log y-\lfloor\kappa\log y\rfloor$。它与原稿许可的 $6+\kappa\log(y/Y)+O(1)$ 相容。这里用分段线性插值，原稿用平滑插值。用于当前估计的是全局 Lipschitz 界。若后续证明需要能量方向可微性，应改用平滑插值并重新核查相应 Hölder 常数。高能起点的基准常数可取 $R_0=7$，在有限能区统一上限可取 $N=n(S)+1$。
 
 当 $0<y\le v\le2y$ 时，$0\le h=\log(v/y)\le1$。在超过阈值的部分，次数改变至多一格。固定 $\sigma_y$，在相邻区间端点处使用 `complexRow_next` 的恒等式。若各端点的行范数至多 $U$，`neighboring_difference` 给出不超过 $2U\kappa h$ 的变化量。对密度的变化使用 `complexRow_sub` 并固定较大能量的次数，它仍能压制基准能量 $y$ 的幂。若 $y<1$，两行都因延迟支撑而为零。
 
@@ -208,7 +208,7 @@ $$
 
 ## 从滤波式到同一重构
 
-[RateCauchy.lean](../draft/RateCauchy.lean) 的 `complexTail_eq` 与 `complexRow_formula` 对 $z\notin[4,18]$，包括签名重割线上的角点，使用严格有限恒等式
+[RateCauchy.lean](../output/Froissart/RateCauchy.lean) 的 `complexTail_eq` 与 `complexRow_formula` 对 $z\notin[4,18]$，包括签名重割线上的角点，使用严格有限恒等式
 
 $$
 K_n(x,w)=\frac{1}{x-z}-
@@ -226,7 +226,7 @@ $$
 
 这里 $P_{n,\theta}=(1-\theta)P_n+\theta P_{n+1}$。轻区 $x\in[4,18]$ 上两侧的 $w_e$ 一致，故跳跃严格等于 $2i\,\sigma_y(x)$。重割线以上 $x>20$，有 $w_e(x)=-r(2c-x)$，而轻区密度已为零，故整个跳跃为零。`regularRow_physical` 对实 $t\le0$ 给出与 `RateFilter.row` 的恒等式。
 
-[RateReconstruction.lean](../draft/RateReconstruction.lean) 的 `RegularRows.compressedRegion` 给出 `MatchesFilter` 两个区域所需的等式。`RegularRows.high_row` 从 [BoundaryEnergy.lean](../output/Froissart/BoundaryEnergy.lean) 的 `Family.high_absorption` 和同一对 $F,G$ 推出 `partialWave_im_row` 的输入。`compact_absorption` 与 `light_double_jump` 分别处理紧支撑区的吸收及双跳跃。此处尚未加入标量抬升。`RegularRows.family` 仍要求每行零延拓满足 `Cauchy.Regular`，且实际全图册具有能量 `TailEstimate` 与相同权重下的局部转移 Hölder 估计。两区域上的衰减只够用于椭圆估计，不能提供全部图册条件。这两个文件也均未编译。
+[RateReconstruction.lean](../output/Froissart/RateReconstruction.lean) 的 `RegularRows.compressedRegion` 给出 `MatchesFilter` 两个区域所需的等式。`RegularRows.high_row` 从 [BoundaryEnergy.lean](../output/Froissart/BoundaryEnergy.lean) 的 `Family.high_absorption` 和同一对 $F,G$ 推出 `partialWave_im_row` 的输入。`compact_absorption` 与 `light_double_jump` 分别处理紧支撑区的吸收及双跳跃。此处尚未加入标量抬升。`RegularRows.family` 仍要求每行零延拓满足 `Cauchy.Regular`，且实际全图册具有能量 `TailEstimate` 与相同权重下的局部转移 Hölder 估计。两区域上的衰减只够用于椭圆估计，不能提供全部图册条件。这两个文件也均未编译。
 
 ## 全图册的正则性估计
 
@@ -430,7 +430,7 @@ $$
 
 03:50:55 收到 Owner 调低优先级的通知。此前在队的 [独立导入检查](../draft/RateProjectionCheck.lean) 退出码 143，无输出。主端在 04:14:19 通过 [Core.lean](verification/Core.lean) 统一补验了全部 20 条声明。[Core.log](verification/Core.log#L305) 第 305–324 行显示它们，包括 TauCeti 乘积定理、RateMoment 与 RateFilter 的实际波下界及合成，均只依赖标准三公理。其后八个关键类型也均已打印。04:35:46 主端编译通过 RateCompact，增加 321 行。12 个模块共计 2281 行。04:45:35 的 [紧能区统一检查](verification/Compact.log#L117) 覆盖 [原核验清单](../draft/RateCompactCheck.lean)，12 条公理核查只见标准三公理，6 个类型已打印。
 
-解析延伸证明稿的依赖顺序为 `BoundarySeed` 与 `RateFilter` 之后的 `RateAnalytic`，随后 `RateInterpolation`。`RateWeight` 及 `RateCauchy` 为两个独立分支，后者还需 `CauchyJump`。`RateReconstruction` 需 `RateCauchy` 和 `BoundaryEnergy`。五个证明稿的文件位置在 `draft/`，均按将来放入 `output/Froissart/` 后的模块名写入 import。它们未计入已构建范围。完成相应转入与单模块构建后，才适用 [RateAdvancedCheck.lean](../draft/RateAdvancedCheck.lean) 的类型和公理检查。两分支汇合后按 `RateGlobalLight`、`RateGlobalMoment`、`RateGlobalModes`、`RateGlobal` 的顺序推进。四个全图册新增模块均保留在 `draft/`，用 [RateGlobalCheck.lean](../draft/RateGlobalCheck.lean) 复核最终类型和公理。上述证明稿都没有替代题面的 `exists_froissart_amplitude`。
+解析延伸证明稿的依赖顺序为 `BoundarySeed` 与 `RateFilter` 之后的 `RateAnalytic`，随后 `RateInterpolation`。`RateWeight` 及 `RateCauchy` 为两个独立分支，后者还需 `CauchyJump`。`RateReconstruction` 需 `RateCauchy` 和 `BoundaryEnergy`。五个模块在 05:02–05:08 UTC 已编译，传递公理及类型见 [Rapidity](verification/Rapidity.log)。两分支汇合后按 `RateGlobalLight`、`RateGlobalMoment`、`RateGlobalModes`、`RateGlobal` 的顺序推进。四个全图册新增模块均保留在 `draft/`，用 [RateGlobalCheck.lean](../draft/RateGlobalCheck.lean) 复核最终类型和公理。上述证明稿都没有替代题面的 `exists_froissart_amplitude`。
 
 后续未编译稿的依赖顺序为
 

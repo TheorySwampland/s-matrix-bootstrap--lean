@@ -171,7 +171,7 @@ theorem continuousOn_counter (n : ℕ) (w : ℂ) :
 
 theorem continuousOn_kernel (hz : OutsideLight z) : ContinuousOn (kernel z) (Icc 4 18) :=
   (Complex.continuous_ofReal.continuousOn.sub continuousOn_const).inv₀
-    (fun _ hx => hz x hx)
+    (fun x hx => hz x hx)
 
 theorem continuousOn_complexTail_off (hw : SmallRoot z w) (hz : OutsideLight z) (n : ℕ) :
     ContinuousOn (fun x => complexTail n x w) (Icc 4 18) := by
@@ -206,9 +206,11 @@ theorem integral_complexTail (hσ : ContinuousOn σ (Icc 4 18)) (hw : SmallRoot 
     (∫ x in (4 : ℝ)..18, (σ x : ℂ) * complexTail n x w) =
       transform (light σ) z - modes σ n w := by
   have h := Complex.continuous_ofReal.comp_continuousOn hσ
-  rw [transform_light, ← integral_counter hσ, ← intervalIntegral.integral_sub
-    ((h.mul (continuousOn_kernel hz)).intervalIntegrable_of_Icc (by norm_num))
-    ((h.mul (continuousOn_counter n w)).intervalIntegrable_of_Icc (by norm_num))]
+  have h₀ : IntervalIntegrable (fun x => (σ x : ℂ) * kernel z x) volume 4 18 :=
+    (h.mul (continuousOn_kernel hz)).intervalIntegrable_of_Icc (by norm_num)
+  have h₁ : IntervalIntegrable (fun x => (σ x : ℂ) * counter n x w) volume 4 18 :=
+    (h.mul (continuousOn_counter n w)).intervalIntegrable_of_Icc (by norm_num)
+  rw [transform_light, ← integral_counter hσ, ← intervalIntegral.integral_sub h₀ h₁]
   refine intervalIntegral.integral_congr fun x hx => ?_
   rw [uIcc_of_le (by norm_num : (4 : ℝ) ≤ 18)] at hx
   rw [complexTail_eq hw hz hx n, mul_sub]
@@ -296,7 +298,6 @@ theorem chartRow_jump (hσ : Regular (light σ) μ M) (ht : t ∈ Icc (4 : ℝ) 
     sub_sub_sub_cancel_right, hσ.bank_jump, smul_eq_mul, light, indicator_of_mem ht,
     Complex.ofReal_div, Complex.ofReal_one]
   field_simp
-  <;> ring
 
 theorem regularRow_physical (hσ : ContinuousOn σ (Icc 4 18)) (ht : t ≤ 0) (n : ℕ) (θ : ℝ) :
     regularRow σ n θ t = (row σ n θ t : ℂ) := by

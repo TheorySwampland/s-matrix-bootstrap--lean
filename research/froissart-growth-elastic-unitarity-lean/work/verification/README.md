@@ -27,3 +27,7 @@ uv run --no-project work/check.py ../work/verification/Core.lean
 ## Scalar projection and the singular envelope
 
 [Scalar.lean](Scalar.lean) and [Scalar.log](Scalar.log) record an independent import at 04:59:48 UTC on 2026-12-12. There were 90 axiom queries and each returned exactly the three standard axioms. The four main audits now cover 394 distinct declarations. See the types of [the row difference](Scalar.log#L44), [the scalar completion](Scalar.log#L136), [the coupled contraction](Scalar.log#L190), [the spectral projection](Scalar.log#L326) and [the translation estimate](Scalar.log#L377). The assumptions of the contraction include cone preservation and the existence of a continuous bilinear operator. The cone and the partial estimates in this audit do not instantiate all these hypotheses.
+
+## Rapidity integral and conformal filter
+
+[Rapidity.lean](Rapidity.lean) was run at 05:10:36 UTC on 2026-12-12. Its [log](Rapidity.log) contains 154 successful axiom queries, all with the three standard axioms. This brings the total across the five main audits to 548 distinct declarations. The [difference estimate](Rapidity.log#L159) is for a measured input with a uniform pointwise bound. The [coordinate identity](Rapidity.log#L193) identifies the output energy exactly. The [family constructor](Rapidity.log#L592) and [compact absorption](Rapidity.log#L616) require regular light rows and the chart estimates stated there.

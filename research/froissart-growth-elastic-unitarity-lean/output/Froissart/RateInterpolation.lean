@@ -115,6 +115,7 @@ theorem profile_low (h : LightFamily σ ν M) (w : ℂ) (hy : 0 < y) (hy' : y < 
     apply intervalIntegral.integral_congr
     intro x hx
     rw [uIcc_of_le (by norm_num : (4 : ℝ) ≤ 18)] at hx
+    dsimp only
     rw [h.low y hy hy' x hx, Complex.ofReal_zero, zero_mul]
   rw [profile, complexRow, he, intervalIntegral.integral_zero, mul_zero]
 

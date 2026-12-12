@@ -1,0 +1,653 @@
+Kernel.ray_pair : ∀ᵐ (v : ℝ × ℝ) ∂Kernel.ray.prod Kernel.ray, 0 < v.1 ∧ 0 < v.2
+@Kernel.w_pos : ∀ {u : ℝ}, 0 < u → Kernel.w u = ((1 + u) ^ 2)⁻¹
+Kernel.w_nonneg : ∀ (u : ℝ), 0 ≤ Kernel.w u
+Kernel.w_measurable : Measurable Kernel.w
+Kernel.w_integral : ∫ (u : ℝ), Kernel.w u = 1
+Kernel.w_integrable : MeasureTheory.Integrable Kernel.w MeasureTheory.volume
+@Kernel.slice_nonneg : ∀ {R : ℝ} {H : ℝ → ℝ}, (∀ (d : ℝ), 0 ≤ H d) → ∀ (u : ℝ × ℝ), 0 ≤ Kernel.slice R H u
+@Kernel.slice_integrable : ∀ {H : ℝ → ℝ},
+  Measurable H →
+    MeasureTheory.Integrable H MeasureTheory.volume →
+      ∀ (R : ℝ), MeasureTheory.Integrable (Kernel.slice R H) (MeasureTheory.volume.prod MeasureTheory.volume)
+@Kernel.slice_integral : ∀ {H : ℝ → ℝ},
+  Measurable H →
+    MeasureTheory.Integrable H MeasureTheory.volume →
+      ∀ (R : ℝ), ∫ (u : ℝ × ℝ), Kernel.slice R H u ∂MeasureTheory.volume.prod MeasureTheory.volume = ∫ (d : ℝ), H d
+Kernel.cost_one : ∀ (R : ℝ), 1 ≤ Kernel.cost R
+Kernel.cost_pos : ∀ (R : ℝ), 0 < Kernel.cost R
+@Kernel.cost_split : ∀ {u v : ℝ},
+  0 ≤ u → 0 ≤ v → ∀ (R : ℝ), Kernel.cost R ≤ 2 * Kernel.cost (R - u - v) * ((1 + u) ^ 2 + (1 + v) ^ 2)
+@Kernel.major_integrable : ∀ {H : ℝ → ℝ},
+  Measurable H →
+    MeasureTheory.Integrable H MeasureTheory.volume →
+      ∀ (R : ℝ), MeasureTheory.Integrable (Kernel.major R H) (MeasureTheory.volume.prod MeasureTheory.volume)
+@Kernel.major_integral : ∀ {H : ℝ → ℝ},
+  Measurable H →
+    MeasureTheory.Integrable H MeasureTheory.volume →
+      (∀ (d : ℝ), 0 ≤ H d) →
+        ∀ (R : ℝ), ∫ (u : ℝ × ℝ), Kernel.major R H u ∂Kernel.ray.prod Kernel.ray ≤ 4 * ∫ (d : ℝ), H d
+@Kernel.majorizes : ∀ {R : ℝ} {H : ℝ → ℝ} {F : ℝ × ℝ → ℝ},
+  (∀ (d : ℝ), 0 ≤ H d) →
+    (∀ (u v : ℝ), 0 < u → 0 < v → Kernel.cost (R - u - v) * ‖F (u, v)‖ ≤ Kernel.w u * Kernel.w v * H (R - u - v)) →
+      ∀ᵐ (u : ℝ × ℝ) ∂Kernel.ray.prod Kernel.ray, ‖Kernel.cost R * F u‖ ≤ Kernel.major R H u
+@Kernel.bound : ∀ {R : ℝ} {H : ℝ → ℝ} {F : ℝ × ℝ → ℝ},
+  Measurable H →
+    MeasureTheory.Integrable H MeasureTheory.volume →
+      (∀ (d : ℝ), 0 ≤ H d) →
+        MeasureTheory.AEStronglyMeasurable F (Kernel.ray.prod Kernel.ray) →
+          (∀ (u v : ℝ),
+              0 < u → 0 < v → Kernel.cost (R - u - v) * ‖F (u, v)‖ ≤ Kernel.w u * Kernel.w v * H (R - u - v)) →
+            MeasureTheory.Integrable F (Kernel.ray.prod Kernel.ray) ∧
+              Kernel.cost R * ‖∫ (u : ℝ × ℝ), F u ∂Kernel.ray.prod Kernel.ray‖ ≤ 4 * ∫ (d : ℝ), H d
+Kernel.k_measurable : Measurable Kernel.k
+Kernel.envelope_measurable : ∀ (h : ℝ), Measurable (Kernel.envelope h)
+'Froissart.Kernel.ray_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.w_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.w_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.w_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.w_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.w_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.slice_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.slice_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.slice_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.cost_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.cost_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.cost_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.major_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.major_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.majorizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.k_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.envelope_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel.clip_mem : ∀ (d : ℝ), Kernel.clip d ∈ Set.Icc 0 1
+@Kernel.clip_eq : ∀ {d : ℝ}, 0 ≤ d → Kernel.clip d = Real.exp (-d)
+Kernel.clip_diff : ∀ (d e : ℝ), |Kernel.clip d - Kernel.clip e| ≤ |d - e|
+@Kernel.denominator_pos : ∀ {p : ℝ × ℝ × ℝ}, p ∈ Kernel.box → 0 < Kernel.denominator p
+Kernel.regular_smooth : ContDiffOn ℝ 1 Kernel.regular Kernel.box
+@Kernel.coord_mem : ∀ {q : ℝ}, q ∈ Set.Icc 0 (1 / 2) → ∀ (u : ℝ), Kernel.coord q u ∈ Set.Icc 0 (1 / 4)
+@Kernel.coord_diff : ∀ {q q' : ℝ},
+  q ∈ Set.Icc 0 (1 / 2) → q' ∈ Set.Icc 0 (1 / 2) → ∀ (u : ℝ), |Kernel.coord q u - Kernel.coord q' u| ≤ |q - q'|
+@Kernel.args_mem : ∀ {q : ℝ}, q ∈ Set.Icc 0 (1 / 2) → ∀ (u v d : ℝ), Kernel.args q u v d ∈ Kernel.box
+@Kernel.args_diff : ∀ {q q' : ℝ},
+  q ∈ Set.Icc 0 (1 / 2) →
+    q' ∈ Set.Icc 0 (1 / 2) → ∀ (u v d e : ℝ), dist (Kernel.args q u v d) (Kernel.args q' u v e) ≤ |q - q'| + |d - e|
+structure Froissart.Kernel.ShapeBound (C : ℝ) : Prop
+number of parameters: 1
+fields:
+  Froissart.Kernel.ShapeBound.pos : 0 < C
+  Froissart.Kernel.ShapeBound.size : ∀ q ∈ Set.Icc 0 (1 / 2), ∀ (u v d : ℝ), |Kernel.shape q u v d| ≤ C
+  Froissart.Kernel.ShapeBound.diff : ∀ q ∈ Set.Icc 0 (1 / 2),
+      ∀ q' ∈ Set.Icc 0 (1 / 2),
+        ∀ (u v d e : ℝ), |Kernel.shape q u v d - Kernel.shape q' u v e| ≤ C * (|q - q'| + |d - e|)
+constructor:
+  Froissart.Kernel.ShapeBound.mk {C : ℝ} (pos : 0 < C)
+    (size : ∀ q ∈ Set.Icc 0 (1 / 2), ∀ (u v d : ℝ), |Kernel.shape q u v d| ≤ C)
+    (diff :
+      ∀ q ∈ Set.Icc 0 (1 / 2),
+        ∀ q' ∈ Set.Icc 0 (1 / 2),
+          ∀ (u v d e : ℝ), |Kernel.shape q u v d - Kernel.shape q' u v e| ≤ C * (|q - q'| + |d - e|)) :
+    Kernel.ShapeBound C
+Kernel.exists_shapeBound : ∃ C, Kernel.ShapeBound C
+'Froissart.Kernel.clip_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.clip_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.clip_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.denominator_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.regular_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.coord_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.coord_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.args_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.args_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.exists_shapeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel.decay_nonneg : ∀ (p d : ℝ), 0 ≤ Kernel.decay p d
+@Kernel.cost_exp_mul : ∀ {p d : ℝ}, 1 ≤ p → 0 ≤ d → Kernel.cost d * Real.exp (-(p * d)) * d ≤ 27
+@Kernel.cost_decay_mul : ∀ {p d : ℝ}, 1 ≤ p → 0 ≤ d → Kernel.cost d * Kernel.decay p d * d ≤ 27 * Kernel.k d
+@Kernel.cost_change : ∀ {p p' : ℝ},
+  1 ≤ p → 1 ≤ p' → ∀ (d : ℝ), Kernel.cost d * |Kernel.decay p d - Kernel.decay p' d| ≤ 27 * |p - p'| * Kernel.k d
+@Kernel.ShapeBound.factor_norm : ∀ {p q C : ℝ},
+  Kernel.ShapeBound C →
+    1 ≤ p → q ∈ Set.Icc 0 (1 / 2) → ∀ (u v d : ℝ), Kernel.cost d * |Kernel.factor p q u v d| ≤ C * (4 * Kernel.k d)
+@Kernel.change_nonneg : ∀ {h : ℝ}, 0 ≤ h → ∀ (p p' q q' : ℝ), 0 ≤ Kernel.change p p' q q' h
+@Kernel.envelope_nonneg : ∀ {h : ℝ}, 0 ≤ h → ∀ (d : ℝ), 0 ≤ Kernel.envelope h d
+@Kernel.modulus_nonneg : ∀ {h : ℝ}, 0 ≤ h → ∀ (p p' q q' d : ℝ), 0 ≤ Kernel.modulus p p' q q' h d
+Kernel.modulus_measurable : ∀ (p p' q q' h : ℝ), Measurable (Kernel.modulus p p' q q' h)
+Kernel.modulus_integrable : ∀ (p p' q q' h : ℝ),
+  MeasureTheory.Integrable (Kernel.modulus p p' q q' h) MeasureTheory.volume
+@Kernel.modulus_bound : ∀ {h : ℝ},
+  h ∈ Set.Icc 0 1 → ∀ (p p' q q' : ℝ), ∫ (d : ℝ), Kernel.modulus p p' q q' h d ≤ 54 * (|p' - p| + |q' - q| + √h)
+@Kernel.ShapeBound.factor_diff : ∀ {p p' q q' h C : ℝ},
+  Kernel.ShapeBound C →
+    1 ≤ p →
+      p' ∈ Set.Icc 1 2 →
+        q ∈ Set.Icc 0 (1 / 2) →
+          q' ∈ Set.Icc 0 (1 / 2) →
+            0 ≤ h →
+              ∀ (u v d : ℝ),
+                Kernel.cost d * |Kernel.factor p' q' u v (d + h) - Kernel.factor p q u v d| ≤
+                  C * Kernel.modulus p p' q q' h d
+'Froissart.Kernel.decay_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.cost_exp_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.cost_decay_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.cost_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.ShapeBound.factor_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.change_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.envelope_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.modulus_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.modulus_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.modulus_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.modulus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.ShapeBound.factor_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Froissart.Kernel.Bounded (f : Kernel.Packet) (B : ℝ) : Prop
+number of parameters: 2
+fields:
+  Froissart.Kernel.Bounded.measurable : Measurable f
+  Froissart.Kernel.Bounded.nonneg : 0 ≤ B
+  Froissart.Kernel.Bounded.size : ∀ (u v : ℝ), 0 < u → 0 < v → |f (u, v)| ≤ B
+constructor:
+  Froissart.Kernel.Bounded.mk {f : Kernel.Packet} {B : ℝ} (measurable : Measurable f) (nonneg : 0 ≤ B)
+    (size : ∀ (u v : ℝ), 0 < u → 0 < v → |f (u, v)| ≤ B) : Kernel.Bounded f B
+@Kernel.Bounded.integrand_measurable : ∀ {B : ℝ} {f : Kernel.Packet},
+  Kernel.Bounded f B → ∀ (p q R : ℝ), Measurable (Kernel.integrand p q R f)
+@Kernel.ShapeBound.single : ∀ {C B p q : ℝ} {f : Kernel.Packet},
+  Kernel.ShapeBound C →
+    1 ≤ p →
+      q ∈ Set.Icc 0 (1 / 2) →
+        Kernel.Bounded f B →
+          ∀ (R : ℝ),
+            MeasureTheory.Integrable (Kernel.integrand p q R f) (Kernel.ray.prod Kernel.ray) ∧
+              Kernel.cost R * |Kernel.fold p q R f| ≤ 32 * C * B
+@Kernel.fold_zero : ∀ {R : ℝ} (p q : ℝ), R ≤ 0 → ∀ (f : Kernel.Packet), Kernel.fold p q R f = 0
+@Kernel.ShapeBound.diff_bound : ∀ {C B D p p' q q' R R' : ℝ} {f g : Kernel.Packet},
+  Kernel.ShapeBound C →
+    1 ≤ p →
+      p' ∈ Set.Icc 1 2 →
+        q ∈ Set.Icc 0 (1 / 2) →
+          q' ∈ Set.Icc 0 (1 / 2) →
+            R' - R ∈ Set.Icc 0 1 →
+              Kernel.Bounded f B →
+                Kernel.Bounded g B →
+                  0 ≤ D →
+                    (∀ (u v : ℝ), 0 < u → 0 < v → |g (u, v) - f (u, v)| ≤ D) →
+                      Kernel.cost R * |Kernel.fold p' q' R' g - Kernel.fold p q R f| ≤
+                        216 * C * B * (|p' - p| + |q' - q| + √(R' - R)) + 32 * C * D
+'Froissart.Kernel.Bounded.integrand_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.ShapeBound.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.fold_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.ShapeBound.diff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel.ratio_lt : ∀ (x : ℝ), Kernel.ratio x < 1
+@Kernel.ratio_pos : ∀ {x : ℝ}, 4 < x → 0 < Kernel.ratio x
+@Kernel.ratio_mem : ∀ {x : ℝ}, x ∈ Set.Icc 4 (35 / 2) → Kernel.ratio x ∈ Set.Icc 0 (1 / 2)
+@Kernel.ratio_mul : ∀ {x : ℝ}, 4 ≤ x → (2 + √x) ^ 2 * Kernel.ratio x = x - 4
+Kernel.ratio_one : ∀ (x : ℝ), 1 - Kernel.ratio x = 4 / (2 + √x)
+@Kernel.delay_pos : ∀ {x : ℝ}, 4 < x → 0 < Kernel.delay x
+@Kernel.exp_neg_delay : ∀ {x : ℝ}, 4 < x → Real.exp (-Kernel.delay x) = Kernel.ratio x
+@Kernel.transfer_exp : ∀ {x : ℝ},
+  4 < x → ∀ (u : ℝ), Kernel.transfer x u = (2 + √x) ^ 2 / 4 * Real.exp u * (1 - Kernel.ratio x * Real.exp (-u)) ^ 2
+@Kernel.transfer_zero : ∀ {x : ℝ}, 4 < x → Kernel.transfer x 0 = 4
+@Kernel.exp_shift : ∀ {x u : ℝ}, 4 < x → 0 ≤ u → 4 * Real.exp (u + Kernel.shift x u) = Kernel.transfer x u
+@Kernel.shift_nonneg : ∀ {x : ℝ}, 4 ≤ x → ∀ (u : ℝ), 0 ≤ Kernel.shift x u
+Kernel.exp_offset : ∀ (x z : ℝ),
+  Real.exp (z + Kernel.offset x z) = Real.exp z * (2 + √(4 + (x - 4) * Kernel.clip z)) ^ 2 / (2 + √x) ^ 2
+@Kernel.offset_aux : ∀ {x z : ℝ},
+  4 ≤ x → 0 ≤ z → Real.exp z * √(4 + (x - 4) * Kernel.clip z) ^ 2 = 4 * Real.exp z + (x - 4)
+@Kernel.offset_nonneg : ∀ {x z : ℝ}, 4 ≤ x → 0 ≤ z → 0 ≤ z + Kernel.offset x z
+@Kernel.transfer_offset : ∀ {x z : ℝ}, 4 < x → 0 ≤ z → Kernel.transfer x (z + Kernel.offset x z) = 4 * Real.exp z
+'Froissart.Kernel.ratio_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.ratio_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.ratio_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.ratio_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.ratio_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.delay_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.exp_neg_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.transfer_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.transfer_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.exp_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.shift_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.exp_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.offset_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.offset_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.transfer_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Froissart.Rate.SmallRoot (z w : ℂ) : Prop
+number of parameters: 2
+fields:
+  Froissart.Rate.SmallRoot.unit : ‖w‖ ≤ 1
+  Froissart.Rate.SmallRoot.eq : ↑Rate.d * (1 + w ^ 2) = 2 * (↑Rate.c - z) * w
+constructor:
+  Froissart.Rate.SmallRoot.mk {z w : ℂ} (unit : ‖w‖ ≤ 1) (eq : ↑Rate.d * (1 + w ^ 2) = 2 * (↑Rate.c - z) * w) :
+    Rate.SmallRoot z w
+Rate.conformal_block : SlitBlock 0 (Rate.conformal false) Rate.conformal
+@Rate.conformal_root : ∀ {z : ℂ} {e : Bool}, OnSide e z → Rate.SmallRoot z (Rate.conformal e z)
+@Rate.SmallRoot.unique : ∀ {z w : ℂ},
+  Rate.SmallRoot z w → ∀ {u : ℂ}, ‖u‖ < 1 → ↑Rate.d * (1 + u ^ 2) = 2 * (↑Rate.c - z) * u → w = u
+@Rate.conformal_real : ∀ {t : ℝ} (e : Bool), t < Rate.c - Rate.d → Rate.conformal e ↑t = ↑(Rate.r t)
+@Rate.SmallRoot.norm_basic : ∀ {z w : ℂ}, Rate.SmallRoot z w → 2 * ‖↑Rate.c - z‖ * ‖w‖ ≤ Rate.d * (1 + ‖w‖ ^ 2)
+@Rate.SmallRoot.spatial_bound : ∀ {z w : ℂ}, Rate.SmallRoot z w → (1 + ‖z‖) * ‖w‖ ≤ 21
+@Rate.SmallRoot.cap_bound : ∀ {z w : ℂ} {t : ℝ},
+  Rate.SmallRoot z w → t < Rate.c - Rate.d → z.re ≤ t ∨ 2 * Rate.c - t ≤ z.re → ‖w‖ ≤ Rate.r t
+Rate.complexTail_real : ∀ (n : ℕ) (x t : ℝ), Rate.complexTail n x ↑(Rate.r t) = ↑(Rate.tail n x t)
+Rate.geometricGap_pos : 0 < Rate.geometricGap
+Rate.geometricCost_pos : 0 < Rate.geometricCost
+@Rate.r_light_bounds : ∀ {x : ℝ}, x ∈ Set.Icc 4 18 → Rate.r 4 ≤ Rate.r x ∧ Rate.r x ≤ Rate.r 18
+@Rate.complexTail_norm : ∀ {w : ℂ} {x : ℝ} (n : ℕ),
+  x ∈ Set.Icc 4 18 → ‖w‖ ≤ Rate.r 2 → ‖Rate.complexTail n x w‖ ≤ Rate.geometricCost * (‖w‖ / Rate.r x) ^ (n + 1)
+@Rate.matched_power : ∀ {z w : ℂ} {t x y : ℝ} {m n : ℕ},
+  Rate.SmallRoot z w →
+    t ∈ Set.Icc 0 2 →
+      z.re ≤ t ∨ 2 * Rate.c - t ≤ z.re →
+        x ∈ Set.Icc 4 18 →
+          0 < y →
+            m ≤ n + 1 →
+              ↑m + Rate.κ * Real.log y ≤ ↑n + 1 →
+                y ^ Rate.p x * (1 + ‖z‖) ^ m * (‖w‖ / Rate.r x) ^ (n + 1) ≤ (21 / Rate.r 4) ^ m * y ^ Rate.p t
+@Rate.matched_complexTail : ∀ {z w : ℂ} {t x y M u : ℝ} {n m : ℕ},
+  Rate.SmallRoot z w →
+    t ∈ Set.Icc 0 2 →
+      z.re ≤ t ∨ 2 * Rate.c - t ≤ z.re →
+        x ∈ Set.Icc 4 18 →
+          0 < y →
+            0 ≤ M →
+              |u| ≤ M * y ^ Rate.p x →
+                m ≤ n + 1 →
+                  ↑m + Rate.κ * Real.log y ≤ ↑n + 1 →
+                    (1 + ‖z‖) ^ m * ‖↑u * Rate.complexTail n x w‖ ≤
+                      Rate.geometricCost * (21 / Rate.r 4) ^ m * M * y ^ Rate.p t
+Rate.complexRow_real : ∀ (σ : ℝ → ℝ) (n : ℕ) (θ t : ℝ), Rate.complexRow σ n θ ↑(Rate.r t) = ↑(Rate.row σ n θ t)
+@Rate.complexRow_physical : ∀ {t : ℝ} (σ : ℝ → ℝ) (n : ℕ) (θ : ℝ) (e : Bool),
+  t < Rate.c - Rate.d → Rate.complexRow σ n θ (Rate.conformal e ↑t) = ↑(Rate.row σ n θ t)
+@Rate.continuousOn_complexTail : ∀ {w : ℂ} (n : ℕ),
+  ‖w‖ ≤ Rate.r 2 → ContinuousOn (fun x => Rate.complexTail n x w) (Set.Icc 4 18)
+@Rate.complexRow_integrable : ∀ {w : ℂ} {σ : ℝ → ℝ},
+  ContinuousOn σ (Set.Icc 4 18) →
+    ∀ (n : ℕ) (θ : ℝ),
+      ‖w‖ ≤ Rate.r 2 → IntervalIntegrable (fun x => ↑(σ x) * Rate.complexMix n θ x w) MeasureTheory.volume 4 18
+@Rate.complexRow_bound : ∀ {z w : ℂ} {t y : ℝ} {σ : ℝ → ℝ} {θ M : ℝ} {n m : ℕ},
+  Rate.SmallRoot z w →
+    t ∈ Set.Icc 0 2 →
+      z.re ≤ t ∨ 2 * Rate.c - t ≤ z.re →
+        0 < y →
+          0 ≤ M →
+            (∀ x ∈ Set.Icc 4 18, |σ x| ≤ M * y ^ Rate.p x) →
+              θ ∈ Set.Icc 0 1 →
+                m ≤ n + 1 →
+                  ↑m + Rate.κ * Real.log y ≤ ↑n + 1 →
+                    ‖Rate.complexRow σ n θ w‖ ≤
+                      14 / Real.pi * Rate.geometricCost * (21 / Rate.r 4) ^ m * M * y ^ Rate.p t / (1 + ‖z‖) ^ m
+'Froissart.Rate.conformal_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.conformal_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.SmallRoot.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.conformal_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.SmallRoot.norm_basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.SmallRoot.spatial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.SmallRoot.cap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.complexTail_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.geometricGap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.geometricCost_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.r_light_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.complexTail_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.matched_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.matched_complexTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.complexRow_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.complexRow_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.continuousOn_complexTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.complexRow_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.complexRow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Froissart.Rate.LightFamily (σ : ℝ → ℝ → ℝ) (ν M : ℝ) : Prop
+number of parameters: 3
+fields:
+  Froissart.Rate.LightFamily.exponent : ν ∈ Set.Ioc 0 1
+  Froissart.Rate.LightFamily.nonneg : 0 ≤ M
+  Froissart.Rate.LightFamily.continuous : ∀ (y : ℝ), 0 < y → ContinuousOn (σ y) (Set.Icc 4 18)
+  Froissart.Rate.LightFamily.low : ∀ (y : ℝ), 0 < y → y < 4 → ∀ x ∈ Set.Icc 4 18, σ y x = 0
+  Froissart.Rate.LightFamily.size : ∀ (y : ℝ), 1 ≤ y → ∀ x ∈ Set.Icc 4 18, |σ y x| ≤ M * y ^ Rate.p x
+  Froissart.Rate.LightFamily.relative : ∀ (y : ℝ),
+      1 ≤ y →
+        ∀ (v : ℝ), y ≤ v → v ≤ 2 * y → ∀ x ∈ Set.Icc 4 18, |σ v x - σ y x| ≤ M * y ^ Rate.p x * Real.log (v / y) ^ ν
+constructor:
+  Froissart.Rate.LightFamily.mk {σ : ℝ → ℝ → ℝ} {ν M : ℝ} (exponent : ν ∈ Set.Ioc 0 1) (nonneg : 0 ≤ M)
+    (continuous : ∀ (y : ℝ), 0 < y → ContinuousOn (σ y) (Set.Icc 4 18))
+    (low : ∀ (y : ℝ), 0 < y → y < 4 → ∀ x ∈ Set.Icc 4 18, σ y x = 0)
+    (size : ∀ (y : ℝ), 1 ≤ y → ∀ x ∈ Set.Icc 4 18, |σ y x| ≤ M * y ^ Rate.p x)
+    (relative :
+      ∀ (y : ℝ),
+        1 ≤ y →
+          ∀ (v : ℝ),
+            y ≤ v → v ≤ 2 * y → ∀ x ∈ Set.Icc 4 18, |σ v x - σ y x| ≤ M * y ^ Rate.p x * Real.log (v / y) ^ ν) :
+    Rate.LightFamily σ ν M
+Rate.rowCost_pos : 0 < Rate.rowCost
+@Rate.transferCost_nonneg : ∀ {M : ℝ}, 0 ≤ M → 0 ≤ Rate.transferCost M
+@Rate.fraction_mem : ∀ {y : ℝ}, 1 ≤ y → Rate.fraction y ∈ Set.Icc 0 1
+Rate.degree_fraction : ∀ (y : ℝ), ↑(Rate.degree y) + Rate.fraction y = 6 + Rate.κ * Real.log y
+@Rate.degree_cap : ∀ {y : ℝ}, 1 ≤ y → ↑(Rate.degree y) + 1 ≤ Rate.κ * Real.log y + 7
+@Rate.degree_mono : ∀ {y v : ℝ}, 0 < y → y ≤ v → Rate.degree y ≤ Rate.degree v
+@Rate.degree_compact : ∀ {s y : ℝ}, 0 < y → y ≤ s → Rate.degree y + 1 ≤ Rate.degree s + 1
+@Rate.log_ratio_mem : ∀ {y v : ℝ}, 0 < y → y ≤ v → v ≤ 2 * y → Real.log (v / y) ∈ Set.Icc 0 1
+@Rate.degree_step : ∀ {y v : ℝ}, 1 ≤ y → y ≤ v → v ≤ 2 * y → Rate.degree v ≤ Rate.degree y + 1
+@Rate.profile_physical : ∀ {t : ℝ} (σ : ℝ → ℝ → ℝ) (e : Bool) (y : ℝ),
+  t < Rate.c - Rate.d → Rate.profile σ (Rate.conformal e ↑t) y = ↑(Rate.row (σ y) (Rate.degree y) (Rate.fraction y) t)
+@Rate.profile_low : ∀ {y ν M : ℝ} {σ : ℝ → ℝ → ℝ},
+  Rate.LightFamily σ ν M → ∀ (w : ℂ), 0 < y → y < 4 → Rate.profile σ w y = 0
+@Rate.complexRow_sub : ∀ {w : ℂ} {f g : ℝ → ℝ},
+  ContinuousOn f (Set.Icc 4 18) →
+    ContinuousOn g (Set.Icc 4 18) →
+      ∀ (n : ℕ) (θ : ℝ),
+        ‖w‖ ≤ Rate.r 2 → Rate.complexRow f n θ w - Rate.complexRow g n θ w = Rate.complexRow (fun x => f x - g x) n θ w
+Rate.complexRow_next : ∀ (f : ℝ → ℝ) (w : ℂ) (n : ℕ), Rate.complexRow f n 1 w = Rate.complexRow f (n + 1) 0 w
+@Rate.complexRow_difference : ∀ {w : ℂ} {f : ℝ → ℝ},
+  ContinuousOn f (Set.Icc 4 18) →
+    ∀ (n : ℕ) (θ η : ℝ),
+      ‖w‖ ≤ Rate.r 2 →
+        Rate.complexRow f n η w - Rate.complexRow f n θ w =
+          ↑(η - θ) * (Rate.complexRow f (n + 1) 0 w - Rate.complexRow f n 0 w)
+@Rate.neighboring_difference : ∀ {w : ℂ} {f : ℝ → ℝ},
+  ContinuousOn f (Set.Icc 4 18) →
+    ‖w‖ ≤ Rate.r 2 →
+      ∀ {n m : ℕ} {θ η U : ℝ},
+        n ≤ m →
+          m ≤ n + 1 →
+            θ ∈ Set.Icc 0 1 →
+              η ∈ Set.Icc 0 1 →
+                ↑n + θ ≤ ↑m + η →
+                  (∀ (k : ℕ), n ≤ k → ‖Rate.complexRow f k 0 w‖ ≤ U) →
+                    dist (Rate.complexRow f m η w) (Rate.complexRow f n θ w) ≤ 2 * U * (↑m + η - (↑n + θ))
+@Rate.SmallRoot.norm_cap : ∀ {t : ℝ} {z w : ℂ},
+  Rate.SmallRoot z w → t ∈ Set.Icc 0 2 → z.re ≤ t ∨ 2 * Rate.c - t ≤ z.re → ‖w‖ ≤ Rate.r 2
+@Rate.row_above_degree : ∀ {y M t : ℝ} {z w : ℂ} {f : ℝ → ℝ},
+  Rate.SmallRoot z w →
+    t ∈ Set.Icc 0 2 →
+      z.re ≤ t ∨ 2 * Rate.c - t ≤ z.re →
+        0 < y →
+          0 ≤ M →
+            (∀ x ∈ Set.Icc 4 18, |f x| ≤ M * y ^ Rate.p x) →
+              ∀ {k : ℕ},
+                Rate.degree y ≤ k →
+                  ∀ {θ : ℝ},
+                    θ ∈ Set.Icc 0 1 → ‖Rate.complexRow f k θ w‖ ≤ Rate.rowCost * M * y ^ Rate.p t / (1 + ‖z‖) ^ 3
+@Rate.profile_size : ∀ {y ν M t : ℝ} {σ : ℝ → ℝ → ℝ} {z w : ℂ},
+  Rate.LightFamily σ ν M →
+    Rate.SmallRoot z w →
+      t ∈ Set.Icc 0 2 →
+        z.re ≤ t ∨ 2 * Rate.c - t ≤ z.re →
+          0 < y → ‖Rate.profile σ w y‖ ≤ Rate.transferCost M * y ^ Rate.p t / (1 + ‖z‖) ^ 3
+@Rate.profile_relative : ∀ {y v ν M t : ℝ} {σ : ℝ → ℝ → ℝ} {z w : ℂ},
+  Rate.LightFamily σ ν M →
+    Rate.SmallRoot z w →
+      t ∈ Set.Icc 0 2 →
+        z.re ≤ t ∨ 2 * Rate.c - t ≤ z.re →
+          0 < y →
+            y ≤ v →
+              v ≤ 2 * y →
+                dist (Rate.profile σ w v) (Rate.profile σ w y) ≤
+                  Rate.transferCost M * y ^ Rate.p t / (1 + ‖z‖) ^ 3 * Real.log (v / y) ^ ν
+'Froissart.Rate.rowCost_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.transferCost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.fraction_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.degree_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.degree_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.degree_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.degree_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.log_ratio_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.degree_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.profile_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.profile_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.complexRow_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.complexRow_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.complexRow_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.neighboring_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.SmallRoot.norm_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.row_above_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.profile_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.profile_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Froissart.Rate.Deweighted (f : ℝ → ℝ → ℝ) (M : ℝ) : Prop
+number of parameters: 2
+fields:
+  Froissart.Rate.Deweighted.nonneg : 0 ≤ M
+  Froissart.Rate.Deweighted.continuous : ∀ (y : ℝ), 4 ≤ y → ContinuousOn (f y) (Set.Icc 4 18)
+  Froissart.Rate.Deweighted.zero : ∀ x ∈ Set.Icc 4 18, f 4 x = 0
+  Froissart.Rate.Deweighted.size : ∀ (y : ℝ), 4 ≤ y → ∀ x ∈ Set.Icc 4 18, |f y x| ≤ M
+  Froissart.Rate.Deweighted.relative : ∀ (y : ℝ),
+      4 ≤ y → ∀ (v : ℝ), y ≤ v → v ≤ 2 * y → ∀ x ∈ Set.Icc 4 18, |f v x - f y x| ≤ M * Real.log (v / y) ^ (1 / 8)
+constructor:
+  Froissart.Rate.Deweighted.mk {f : ℝ → ℝ → ℝ} {M : ℝ} (nonneg : 0 ≤ M)
+    (continuous : ∀ (y : ℝ), 4 ≤ y → ContinuousOn (f y) (Set.Icc 4 18)) (zero : ∀ x ∈ Set.Icc 4 18, f 4 x = 0)
+    (size : ∀ (y : ℝ), 4 ≤ y → ∀ x ∈ Set.Icc 4 18, |f y x| ≤ M)
+    (relative :
+      ∀ (y : ℝ),
+        4 ≤ y → ∀ (v : ℝ), y ≤ v → v ≤ 2 * y → ∀ x ∈ Set.Icc 4 18, |f v x - f y x| ≤ M * Real.log (v / y) ^ (1 / 8)) :
+    Rate.Deweighted f M
+@Rate.weighted_eq : ∀ {y : ℝ} (f : ℝ → ℝ → ℝ),
+  4 ≤ y → ∀ (x : ℝ), Rate.weighted f y x = y ^ Rate.p x * (1 + Real.log (y / 4))⁻¹ ^ 2 * f y x
+@Rate.damping_mem : ∀ {y : ℝ}, 4 ≤ y → Rate.damping y ∈ Set.Icc 0 1
+@Rate.damping_difference : ∀ {y v : ℝ}, 4 ≤ y → y ≤ v → |Rate.damping v - Rate.damping y| ≤ 2 * Real.log (v / y)
+@Rate.clamped_ratio : ∀ {y v : ℝ}, 0 < y → y ≤ v → max 4 v / max 4 y ≤ v / y
+@Rate.Deweighted.damped_size : ∀ {x M : ℝ} {f : ℝ → ℝ → ℝ},
+  Rate.Deweighted f M → ∀ (y : ℝ), x ∈ Set.Icc 4 18 → |Rate.damped f y x| ≤ M
+@Rate.Deweighted.damped_relative : ∀ {x y v ν M : ℝ} {f : ℝ → ℝ → ℝ},
+  Rate.Deweighted f M →
+    0 < y →
+      y ≤ v →
+        v ≤ 2 * y →
+          x ∈ Set.Icc 4 18 →
+            ν ∈ Set.Ioc 0 (1 / 8) → |Rate.damped f v x - Rate.damped f y x| ≤ 3 * M * Real.log (v / y) ^ ν
+@Rate.p_light : ∀ {x : ℝ}, x ∈ Set.Icc 4 18 → Rate.p x ∈ Set.Icc 0 2
+@Rate.ratio_power : ∀ {x a : ℝ}, a ∈ Set.Icc 1 2 → x ∈ Set.Icc 4 18 → |a ^ Rate.p x - 1| ≤ 6 * Real.log a
+@Rate.Deweighted.weighted_relative : ∀ {x y v ν M : ℝ} {f : ℝ → ℝ → ℝ},
+  Rate.Deweighted f M →
+    0 < y →
+      y ≤ v →
+        v ≤ 2 * y →
+          x ∈ Set.Icc 4 18 →
+            ν ∈ Set.Ioc 0 (1 / 8) →
+              |Rate.weighted f v x - Rate.weighted f y x| ≤ 9 * M * y ^ Rate.p x * Real.log (v / y) ^ ν
+Rate.p_continuousOn_light : ContinuousOn Rate.p (Set.Icc 4 18)
+@Rate.Deweighted.lightFamily : ∀ {t M : ℝ} {f : ℝ → ℝ → ℝ},
+  Rate.Deweighted f M → t ∈ Set.Icc 0 2 → Rate.LightFamily (Rate.weighted f) (1 - Rate.p t) (9 * M)
+'Froissart.Rate.weighted_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.damping_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.damping_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.clamped_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.Deweighted.damped_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.Deweighted.damped_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.p_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.ratio_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.Deweighted.weighted_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.p_continuousOn_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.Deweighted.lightFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Rate.SmallRoot.ne_zero : ∀ {w z : ℂ}, Rate.SmallRoot z w → w ≠ 0
+@Rate.conformal_off : ∀ {z : ℂ}, ¬OnCut z → Rate.SmallRoot z (Rate.conformal false z)
+@Rate.conformal_far : ∀ {t : ℝ} (e : Bool), Rate.c + Rate.d < t → Rate.conformal e ↑t = -↑(Rate.r (2 * Rate.c - t))
+@Rate.SmallRoot.factor : ∀ {x : ℝ} {w z : ℂ},
+  Rate.SmallRoot z w → x ∈ Set.Icc 4 18 → (1 - w / ↑(Rate.r x)) * (1 - w * ↑(Rate.r x)) = (↑x - z) * (2 / ↑Rate.d * w)
+@Rate.light_ne : ∀ {x : ℝ} {z : ℂ}, ¬OnCut z → x ∈ Set.Icc 4 18 → ↑x - z ≠ 0
+@Rate.outsideLight_of_far : ∀ {t : ℝ}, 18 < t → Rate.OutsideLight ↑t
+@Rate.SmallRoot.denominators : ∀ {x : ℝ} {w z : ℂ},
+  Rate.SmallRoot z w → Rate.OutsideLight z → x ∈ Set.Icc 4 18 → 1 - w / ↑(Rate.r x) ≠ 0 ∧ 1 - w * ↑(Rate.r x) ≠ 0
+@Rate.reciprocal_gap : ∀ {x : ℝ}, x ∈ Set.Icc 4 18 → (Rate.r x)⁻¹ - Rate.r x ≠ 0
+@Rate.complexTail_zero : ∀ {x : ℝ} {w z : ℂ},
+  Rate.SmallRoot z w → Rate.OutsideLight z → x ∈ Set.Icc 4 18 → Rate.complexTail 0 x w = Cauchy.kernel z x
+@Rate.complexTail_step : ∀ {x : ℝ} {w z : ℂ},
+  Rate.SmallRoot z w →
+    Rate.OutsideLight z →
+      x ∈ Set.Icc 4 18 →
+        ∀ (n : ℕ), Rate.complexTail n x w - Rate.complexTail (n + 1) x w = ↑(Rate.coefficient n x) * w ^ (n + 1)
+@Rate.complexTail_eq : ∀ {x : ℝ} {w z : ℂ},
+  Rate.SmallRoot z w →
+    Rate.OutsideLight z → x ∈ Set.Icc 4 18 → ∀ (n : ℕ), Rate.complexTail n x w = Cauchy.kernel z x - Rate.counter n x w
+Rate.continuousOn_coefficient : ∀ (k : ℕ), ContinuousOn (Rate.coefficient k) (Set.Icc 4 18)
+Rate.continuousOn_counter : ∀ (n : ℕ) (w : ℂ), ContinuousOn (fun x => Rate.counter n x w) (Set.Icc 4 18)
+@Rate.continuousOn_kernel : ∀ {z : ℂ}, Rate.OutsideLight z → ContinuousOn (Cauchy.kernel z) (Set.Icc 4 18)
+@Rate.continuousOn_complexTail_off : ∀ {w z : ℂ},
+  Rate.SmallRoot z w → Rate.OutsideLight z → ∀ (n : ℕ), ContinuousOn (fun x => Rate.complexTail n x w) (Set.Icc 4 18)
+Rate.transform_light : ∀ (σ : ℝ → ℝ) (z : ℂ),
+  Cauchy.transform (Rate.light σ) z = ∫ (x : ℝ) in 4..18, ↑(σ x) * Cauchy.kernel z x
+@Rate.integral_counter : ∀ {σ : ℝ → ℝ},
+  ContinuousOn σ (Set.Icc 4 18) → ∀ (n : ℕ) (w : ℂ), ∫ (x : ℝ) in 4..18, ↑(σ x) * Rate.counter n x w = Rate.modes σ n w
+@Rate.integral_complexTail : ∀ {w z : ℂ} {σ : ℝ → ℝ},
+  ContinuousOn σ (Set.Icc 4 18) →
+    Rate.SmallRoot z w →
+      Rate.OutsideLight z →
+        ∀ (n : ℕ),
+          ∫ (x : ℝ) in 4..18, ↑(σ x) * Rate.complexTail n x w = Cauchy.transform (Rate.light σ) z - Rate.modes σ n w
+@Rate.complexRow_formula : ∀ {w z : ℂ} {σ : ℝ → ℝ},
+  ContinuousOn σ (Set.Icc 4 18) →
+    Rate.SmallRoot z w →
+      Rate.OutsideLight z →
+        ∀ (n : ℕ) (θ : ℝ),
+          ↑(1 / Real.pi) * (Cauchy.transform (Rate.light σ) z - Rate.modeMix σ n θ w) = Rate.complexRow σ n θ w
+@Rate.regularRow_eq : ∀ {z : ℂ} {σ : ℝ → ℝ},
+  ContinuousOn σ (Set.Icc 4 18) →
+    ¬OnCut z → ∀ (n : ℕ) (θ : ℝ), Rate.regularRow σ n θ z = Rate.complexRow σ n θ (Rate.conformal false z)
+Rate.light_support_le : ∀ (σ : ℝ → ℝ), tsupport (Rate.light σ) ⊆ Set.Icc 4 18
+Rate.light_compact : ∀ (σ : ℝ → ℝ), HasCompactSupport (Rate.light σ)
+@Rate.light_off : ∀ {z : ℂ} (σ : ℝ → ℝ), ¬OnCut z → z ∉ Complex.ofReal '' tsupport (Rate.light σ)
+@Rate.integrable_light : ∀ {σ : ℝ → ℝ},
+  ContinuousOn σ (Set.Icc 4 18) → MeasureTheory.Integrable (Rate.light σ) MeasureTheory.volume
+@Rate.chartRow_eq : ∀ {z : ℂ} {σ : ℝ → ℝ},
+  ContinuousOn σ (Set.Icc 4 18) →
+    Rate.OutsideLight z →
+      ∀ {e : Bool}, OnSide e z → ∀ (n : ℕ) (θ : ℝ), Rate.chartRow σ n θ e z = Rate.complexRow σ n θ (Rate.conformal e z)
+@Rate.chartRow_far : ∀ {t : ℝ} {σ : ℝ → ℝ},
+  ContinuousOn σ (Set.Icc 4 18) →
+    18 < t → ∀ (n : ℕ) (θ : ℝ) (e : Bool), Rate.chartRow σ n θ e ↑t = Rate.complexRow σ n θ (Rate.conformal e ↑t)
+@Rate.chartRow_agree : ∀ {z : ℂ} {σ : ℝ → ℝ},
+  MeasureTheory.Integrable (Rate.light σ) MeasureTheory.volume →
+    ¬OnCut z → ∀ (n : ℕ) (θ : ℝ) (e : Bool), Rate.chartRow σ n θ e z = Rate.regularRow σ n θ z
+@Rate.chartRow_gap : ∀ {t μ M : ℝ} {σ : ℝ → ℝ},
+  Cauchy.Regular (Rate.light σ) μ M →
+    20 < t → ∀ (n : ℕ) (θ : ℝ), Rate.chartRow σ n θ true ↑t = Rate.chartRow σ n θ false ↑t
+@Rate.chartRow_jump : ∀ {t μ M : ℝ} {σ : ℝ → ℝ},
+  Cauchy.Regular (Rate.light σ) μ M →
+    t ∈ Set.Icc 4 18 →
+      ∀ (n : ℕ) (θ : ℝ), Rate.chartRow σ n θ true ↑t - Rate.chartRow σ n θ false ↑t = 2 * Complex.I * ↑(σ t)
+@Rate.regularRow_physical : ∀ {t : ℝ} {σ : ℝ → ℝ},
+  ContinuousOn σ (Set.Icc 4 18) → t ≤ 0 → ∀ (n : ℕ) (θ : ℝ), Rate.regularRow σ n θ ↑t = ↑(Rate.row σ n θ t)
+@Rate.regularRow_hermitian : ∀ {z : ℂ} (σ : ℝ → ℝ),
+  ¬OnCut z → ∀ (n : ℕ) (θ : ℝ), Rate.regularRow σ n θ (star z) = star (Rate.regularRow σ n θ z)
+@Rate.regularRow_holomorphic : ∀ {σ : ℝ → ℝ},
+  MeasureTheory.Integrable (Rate.light σ) MeasureTheory.volume →
+    ∀ (n : ℕ) (θ : ℝ), DifferentiableOn ℂ (Rate.regularRow σ n θ) {z | ¬OnCut z}
+@Rate.filtered_eq_profile : ∀ {z : ℂ} {ρ : ℝ → ℝ → ℝ} {y : ℝ},
+  ContinuousOn (ρ y) (Set.Icc 4 18) → ¬OnCut z → Rate.filtered ρ y z = Rate.profile ρ (Rate.conformal false z) y
+@Rate.filteredChart_far : ∀ {t : ℝ} {ρ : ℝ → ℝ → ℝ} {y : ℝ},
+  ContinuousOn (ρ y) (Set.Icc 4 18) →
+    18 < t → ∀ (e : Bool), Rate.filteredChart ρ y e ↑t = Rate.profile ρ (Rate.conformal e ↑t) y
+@Rate.filteredChart_zero : ∀ {μ M : ℝ} {ρ : ℝ → ℝ → ℝ} {y : ℝ},
+  Cauchy.Regular (Rate.light (ρ y)) μ M →
+    (∀ x ∈ Set.Icc 4 18, ρ y x = 0) → ∀ (e : Bool) (z : ℂ), Rate.filteredChart ρ y e z = 0
+'Froissart.Rate.SmallRoot.ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.conformal_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.conformal_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.SmallRoot.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.light_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.outsideLight_of_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.SmallRoot.denominators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.reciprocal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.complexTail_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.complexTail_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.complexTail_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.continuousOn_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.continuousOn_counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.continuousOn_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.continuousOn_complexTail_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.transform_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.integral_counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.integral_complexTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.complexRow_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.regularRow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.light_support_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.light_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.light_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.integrable_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.chartRow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.chartRow_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.chartRow_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.chartRow_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.chartRow_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.regularRow_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.regularRow_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.regularRow_holomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.filtered_eq_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.filteredChart_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.filteredChart_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Rate.RegularRows.continuousOn : ∀ {ρ : ℝ → ℝ → ℝ} {y : ℝ},
+  Rate.RegularRows ρ → 0 < y → ContinuousOn (ρ y) (Set.Icc 4 18)
+@Rate.RegularRows.delayed : ∀ {ρ : ℝ → ℝ → ℝ} {Y : ℝ},
+  Rate.RegularRows ρ → Rate.DelayedRows ρ Y → Reconstruction.Delayed (Rate.filteredChart ρ) Y
+@Rate.RegularRows.compressedProfiles : ∀ {ρ : ℝ → ℝ → ℝ} {e : Bool} {z : ℂ},
+  Rate.RegularRows ρ →
+    Rate.OutsideLight z →
+      OnSide e z →
+        Reconstruction.compressedCharts (Rate.filteredChart ρ) e z =
+          Reconstruction.compress (Rate.profile ρ (Rate.conformal e z))
+@Rate.RegularRows.compressedRegion : ∀ {ρ : ℝ → ℝ → ℝ} {t : ℝ},
+  Rate.RegularRows ρ →
+    t ≤ 2 →
+      ∀ (z : ℂ),
+        z.re ≤ t ∨ z.im = 0 ∧ 2 * Rate.c - t ≤ z.re →
+          Reconstruction.compressedCharts (Rate.filteredChart ρ) (chartSign true z) z =
+            Reconstruction.compress (Rate.profile ρ (Rate.conformal (chartSign true z) z))
+@Rate.RegularRows.compressedOff : ∀ {ρ : ℝ → ℝ → ℝ} {z : ℂ},
+  Rate.RegularRows ρ →
+    ¬OnCut z →
+      Reconstruction.compressedRows (Rate.filtered ρ) z =
+        Reconstruction.compress (Rate.profile ρ (Rate.conformal false z))
+@Rate.RegularRows.family : ∀ {ρ : ℝ → ℝ → ℝ} {μ M : ℝ},
+  Rate.RegularRows ρ →
+    (∀ (b : Bool) (z : ℂ), OnSide b z → Reconstruction.TailEstimate (fun y => Rate.filteredChart ρ y b z) μ M) →
+      (∀ (b : Bool),
+          ∀ K ⊆ {z | OnSide b z},
+            IsCompact K →
+              ∃ L,
+                0 ≤ L ∧
+                  ∀ t ∈ K,
+                    ∀ t' ∈ K,
+                      ∀ (y : ℝ),
+                        1 ≤ y →
+                          dist (Rate.filteredChart ρ y b t) (Rate.filteredChart ρ y b t') ≤
+                            L * y ^ (2 - μ) * dist t t' ^ μ) →
+        Reconstruction.Family (Rate.filtered ρ) (Rate.filteredChart ρ) (μ / 2) M
+@Rate.RegularRows.light_jump : ∀ {ρ : ℝ → ℝ → ℝ} {x y : ℝ},
+  Rate.RegularRows ρ →
+    0 < y → x ∈ Set.Icc 4 18 → Reconstruction.transferJump (Rate.filteredChart ρ) x y = 2 * Complex.I * ↑(ρ y x)
+@Rate.RegularRows.light_double_jump : ∀ {ρ : ℝ → ℝ → ℝ} {μ M Y x y : ℝ},
+  Rate.RegularRows ρ →
+    Reconstruction.Family (Rate.filtered ρ) (Rate.filteredChart ρ) μ M →
+      Rate.DelayedRows ρ Y →
+        x ∈ Set.Icc 4 18 →
+          x ≤ Y → 0 < y → ∀ (e : Bool), stJump (Rate.filteredBanks ρ) e (↑x, ↑y) = (2 * Complex.I) ^ 2 * ↑(ρ y x)
+@Rate.RegularRows.compact_absorption : ∀ {ρ : ℝ → ℝ → ℝ} {μ M Y s t : ℝ},
+  Rate.RegularRows ρ →
+    Reconstruction.Family (Rate.filtered ρ) (Rate.filteredChart ρ) μ M →
+      Rate.DelayedRows ρ Y →
+        s ∈ Set.Icc 4 18 →
+          s ≤ Y →
+            t ∈ Set.Icc (4 - s) 0 →
+              (upperTrace (Rate.filteredBanks ρ) s t).im =
+                Real.pi⁻¹ *
+                  ∫ (y : ℝ) in Set.Ioi Y,
+                    ρ y s * (Reconstruction.realKernel y t + Reconstruction.realKernel y (4 - s - t))
+@Rate.RegularRows.high_row : ∀ {ρ : ℝ → ℝ → ℝ} {μ M s t : ℝ},
+  Rate.RegularRows ρ →
+    Reconstruction.Family (Rate.filtered ρ) (Rate.filteredChart ρ) μ M →
+      20 < s →
+        t ∈ Set.Icc (4 - s) 0 →
+          (upperTrace (Rate.filteredBanks ρ) s t).im =
+            Rate.row (ρ s) (Rate.degree s) (Rate.fraction s) t +
+              Rate.row (ρ s) (Rate.degree s) (Rate.fraction s) (4 - s - t)
+@Rate.RegularRows.high_projection : ∀ {ρ : ℝ → ℝ → ℝ} {μ M s : ℝ},
+  Rate.RegularRows ρ →
+    Reconstruction.Family (Rate.filtered ρ) (Rate.filteredChart ρ) μ M →
+      20 < s →
+        ∀ {l : ℕ},
+          Even l →
+            (partialWave (Rate.filteredBanks ρ) l s).im =
+              √((s - 4) / s) * Rate.rowProjection s (ρ s) (Rate.degree s) l (Rate.fraction s)
+'Froissart.Rate.RegularRows.continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.RegularRows.delayed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.RegularRows.compressedProfiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.RegularRows.compressedRegion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.RegularRows.compressedOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.RegularRows.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.RegularRows.light_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.RegularRows.light_double_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.RegularRows.compact_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.RegularRows.high_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Rate.RegularRows.high_projection' depends on axioms: [propext, Classical.choice, Quot.sound]

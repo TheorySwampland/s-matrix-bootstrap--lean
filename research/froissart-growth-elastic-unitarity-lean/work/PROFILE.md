@@ -33,3 +33,27 @@ On the positive half-line $m'=k$ and $m(\infty)=2$. For $h\ge0$, the gain on $(-
 ## 移动边界核验
 
 2026-12-12 04:59 UTC，[KernelTail](../output/Froissart/KernelTail.lean) 所列原函数、精确平移等式和带权位移控制均编译通过。后一估计给出非负可积包络 $4|k(d+h)-k(d)|+8h k(d+h)$，在 $0\le h\le1$ 时积分不超过 $32\sqrt h$。见 [实际类型](verification/Scalar.log#L377)。这处理了奇异因子，尚需和无奇异因子及实际的测度变换配合。
+
+## 双快度积分
+
+[KernelBound](../output/Froissart/KernelBound.lean) 用 $w(u)=(1+u)^{-2}\mathbf1_{u>0}$ 和 $c(R)=(1+\max(0,R))^2$。若实可测被积函数满足
+
+$$
+c(R-u-v)|F(u,v)|\le w(u)w(v)H(R-u-v)
+$$
+
+且 $H\ge0$ 可积，则 $F$ 在正象限上绝对可积，$c(R)|\int F|\le4\int H$。关键是 $c(R)\le 2c(R-u-v)((1+u)^2+(1+v)^2)$，分别积分两项并利用全直线平移反射不变性。允许 $R$ 为负，无需在动边界处取偏导数。
+
+[KernelShape](../output/Froissart/KernelShape.lean) 取盒内参数 $((q e^{-u})^2,(q e^{-v})^2,e^{-\max(0,d)})$，其中 $0\le q\le1/2$。正象限上的光滑因子和原稿公式一致。紧盒上分母严格正，Mathlib 的 `ContDiffOn.exists_lipschitzOnWith` 给出共同常数 $C$。[KernelVariation](../output/Froissart/KernelVariation.lean) 先控制指数变化，再用单侧平移估计和这一致界得到同时变化的标量包络。
+
+[KernelIntegral](../output/Froissart/KernelIntegral.lean) 以 $f(u,v)$ 表示无权输入因子，记该积分为 $J(p,q,R,f)$。要求 $|f|,|g|\le B$、$|f-g|\le D$ 和可测性，$p,p'\in[1,2]$、$0\le R'-R\le1$。已经证明
+
+$$
+\begin{aligned}
+c(R)|J(p,q,R,f)|&\le32CB,\\
+c(R)|J(p',q',R',g)-J(p,q,R,f)|
+&\le216CB(|p'-p|+|q'-q|+\sqrt{R'-R})+32CD.
+\end{aligned}
+$$
+
+[KernelCoordinate](../output/Froissart/KernelCoordinate.lean) 另给出输入与输出的反向变换。$q=(\sqrt x-2)/(\sqrt x+2)$，$r_0=-\log q$，则 $t_x(u)=(x-4)(\cosh(r_0+u)-1)/2$。对于 $z\ge0$ 有 $t_x(z+\omega)=4e^z$，其中 $\omega=2\log[(2+\sqrt{4+(x-4)e^{-z}})/(2+\sqrt x)]$。这是同一输出能量的精确坐标。仍需证明积分测度的变换、实际输入及其阈值模估计。以上结果没有假设实际核已经是有界双线性算子。

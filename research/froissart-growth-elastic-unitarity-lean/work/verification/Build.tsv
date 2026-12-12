@@ -77,3 +77,14 @@ end_utc	exit	wall_seconds_including_shared_wait	source_relative_to_output
 2026-12-12T04:57:56Z	0	55.94	Froissart/ScalarSubtraction.lean
 2026-12-12T04:59:25Z	0	27.32	Froissart/KernelTail.lean
 2026-12-12T04:59:48Z	0	8.27	../work/verification/Scalar.lean
+2026-12-12T05:02:23Z	0	16.08	Froissart/RateAnalytic.lean
+2026-12-12T05:03:04Z	0	1.73	Froissart/KernelBound.lean
+2026-12-12T05:04:36Z	0	21.97	Froissart/RateInterpolation.lean
+2026-12-12T05:05:21Z	0	1.55	Froissart/KernelShape.lean
+2026-12-12T05:05:53Z	0	1.54	Froissart/KernelVariation.lean
+2026-12-12T05:06:08Z	0	2.41	Froissart/RateWeight.lean
+2026-12-12T05:07:28Z	0	2.16	Froissart/RateCauchy.lean
+2026-12-12T05:08:03Z	0	22.88	Froissart/RateReconstruction.lean
+2026-12-12T05:09:04Z	0	8.58	Froissart/KernelIntegral.lean
+2026-12-12T05:09:37Z	0	6.42	Froissart/KernelCoordinate.lean
+2026-12-12T05:10:36Z	0	9.18	../work/verification/Rapidity.lean

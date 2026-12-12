@@ -177,7 +177,7 @@ If all imaginary partial waves are nonnegative, this gives $\Im A(s+i0,0)\le L(g
 
 ## Matched profile
 
-[EllipseFilter](../draft/EllipseFilter.lean) 为 [RateWeight](../draft/RateWeight.lean) 与 [RateInterpolation](../draft/RateInterpolation.lean) 的假设和结论提供接口。设 $\tau=21/20$，$c=77/4$，$2c-\tau=749/20$。若 $s\ge749/20$，则 $z=s+i0$ 落在小根估计的右侧区域。椭圆上的 $t$ 和 $u$ 都落在左侧区域。对实谱采用对数能量 $1/8$-Hölder 估计，去权后大小常数为 $M\varepsilon^2$。令 $K$ 为 `transferCost (9 * M)`，则相同的 $K\varepsilon^2$ 和相同的指数 $1-p(\tau)$ 可用于三个参数位置。两次减除的全局正则性指数 $\mu$ 独立保留。
+[EllipseFilter](../draft/EllipseFilter.lean) 为 [RateWeight](../output/Froissart/RateWeight.lean) 与 [RateInterpolation](../output/Froissart/RateInterpolation.lean) 的假设和结论提供接口。设 $\tau=21/20$，$c=77/4$，$2c-\tau=749/20$。若 $s\ge749/20$，则 $z=s+i0$ 落在小根估计的右侧区域。椭圆上的 $t$ 和 $u$ 都落在左侧区域。对实谱采用对数能量 $1/8$-Hölder 估计，去权后大小常数为 $M\varepsilon^2$。令 $K$ 为 `transferCost (9 * M)`，则相同的 $K\varepsilon^2$ 和相同的指数 $1-p(\tau)$ 可用于三个参数位置。两次减除的全局正则性指数 $\mu$ 独立保留。
 
 `Rows.deweighted_mass` 在给出正则族、实际图表的滤波表示和标量源界 $\|Z\|\le L\varepsilon^2$ 后，把积分质量控制为 $C\varepsilon^2\log s\,s^{p(\tau)}$。`Rows.deweighted_wave` 给出的偏波上界为
 
@@ -187,7 +187,7 @@ $$
 
 这与 [RateFilter](../output/Froissart/RateFilter.lean) 中 `uniform_row` 的上界前提相同。这里的 $C$ 同时依赖标量窗口和两个源范数常数，独立于自旋和能量。滤波行表示只要求在左侧半平面和右侧高能实轴上成立。全局边值正则性、物理吸收行恒等式、轻条带下界等仍有独立前提，不能由该上界推出。
 
-[RateReconstruction](../draft/RateReconstruction.lean) 的 `RegularRows.compressedRegion` 对实际的 `filteredChart` 给出上述等式，所以 `Family.filtered_mass`、`Family.filtered_wave` 和 `Family.filtered_compact` 直接作用于同一个 `filteredBanks` 与同一个标量修正。仍需建立全域族估计和相应去权谱的性质。
+[RateReconstruction](../output/Froissart/RateReconstruction.lean) 的 `RegularRows.compressedRegion` 对实际的 `filteredChart` 给出上述等式，所以 `Family.filtered_mass`、`Family.filtered_wave` 和 `Family.filtered_compact` 直接作用于同一个 `filteredBanks` 与同一个标量修正。仍需建立全域族估计和相应去权谱的性质。
 
 ## Delayed transfer strip
 
