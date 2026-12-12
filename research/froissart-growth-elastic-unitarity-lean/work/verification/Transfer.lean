@@ -1,4 +1,5 @@
 import Froissart.Inversion
+import Froissart.Floor
 
 open Froissart
 #print Froissart.Dispersion.Slice
@@ -27,3 +28,31 @@ open Froissart
 #print axioms integral_angle
 #print axioms Amplitude.inversion
 #print axioms LowInput.of_defect
+
+#print FilteredRow
+#print Coupled
+#print Quadrant
+#print filteredConstant
+#check @matched_bound
+#check @light_floor
+#check @compact_floor
+#check @Coupled.tail
+#check @filtered_tail
+#check @exists_of_filtered
+#print axioms centre_sq_sub_width_sq
+#print axioms mandelstam_lower
+#print axioms edge_lt_on_cell
+#print axioms stripCell_volume
+#print axioms quadratic_on_cell
+#print axioms matched_bound
+#print axioms light_floor
+#print axioms edge_lt_on_threshold
+#print axioms thresholdCell_volume
+#print axioms quadratic_on_threshold
+#print axioms compact_floor
+#print axioms forward_linear
+#print axioms resolventBound
+#print axioms Coupled.strip
+#print axioms Coupled.tail
+#print axioms filtered_tail
+#print axioms exists_of_filtered

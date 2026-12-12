@@ -15,3 +15,7 @@ uv run --no-project work/check.py ../work/verification/Core.lean
 ```
 
 [Source validation](../source.py) checks the pinned definition, local import closure, and hashes of the vendored polynomial modules. It can print the build order with `--order`. It never invokes a compiler.
+
+## Transfer
+
+[Transfer.lean](Transfer.lean) and [Transfer.log](Transfer.log) cover the inversion and two pointwise floors. The check completed at 04:32:38 UTC with status 0. All 35 axiom queries returned exactly the same three standard axioms. See the complete types of [Amplitude.inversion](Transfer.log#L46), [LowInput.of_defect](Transfer.log#L48), and [exists_of_filtered](Transfer.log#L208). The final existential expression again matches the locked Challenge exactly. All additional hypotheses appear before that conclusion.

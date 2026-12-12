@@ -1,0 +1,259 @@
+structure Froissart.Dispersion.Slice (f : ℂ → ℂ) (a p C : ℝ) : Prop
+number of parameters: 4
+fields:
+  Froissart.Dispersion.Slice.cut : 1 < a
+  Froissart.Dispersion.Slice.closed : ContinuousOn f Dispersion.upper
+  Froissart.Dispersion.Slice.holomorphic : DifferentiableOn ℂ f Dispersion.interiorUpper
+  Froissart.Dispersion.Slice.segment : ∀ t ∈ Set.Icc (-1) 1, DifferentiableAt ℂ f ↑t
+  Froissart.Dispersion.Slice.symmetric : ∀ (t : ℝ), |t| ≤ a → f (-↑t) = f ↑t
+  Froissart.Dispersion.Slice.nonneg : 0 ≤ C
+  Froissart.Dispersion.Slice.power : 0 ≤ p
+  Froissart.Dispersion.Slice.small : p < 2
+  Froissart.Dispersion.Slice.bound : ∀ z ∈ Dispersion.upper, 1 ≤ ‖z‖ → ‖f z‖ ≤ C * ‖z‖ ^ p
+constructor:
+  Froissart.Dispersion.Slice.mk {f : ℂ → ℂ} {a p C : ℝ} (cut : 1 < a) (closed : ContinuousOn f Dispersion.upper)
+    (holomorphic : DifferentiableOn ℂ f Dispersion.interiorUpper)
+    (segment : ∀ t ∈ Set.Icc (-1) 1, DifferentiableAt ℂ f ↑t) (symmetric : ∀ (t : ℝ), |t| ≤ a → f (-↑t) = f ↑t)
+    (nonneg : 0 ≤ C) (power : 0 ≤ p) (small : p < 2) (bound : ∀ z ∈ Dispersion.upper, 1 ≤ ‖z‖ → ‖f z‖ ≤ C * ‖z‖ ^ p) :
+    Dispersion.Slice f a p C
+def Froissart.Inversion : (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ) →
+  ℝ → ℕ → Prop :=
+fun B s n => ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B n s = fg s n (transferJump B s)
+@Dispersion.rectangle : ∀ {f : ℂ → ℂ},
+  ContinuousOn f Dispersion.upper →
+    DifferentiableOn ℂ f Dispersion.interiorUpper →
+      Dispersion.Vanishes f → Filter.Tendsto (fun R => ∫ (x : ℝ) in -R..R, f ↑x) Filter.atTop (nhds 0)
+@Dispersion.representation : ∀ {f : ℂ → ℂ} {x a : ℝ},
+  ContinuousOn f Dispersion.upper →
+    DifferentiableOn ℂ f Dispersion.interiorUpper →
+      (∀ t ∈ Set.Icc (-1) 1, DifferentiableAt ℂ f ↑t) →
+        x ∈ Set.Icc (-1) 1 →
+          1 < a →
+            (∀ (t : ℝ), |t| ≤ a → f (-↑t) = f ↑t) →
+              Dispersion.Vanishes (Dispersion.subtracted f x) →
+                MeasureTheory.IntegrableOn (Dispersion.density f x) (Set.Ioi a) MeasureTheory.volume →
+                  ∫ (t : ℝ) in Set.Ioi a, Dispersion.density f x t = ↑Real.pi * Complex.I * (f ↑x - f 0)
+@Dispersion.Slice.project : ∀ {f : ℂ → ℂ} {a p C : ℝ} {n : ℕ},
+  Dispersion.Slice f a p C →
+    Even n →
+      0 < n →
+        ↑Real.pi * Complex.I *
+            ∫ (x : ℝ) in -1..1, f ↑x * ↑(ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.legendre n x) =
+          ∫ (t : ℝ) in Set.Ioi a, 2 * ↑(qLeg n t) * Dispersion.jump f t
+@angular_slice : ∀ {p s : ℝ} {A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ} {B : Trace},
+  Amplitude p A B → 0 ≤ p → p < 2 → 4 < s → ∃ C, Dispersion.Slice (angular B s) (angle s 4) p C
+@Amplitude.inversion : ∀ {p s : ℝ} {n : ℕ} {A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B : Trace}, Amplitude p A B → 0 ≤ p → p < 2 → 4 < s → Even n → 2 ≤ n → Inversion B s n
+@LowInput.of_defect : ∀ {A C : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ} {B D : Trace}
+  {p ε : ℝ},
+  Amplitude p A B →
+    Amplitude p C D →
+      0 ≤ p →
+        p < 2 →
+          (∀ s ∈ Set.Ioc 4 (35 / 2),
+              (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (ε • B + D) 0 s).im -
+                  ‖ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave (ε • B + D) 0 s‖ ^ 2 =
+                ε * (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.partialWave B 0 s).im) →
+            (∀ s ∈ Set.Ioc 4 17, ∀ (t : ℝ), 4 < t → difference ε B D s t = 0) →
+              (∀ s ∈ Set.Ioc 17 (35 / 2), ∀ (t : ℝ), 4 < t → 0 ≤ difference ε B D s t) → LowInput B D ε
+'Froissart.Dispersion.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Dispersion.continuousOn_subtracted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Dispersion.differentiableOn_subtracted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Dispersion.vanishes_subtracted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Dispersion.fold_subtracted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Dispersion.representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Dispersion.Slice.density_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Dispersion.Slice.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Dispersion.kernel_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Dispersion.Slice.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.angular_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.angular_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.angular_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.angular_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.angular_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.integral_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Amplitude.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.LowInput.of_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Froissart.FilteredRow (D : Trace) (s U : ℝ) : Type
+number of parameters: 3
+fields:
+  Froissart.FilteredRow.n : ℕ
+  Froissart.FilteredRow.θ : ℝ
+  Froissart.FilteredRow.σ : ℝ → ℝ
+  Froissart.FilteredRow.degree : ↑self.n + 1 ≤ Rate.κ * Real.log s + U
+  Froissart.FilteredRow.mixing : self.θ ∈ Set.Icc 0 1
+  Froissart.FilteredRow.regular : ContinuousOn self.σ (Set.Icc 4 18)
+  Froissart.FilteredRow.nonneg : ∀ x ∈ Set.Icc 4 18, 0 ≤ self.σ x
+  Froissart.FilteredRow.light : ∀ x ∈ Set.Ioc 4 17, self.σ x = (transferJump D x s).im
+  Froissart.FilteredRow.value : ∀ t ∈ Set.Icc (4 - s) 0,
+      (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.upperTrace D s t).im =
+        Rate.row self.σ self.n self.θ t + Rate.row self.σ self.n self.θ (4 - s - t)
+constructor:
+  Froissart.FilteredRow.mk {D : Trace} {s U : ℝ} (n : ℕ) (θ : ℝ) (σ : ℝ → ℝ) (degree : ↑n + 1 ≤ Rate.κ * Real.log s + U)
+    (mixing : θ ∈ Set.Icc 0 1) (regular : ContinuousOn σ (Set.Icc 4 18)) (nonneg : ∀ x ∈ Set.Icc 4 18, 0 ≤ σ x)
+    (light : ∀ x ∈ Set.Ioc 4 17, σ x = (transferJump D x s).im)
+    (value :
+      ∀ t ∈ Set.Icc (4 - s) 0,
+        (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.upperTrace D s t).im =
+          Rate.row σ n θ t + Rate.row σ n θ (4 - s - t)) :
+    FilteredRow D s U
+structure Froissart.Coupled (p ε U : ℝ) (B : Trace)
+  (A' : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ) (D : Trace) : Prop
+number of parameters: 6
+fields:
+  Froissart.Coupled.amplitude : Amplitude p A' D
+  Froissart.Coupled.low : LowInput B D ε
+  Froissart.Coupled.phase : ∀ x ∈ Set.Ioc 4 17, Quadrant (transferJump (ε • B + D) x)
+  Froissart.Coupled.rows : ∀ (s : ℝ), 22 ≤ s → Nonempty (FilteredRow D s U)
+constructor:
+  Froissart.Coupled.mk {p ε U : ℝ} {B : Trace} {A' : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+    {D : Trace} (amplitude : Amplitude p A' D) (low : LowInput B D ε)
+    (phase : ∀ x ∈ Set.Ioc 4 17, Quadrant (transferJump (ε • B + D) x))
+    (rows : ∀ (s : ℝ), 22 ≤ s → Nonempty (FilteredRow D s U)) : Coupled p ε U B A' D
+def Froissart.Quadrant : (ℝ → ℂ) → Prop :=
+fun f => ∀ (u : ℝ), 4 < u → 0 ≤ (f u).re ∧ 0 ≤ (f u).im
+def Froissart.filteredConstant : ℝ → ℝ → ℝ :=
+fun c U =>
+  (c / (32 * Real.pi)) ^ 2 / (1280000 * Real.pi) * Real.arcosh (201 / 200) * Real.exp (-U * Rate.φ Rate.b) /
+    (40 * Real.pi)
+@matched_bound : ∀ {x s : ℝ} {A C : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B D :
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {p : ℝ},
+  AnalyticBlock p A B →
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues C D →
+      0 ≤ p →
+        p < 2 →
+          4 < x →
+            (∀ (t : ℝ), 4 < t → (transferJump D x t).im = quadratic x (transferJump B x) t) →
+              ∀ {U : Set ℝ},
+                IsOpen U →
+                  U ⊆ Set.Ioi 4 →
+                    ∀ {b : ℝ → ℝ},
+                      Continuous b →
+                        (∀ t ∈ U,
+                            MeasureTheory.Integrable (fun p => mandelstam x p.1 p.2 t * phasePair (transferJump B x) p)
+                                (Froissart.spectrum.prod Froissart.spectrum) →
+                              b t ≤ quadratic x (transferJump B x) t) →
+                          s ∈ U → b s ≤ (transferJump D x s).im
+@light_floor : ∀ {x s m V : ℝ} {A C : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B D :
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {p : ℝ},
+  AnalyticBlock p A B →
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues C D →
+      0 ≤ p →
+        p < 2 →
+          x ∈ Set.Icc (81 / 20) (41 / 10) →
+            0 ≤ m →
+              (∀ (s : ℝ), 4 < s → (transferJump D x s).im = quadratic x (transferJump B x) s) →
+                (∀ (u v : ℝ), 4 < u → 4 < v → 0 ≤ phasePair (transferJump B x) (u, v)) →
+                  (∀ (u v : ℝ), V ≤ u → V ≤ v → m * (u * v) ≤ phasePair (transferJump B x) (u, v)) →
+                    40000 < s → 1600 * V ^ 2 < s → m / (1280000 * Real.pi) * s ≤ (transferJump D x s).im
+@compact_floor : ∀ {x s : ℝ} {A C : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B D :
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Bank →
+      ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {p δ S ε c : ℝ},
+  AnalyticBlock p A B →
+    ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.HasBankValues C D →
+      0 ≤ p →
+        p < 2 →
+          x ∈ Set.Icc 15 (31 / 2) →
+            0 < δ →
+              δ ≤ 1 / 100 →
+                0 ≤ c →
+                  (∀ (s : ℝ), 4 < s → (transferJump D x s).im = quadratic x (transferJump B x) s) →
+                    Quadrant (transferJump B x) →
+                      (∀ u ∈ thresholdCell δ, c * ε ^ 2 * √(u - 4) ≤ (transferJump B x u).re) →
+                        s ∈ Set.Icc 22 S → c ^ 2 * δ ^ 3 / (14 * Real.pi * S) * ε ^ 4 ≤ (transferJump D x s).im
+@Coupled.tail : ∀ {p C M cB U ε s V : ℝ} {A A' : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B D : Trace},
+  Coupled p ε U B A' D →
+    Amplitude p A B →
+      0 ≤ p →
+        p < 2 →
+          0 < ε →
+            0 < cB →
+              4 < V →
+                (∀ x ∈ Set.Icc (81 / 20) Rate.b,
+                    ∀ (t : ℝ), V ≤ t → ε * (cB / (32 * Real.pi) * t) ≤ (transferJump (ε • B + D) x t).re) →
+                  40000 < s →
+                    1600 * V ^ 2 < s →
+                      Rate.κ * Real.log s + U ≤ Real.log s →
+                        contourMass D s (ellipseScale s Rate.τ) ≤ C * ε ^ 2 * Real.log s ^ M * s ^ Rate.p Rate.τ →
+                          TailInput D ε s C M (filteredConstant cB U) 0 2
+@filtered_tail : ∀ {p R C M cB U : ℝ} {A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ} {B : Trace}
+  {F : ℝ → ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ} {G : ℝ → Trace},
+  0 ≤ p →
+    p < 2 →
+      Amplitude p A B →
+        0 < cB →
+          Filter.Tendsto
+              (fun s => ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.crossSection B s / Real.log s ^ 2)
+              Filter.atTop (nhds cB) →
+            (∀ ε ∈ Set.Ioc 0 R, Coupled p ε U B (F ε) (G ε)) →
+              (∀ᶠ (t : ℝ) in Filter.atTop,
+                  ∀ ε ∈ Set.Ioc 0 R,
+                    ∀ x ∈ Set.Icc (81 / 20) Rate.b,
+                      ε * (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.upperTrace B t 0).im ≤
+                        (transferJump (ε • B + G ε) x t).re) →
+                (∀ᶠ (s : ℝ) in Filter.atTop,
+                    ∀ ε ∈ Set.Ioc 0 R,
+                      contourMass (G ε) s (ellipseScale s Rate.τ) ≤ C * ε ^ 2 * Real.log s ^ M * s ^ Rate.p Rate.τ) →
+                  ∀ᶠ (s : ℝ) in Filter.atTop, ∀ ε ∈ Set.Ioc 0 R, TailInput (G ε) ε s C M (filteredConstant cB U) 0 2
+@exists_of_filtered : ∀ {p K R C M cB U : ℝ} {A : ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ}
+  {B : Trace} {F : ℝ → ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Point → ℂ} {G : ℝ → Trace},
+  0 ≤ p →
+    p < 2 →
+      0 < R →
+        Amplitude p A B →
+          SeedInput B K →
+            0 < cB →
+              Filter.Tendsto
+                  (fun s => ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.crossSection B s / Real.log s ^ 2)
+                  Filter.atTop (nhds cB) →
+                (∀ ε ∈ Set.Ioc 0 R, Coupled p ε U B (F ε) (G ε)) →
+                  CompactInput B G →
+                    (∀ᶠ (t : ℝ) in Filter.atTop,
+                        ∀ ε ∈ Set.Ioc 0 R,
+                          ∀ x ∈ Set.Icc (81 / 20) Rate.b,
+                            ε * (ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.upperTrace B t 0).im ≤
+                              (transferJump (ε • B + G ε) x t).re) →
+                      (∀ᶠ (s : ℝ) in Filter.atTop,
+                          ∀ ε ∈ Set.Ioc 0 R,
+                            contourMass (G ε) s (ellipseScale s Rate.τ) ≤
+                              C * ε ^ 2 * Real.log s ^ M * s ^ Rate.p Rate.τ) →
+                        ∃ A B,
+                          ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Admissible A B ∧
+                            ∃ cLower cUpper s₀,
+                              0 < cLower ∧
+                                cLower ≤ cUpper ∧
+                                  16 < s₀ ∧
+                                    ∀ s ≥ s₀,
+                                      cLower ≤
+                                          ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.crossSection B s /
+                                            Real.log s ^ 2 ∧
+                                        ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.crossSection B s /
+                                            Real.log s ^ 2 ≤
+                                          cUpper
+'Froissart.centre_sq_sub_width_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.mandelstam_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.edge_lt_on_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.stripCell_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.quadratic_on_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.matched_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.light_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.edge_lt_on_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.thresholdCell_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.quadratic_on_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.compact_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.forward_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.resolventBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Coupled.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Coupled.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.filtered_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.exists_of_filtered' depends on axioms: [propext, Classical.choice, Quot.sound]

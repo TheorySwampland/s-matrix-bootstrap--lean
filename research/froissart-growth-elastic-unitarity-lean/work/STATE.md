@@ -58,3 +58,10 @@
 ## 闭上半平面的反演
 
 04:24 UTC。[Inversion](../output/Froissart/Inversion.lean) 746 行，零警告通过。累计 46 个模块 10,221 行，按上述口径净新增 8,302 行。最后一次单项检查用时 122.71 秒，含共享锁等待。现已证明 [双割线反演](DISPERSION.md)。`Amplitude.inversion` 只要求 `Amplitude p A B`、$0\le p<2$、$s>4$、偶数 $n\ge2$。`LowInput.of_defect` 对总振幅和修正项分别调用该定理，故后续只需给出标量缺陷、低能双谱等式及其上方的主要化。尚未从具体种子及固定点构造出整题见证。独立导入的传递公理审计另记。
+
+## 点态下界与高能合成
+
+04:31 UTC，[Floor](../output/Froissart/Floor.lean) 零警告编译通过。04:32 UTC，[独立导入审计](verification/Transfer.log) 35 个声明均仅依赖标准三公理，含反演和 `LowInput.of_defect`。当前 47 个模块共 10,716 行，净新增 8,797 行。
+
+* `light_floor`、`compact_floor` 从两个不同的矩形区域及双谱关系导出逐点密度下界。通过连续性消去 Fubini 例外集。见 [推导及量词](FLOOR.md)。
+* `exists_of_filtered` 给出同一振幅、全能区、全部偏波的原始存在结论。它仍要求种子、耦合修正族、物理滤波行、相位与前向比较、紧能区和椭圆质量估计。未给出全部输入的见证。后续核验按单项排队，整题 Comparator 仍不适用。
