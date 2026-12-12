@@ -1,6 +1,7 @@
 module
 
 public import Froissart.ScalarOperator
+public import Froissart.Orthogonal
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
@@ -50,7 +51,6 @@ theorem kernel_neg (ha : 0 ≤ a) (hy : 0 < y) {θ : ℝ} (hθ : 0 ≤ θ) :
   unfold kernel integrand
   rw [neg_mul, sub_neg_eq_add]
   field_simp
-  ring
 
 theorem intervalIntegrable_moment (ha : 0 ≤ a) (hy : 0 < y) :
     IntervalIntegrable (integrand a y) volume 0 1 := by
@@ -106,7 +106,7 @@ theorem J₂_log (ha : 0 < a) (hy : 0 < y) :
     smul_eq_mul, intervalIntegral.integral_div, integral_id,
     intervalIntegral.integral_comp_sub_left (fun x : ℝ ↦ x⁻¹) y, sub_zero, sub_neg_eq_add,
     integral_inv_of_pos hy (by positivity),
-    show (y + a) / y = 1 + a / y by rw [add_div, div_self hy.ne']] at he
+    show (y + a) / y = 1 + a / y by rw [add_div, div_self hy.ne'] ] at he
   apply mul_left_cancel₀ ha.ne'
   rw [he]
   field_simp
@@ -141,7 +141,7 @@ theorem J₂_bounds (ha : 0 ≤ a) (hy : 0 < y) :
   unfold J₂
   constructor
   · exact (show a ^ 2 / (3 * y ^ 2 * (y + a)) =
-      a ^ 2 / y ^ 3 * ((1 / 3 : ℝ) / (1 + a / y)) by field_simp; ring).le.trans
+      a ^ 2 / y ^ 3 * ((1 / 3 : ℝ) / (1 + a / y)) by field_simp).le.trans
       (mul_le_mul_of_nonneg_left h hp)
   · exact (mul_le_mul_of_nonneg_left h' hp).trans_eq (by ring)
 
@@ -178,6 +178,7 @@ theorem moment_diff (ha : 0 ≤ a) (ha' : 0 ≤ a') (hy : 0 < y) :
       change θ ^ 2 / p - θ ^ 2 / q = _
       field_simp
       unfold p q
+      field_simp
       ring
     rw [Real.norm_eq_abs, he, abs_div, abs_of_pos (mul_pos hr hr'), abs_mul, abs_div,
       abs_sub_comm, abs_of_pos hy, abs_of_nonneg (pow_nonneg ht _)]
@@ -199,7 +200,6 @@ theorem normalized_identity {s : ℝ} (hs : 4 ≤ s) (y : ℝ) :
   by_cases hy : y = 0
   · simp [hy]
   field_simp
-  ring
 
 end Froissart.Scalar.Subtraction
 
@@ -230,7 +230,7 @@ theorem moment_continuous {a : ℝ} (ha : 0 ≤ a) :
   exact intervalIntegral.integral_congr fun θ _ ↦ by ring
 
 /-- Separate sup and Hölder controls, to retain the exact constants after multiplication. -/
-private def Both (D : Window) (f : Band D.H → ℝ) (A K : ℝ) : Prop :=
+def Both (D : Window) (f : Band D.H → ℝ) (A K : ℝ) : Prop :=
   (∀ s, ‖f s‖ ≤ A) ∧ ∀ s t, dist (f s) (f t) ≤ K * dist s t ^ D.μ.val
 
 private theorem Both.mul {D : Window} {f g : Band D.H → ℝ} {A B K L : ℝ}
@@ -300,7 +300,7 @@ private theorem both_factor : Both D (factor D) (D.H ^ 2) (3 * D.H ^ 2) := by
     intro s t
     rw [dist_sub_right]
     exact band_dist D s t
-  convert (h₁.mul h₂).mul h₃ using 1 <;> ring
+  convert (h₁.mul h₂).mul h₃ using 1 <;> first | rfl | ring
 
 private theorem both_moment {y : ℝ} (hy : 1 ≤ y) :
     Both D (fun s ↦ moment (s.val - 4) y) (1 / 3) (D.H / 4) := by
@@ -342,7 +342,7 @@ private theorem both_row {M p y : ℝ} (σ : ℝ → D.Data) (hy : 1 ≤ y)
   rw [he]
   unfold supFactor seminormFactor
   convert (h₁.mul ((both_factor D).mul (both_moment D hy))).div
-    (show 0 ≤ Real.pi * y ^ 3 by positivity) using 1 <;> ring
+    (show 0 ≤ Real.pi * y ^ 3 by positivity) using 1 <;> first | rfl | ring
 
 variable {D} {Y p M : ℝ} {σ : ℝ → D.Data}
 
@@ -386,7 +386,7 @@ private theorem integral_coeff (h : RowBound σ Y p M) :
     (by linarith [h.start] : 0 < Y), show p - 3 + 1 = p - 2 by ring,
     show 2 - p = -(p - 2) by ring, div_neg, neg_div]
 
-private theorem integrated (h : RowBound σ Y p M) :
+theorem integrated (h : RowBound σ Y p M) :
     Both D (fun s ↦ ∫ y in Ioi Y, row D σ y s)
       (supFactor D M * (Y ^ (p - 2) / (2 - p)))
       (seminormFactor D M * (Y ^ (p - 2) / (2 - p))) := by
@@ -403,7 +403,7 @@ private theorem integrated (h : RowBound σ Y p M) :
     ((h.envelope_integrable.const_mul (seminormFactor D M)).mul_const _)
     (h.coeff_bound.mono fun y hy ↦ by rw [← dist_eq_norm]; exact hy.2 s t)
 
-private theorem seminorm_nonneg (h : RowBound σ Y p M) :
+theorem seminorm_nonneg (h : RowBound σ Y p M) :
     0 ≤ seminormFactor D M * (Y ^ (p - 2) / (2 - p)) := by
   have hh : 0 ≤ D.H := by linarith [D.hH]
   have hy : 0 ≤ Y := by linarith [h.start]
@@ -442,6 +442,7 @@ theorem profile_formula (h : RowBound σ Y p M) (s : Band D.H) :
         ∫ y in Ioi Y, value (σ y) s * J₂ (s.val - 4) y := by
   rw [profile_value, ← integral_const_mul, ← integral_const_mul]
   refine integral_congr_ae (Eventually.of_forall fun y ↦ ?_)
+  change phaseSq s.val * row D σ y s = _
   rw [row, factor, Window.speed_of_ge s.property.1]
   let v := Real.sqrt ((s.val - 4) / s.val)
   have hw : phaseSq s.val = v ^ 2 := weight_apply D.μ s

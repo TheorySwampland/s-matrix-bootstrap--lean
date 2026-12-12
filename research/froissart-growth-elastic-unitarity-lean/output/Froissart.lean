@@ -16,9 +16,11 @@ public import Froissart.EllipseKernel
 public import Froissart.EllipseWave
 public import Froissart.Floor
 public import Froissart.Inversion
+public import Froissart.KernelTail
 public import Froissart.Landau
 public import Froissart.Odd
 public import Froissart.Orthogonal
+public import Froissart.Profile
 public import Froissart.Projection
 public import Froissart.RateClosure
 public import Froissart.RateCompact
@@ -29,7 +31,10 @@ public import Froissart.RateMargin
 public import Froissart.RatePair
 public import Froissart.RatePositive
 public import Froissart.Resolvent
+public import Froissart.ScalarCompletion
+public import Froissart.ScalarCoupled
 public import Froissart.ScalarHolder
 public import Froissart.ScalarOperator
+public import Froissart.ScalarSubtraction
 public import Froissart.Signed
 public import Froissart.Wave

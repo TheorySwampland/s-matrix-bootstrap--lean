@@ -71,3 +71,9 @@ end_utc	exit	wall_seconds_including_shared_wait	source_relative_to_output
 2026-12-12T04:44:31Z	0	57.23	Froissart/ScalarOperator.lean
 2026-12-12T04:45:35Z	0	29.82	../work/verification/Compact.lean
 2026-12-12T04:46:21Z	0	36.05	Froissart/Ellipse.lean
+2026-12-12T04:47:14Z	0	34.14	Froissart/ScalarCompletion.lean
+2026-12-12T04:48:06Z	0	37.99	Froissart/ScalarCoupled.lean
+2026-12-12T04:56:54Z	0	44.97	Froissart/Profile.lean
+2026-12-12T04:57:56Z	0	55.94	Froissart/ScalarSubtraction.lean
+2026-12-12T04:59:25Z	0	27.32	Froissart/KernelTail.lean
+2026-12-12T04:59:48Z	0	8.27	../work/verification/Scalar.lean

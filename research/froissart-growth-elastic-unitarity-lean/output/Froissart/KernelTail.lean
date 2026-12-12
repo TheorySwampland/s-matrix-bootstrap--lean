@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
@@ -51,18 +52,18 @@ theorem mass_continuous : Continuous mass := by unfold mass; fun_prop
 theorem mass_tendsto : Tendsto mass atTop (𝓝 2) := by
   have h := Real.tendsto_exp_atBot.comp tendsto_neg_atTop_atBot
   have hs := (tendsto_const_nhds (x := (1:ℝ))).sub h
-  simpa [mass,Function.comp_def] using (hs.sqrt.const_mul 2)
+  unfold mass
+  simpa [Function.comp_def] using (hs.sqrt.const_mul 2)
 
 theorem mass_deriv (hd : 0 < d) : HasDerivAt mass (k d) d := by
   have hp : 0 < 1 - exp (-d) := sub_pos.mpr (Real.exp_lt_one_iff.mpr (by linarith))
   have h := (((((hasDerivAt_id' d).neg.exp).const_sub 1).sqrt hp.ne').const_mul 2)
-  convert h using 1
-  unfold k
+  refine h.congr_deriv ?_
+  simp only [Pi.neg_apply, k]
   have hq := sqrt_pos.mpr hp
-  field_simp
-  <;> ring
+  field_simp <;> ring
 
-theorem mass_le (hh : 0 ≤ h) : mass h ≤ 2 * √h := by
+theorem mass_le (_hh : 0 ≤ h) : mass h ≤ 2 * √h := by
   unfold mass
   exact mul_le_mul_of_nonneg_left
     (sqrt_le_sqrt (by linarith [Real.add_one_le_exp (-h)])) (by norm_num)
@@ -107,9 +108,11 @@ theorem shift_identity (hh : 0 ≤ h) (x : ℝ) :
 theorem shift_integral (hh : 0 ≤ h) : (∫ d, |k (d+h) - k d|) = 2 * mass h := by
   have hi := integrable_k
   have hj : Integrable (fun d => k (d+h)) := hi.comp_add_right h
-  have hk := (hi.sub hj).indicator (measurableSet_Ioi (a := (0:ℝ)))
+  have hi₁ : Integrable (fun d => k (d+h) - k d) := hj.sub hi
+  have hi₂ : Integrable (fun d => k d - k (d+h)) := hi.sub hj
+  have hk := hi₂.indicator (measurableSet_Ioi (a := (0:ℝ)))
   simp_rw [shift_identity hh]
-  rw [integral_add (hj.sub hi) (hk.const_mul (2:ℝ)), integral_sub hj hi,
+  rw [integral_add hi₁ (hk.const_mul (2:ℝ)), integral_sub hj hi,
     integral_add_right_eq_self, sub_self, zero_add, integral_const_mul,
     integral_indicator measurableSet_Ioi,integral_sub hi.integrableOn hj.integrableOn,
     integral_positive hh]
@@ -149,7 +152,7 @@ theorem cost_exp (hp : 1 ≤ p) (hd : 0 ≤ d) : cost d * exp (-(p*d)) ≤ 4 := 
   refine (pow_le_pow_left₀ (by positivity) h₁ 2).trans ?_
   rw [mul_pow,sq (exp _),← exp_add,add_halves]
   norm_num
-  exact Real.exp_le_exp.mpr (le_mul_of_one_le_left hd hp)
+  exact le_mul_of_one_le_left hd hp
 
 /-- A joint envelope for all p in [1,2]. -/
 theorem cost_decay (hp : 1 ≤ p) (d : ℝ) :

@@ -23,3 +23,7 @@ uv run --no-project work/check.py ../work/verification/Core.lean
 ## Compact intervals and spectral reconstruction
 
 [Compact.lean](Compact.lean) independently imports the compact estimates, energy reconstruction, delayed background and compact scalar operator. The [log](Compact.log) is from 04:45:35 UTC on 2026-12-12. All 111 axiom queries returned the three standard axioms. The three main logs together include 304 distinct declarations after deduplication. Relevant types include [exists_of_bands](Compact.log#L292), [signed_transfer_bound](Compact.log#L326), [Family.feedback](Compact.log#L358), [Family.light_double_jump](Compact.log#L400), [smallRoot_block](Compact.log#L455) and [Window.T_norm](Compact.log#L508). The augmentation of the audit file with the boundary and scalar checks occurred before this run.
+
+## Scalar projection and the singular envelope
+
+[Scalar.lean](Scalar.lean) and [Scalar.log](Scalar.log) record an independent import at 04:59:48 UTC on 2026-12-12. There were 90 axiom queries and each returned exactly the three standard axioms. The four main audits now cover 394 distinct declarations. See the types of [the row difference](Scalar.log#L44), [the scalar completion](Scalar.log#L136), [the coupled contraction](Scalar.log#L190), [the spectral projection](Scalar.log#L326) and [the translation estimate](Scalar.log#L377). The assumptions of the contraction include cone preservation and the existence of a continuous bilinear operator. The cone and the partial estimates in this audit do not instantiate all these hypotheses.

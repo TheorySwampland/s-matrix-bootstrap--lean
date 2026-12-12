@@ -1,0 +1,402 @@
+Profile.state_complete : CompleteSpace Profile.State
+Profile.input_complete : CompleteSpace Profile.Input
+Profile.dist_pair : ∀ (ν : ↑HolderExponent) (x x' : ↑Profile.X) (z z' : ↑Profile.Time),
+  dist (Profile.pair ν x z) (Profile.pair ν x' z') = max (dist x x' ^ ↑Profile.eighth) (dist z z' ^ ↑ν)
+@Profile.point : ∀ {ν : ↑HolderExponent} {E : Type u_1} [inst : NormedAddCommGroup E] (f : Profile.Field ν E)
+  (x : ↑Profile.X) (z : ↑Profile.Time), ‖Profile.read f x z‖ ≤ ‖f‖
+@Profile.evaluation : ∀ {ν : ↑HolderExponent} {E : Type u_1} [inst : NormedAddCommGroup E] (x : ↑Profile.X)
+  (z : ↑Profile.Time), Continuous fun f => Profile.read f x z
+@Profile.space : ∀ {ν : ↑HolderExponent} {E : Type u_1} [inst : NormedAddCommGroup E] (f : Profile.Field ν E)
+  (x x' : ↑Profile.X) (z : ↑Profile.Time), dist (Profile.read f x z) (Profile.read f x' z) ≤ ‖f‖ * dist x x' ^ (1 / 8)
+@Profile.time : ∀ {ν : ↑HolderExponent} {E : Type u_1} [inst : NormedAddCommGroup E] (f : Profile.Field ν E)
+  (x : ↑Profile.X) (z z' : ↑Profile.Time), dist (Profile.read f x z) (Profile.read f x z') ≤ ‖f‖ * dist z z' ^ ↑ν
+structure Froissart.Profile.Bounds.{u_1} {E : Type u_1} [NormedAddCommGroup E] (ν : ↑HolderExponent)
+  (f : ↑Profile.X → ↑Profile.Time → E) (M : ℝ) : Prop
+number of parameters: 5
+fields:
+  Froissart.Profile.Bounds.nonneg : 0 ≤ M
+  Froissart.Profile.Bounds.size : ∀ (x : ↑Profile.X) (z : ↑Profile.Time), ‖f x z‖ ≤ M
+  Froissart.Profile.Bounds.xmod : ∀ (x x' : ↑Profile.X) (z : ↑Profile.Time),
+      dist (f x z) (f x' z) ≤ M * dist x x' ^ (1 / 8)
+  Froissart.Profile.Bounds.zmod : ∀ (x : ↑Profile.X) (z z' : ↑Profile.Time), dist (f x z) (f x z') ≤ M * dist z z' ^ ↑ν
+constructor:
+  Froissart.Profile.Bounds.mk.{u_1} {E : Type u_1} [NormedAddCommGroup E] {ν : ↑HolderExponent}
+    {f : ↑Profile.X → ↑Profile.Time → E} {M : ℝ} (nonneg : 0 ≤ M)
+    (size : ∀ (x : ↑Profile.X) (z : ↑Profile.Time), ‖f x z‖ ≤ M)
+    (xmod : ∀ (x x' : ↑Profile.X) (z : ↑Profile.Time), dist (f x z) (f x' z) ≤ M * dist x x' ^ (1 / 8))
+    (zmod : ∀ (x : ↑Profile.X) (z z' : ↑Profile.Time), dist (f x z) (f x z') ≤ M * dist z z' ^ ↑ν) :
+    Profile.Bounds ν f M
+@Profile.Bounds.joint : ∀ {ν : ↑HolderExponent} {E : Type u_1} [inst : NormedAddCommGroup E]
+  {f : ↑Profile.X → ↑Profile.Time → E} {M : ℝ},
+  Profile.Bounds ν f M → ∀ (u v : Profile.Parameters ν), dist (f u.1.val u.2.val) (f v.1.val v.2.val) ≤ 2 * M * dist u v
+@Profile.Bounds.unpack : ∀ {ν : ↑HolderExponent} {E : Type u_1} [inst : NormedAddCommGroup E]
+  {f : ↑Profile.X → ↑Profile.Time → E} {M : ℝ} (h : Profile.Bounds ν f M) (x : ↑Profile.X) (z : ↑Profile.Time),
+  Profile.read h.pack x z = f x z
+@Profile.Bounds.norm : ∀ {ν : ↑HolderExponent} {E : Type u_1} [inst : NormedAddCommGroup E]
+  {f : ↑Profile.X → ↑Profile.Time → E} {M : ℝ} (h : Profile.Bounds ν f M), ‖h.pack‖ ≤ 3 * M
+@Profile.bounds : ∀ {ν : ↑HolderExponent} {E : Type u_1} [inst : NormedAddCommGroup E] (g : Profile.Field ν E),
+  Profile.Bounds ν (Profile.read g) ‖g‖
+@Profile.read_ext : ∀ {ν : ↑HolderExponent} {E : Type u_1} [inst : NormedAddCommGroup E] {g h : Profile.Field ν E},
+  (∀ (x : ↑Profile.X) (z : ↑Profile.Time), Profile.read g x z = Profile.read h x z) → g = h
+Profile.rectangular : ∀ (g : Profile.State) (x x' : ↑Profile.X) (z z' : ↑Profile.Time),
+  dist (Profile.read g x z - Profile.read g x z') (Profile.read g x' z - Profile.read g x' z') ≤
+    2 * ‖g‖ * dist z z' ^ (1 / 8) * dist x x' ^ (1 / 16)
+Profile.rowDifference_bound : ∀ (g : Profile.State) (z z' : ↑Profile.Time),
+  dist z z' ≤ 1 → ‖Profile.rowDifference g z z'‖ ≤ 3 * ‖g‖ * dist z z' ^ (1 / 8)
+@Profile.variableTime_val : ∀ {y : ℝ}, 4 ≤ y → ↑(Profile.variableTime y) = Real.log (y / 4)
+@Profile.energy_variableTime : ∀ {y : ℝ}, 4 ≤ y → Profile.energy (Profile.variableTime y) = y
+Profile.energy_ge : ∀ (z : ↑Profile.Time), 4 ≤ Profile.energy z
+Profile.zero_mem_cone : 0 ∈ Profile.cone
+Profile.isClosed_cone : IsClosed Profile.cone
+@Profile.vanishing : ∀ {g : Profile.State},
+  g ∈ Profile.cone → ∀ (x : ↑Profile.X) {y : ℝ}, 4 ≤ y → y ≤ 560 / 27 → Profile.read g x (Profile.variableTime y) = 0
+Profile.ofTransfer_eq : ∀ (q : Profile.State) (y : ℝ) (x : ↑Profile.X),
+  Profile.ofTransfer q y ↑x = Profile.read q x (Profile.variableTime y)
+@Profile.variableTime_dist : ∀ {y v : ℝ},
+  4 ≤ y → y ≤ v → dist (Profile.variableTime v) (Profile.variableTime y) = Real.log (v / y)
+Profile.ofTransfer_space : ∀ (q : Profile.State) {x u : ℝ},
+  x ∈ Set.Icc 4 (35 / 2) →
+    u ∈ Set.Icc 4 (35 / 2) → ∀ (y : ℝ), |Profile.ofTransfer q y x - Profile.ofTransfer q y u| ≤ ‖q‖ * |x - u| ^ (1 / 8)
+Profile.ofTransfer_time : ∀ (q : Profile.State) {y v : ℝ},
+  4 ≤ y → y ≤ v → ∀ (x : ℝ), |Profile.ofTransfer q v x - Profile.ofTransfer q y x| ≤ ‖q‖ * Real.log (v / y) ^ (1 / 4)
+@Profile.ofTransfer_dormant : ∀ {q : Profile.State},
+  q ∈ Profile.cone → ∀ {y : ℝ}, 4 ≤ y → y ≤ 560 / 27 → ∀ (x : ℝ), Profile.ofTransfer q y x = 0
+@Profile.ofTransfer_at_edge : ∀ {q : Profile.State},
+  q ∈ Profile.cone → ∀ {y x : ℝ}, 4 ≤ y → x ∈ Set.Icc 4 (35 / 2) → y * (x - 4) ≤ 16 * x → Profile.ofTransfer q y x = 0
+@Profile.ofTransfer_nonneg : ∀ {q : Profile.State},
+  q ∈ Profile.cone → ∀ {x : ℝ}, x ∈ Set.Icc 4 17 → ∀ (y : ℝ), 0 ≤ Profile.ofTransfer q y x
+'Froissart.Profile.state_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.input_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.dist_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.Bounds.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.Bounds.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.Bounds.norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.read_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.rectangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.rowDifference_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.variableTime_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.energy_variableTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.energy_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.zero_mem_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.isClosed_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.ofTransfer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.variableTime_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.ofTransfer_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.ofTransfer_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.ofTransfer_dormant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.ofTransfer_at_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Profile.ofTransfer_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Scalar.Window.amplitude_spec : ∀ (D : Scalar.Window) (Z : D.Data) {p : ℝ},
+  0 ≤ p → Amplitude p (D.amplitude Z) (D.trace Z)
+Scalar.Window.sample_im : ∀ (D : Scalar.Window) (Z : D.Data) {s z : ℝ},
+  4 ≤ s → z ∈ Set.Icc (-1) 1 → (D.sample Z s z).im = Real.pi * (D.density Z s).re
+Scalar.Window.upperTrace_im : ∀ (D : Scalar.Window) (Z : D.Data) {s : ℝ},
+  4 ≤ s → ∀ {t : ℝ}, t ∈ Set.Icc (4 - s) 0 → (upperTrace (D.trace Z) s t).im = Real.pi * (D.density Z s).re
+Scalar.Window.im_formula : ∀ (D : Scalar.Window) (Z : D.Data) (l : ℕ) {s : ℝ},
+  4 ≤ s →
+    (partialWave (D.trace Z) l s).im =
+      √((s - 4) / s) / 4 * (Real.pi * (D.density Z s).re * ∫ (z : ℝ) in -1..1, legendre l z)
+Scalar.Window.im_higher : ∀ (D : Scalar.Window) (Z : D.Data) {l : ℕ},
+  0 < l → ∀ {s : ℝ}, 4 ≤ s → (partialWave (D.trace Z) l s).im = 0
+Scalar.Window.im_sWave : ∀ (D : Scalar.Window) (Z : D.Data) (s : ↑(Scalar.Band D.H)),
+  (partialWave (D.trace Z) 0 ↑s).im = Scalar.phaseSq ↑s * BoundedHolder.value Z s
+Scalar.Window.re_sWave : ∀ (D : Scalar.Window) (Z : D.Data) (s : ↑(Scalar.Band D.H)),
+  (partialWave (D.trace Z) 0 ↑s).re = √((↑s - 4) / ↑s) * BoundedHolder.value (D.T Z) s
+Scalar.Window.high_no_absorption : ∀ (D : Scalar.Window) (Z : D.Data) {s : ℝ},
+  D.stop ≤ s → ∀ {t : ℝ}, t ∈ Set.Icc (4 - s) 0 → (upperTrace (D.trace Z) s t).im = 0
+Scalar.Window.high_crossSection : ∀ (D : Scalar.Window) (Z : D.Data) (B : Bank → Point → ℂ) {s : ℝ},
+  D.stop ≤ s → crossSection (B + D.trace Z) s = crossSection B s
+structure Froissart.Scalar.Window.Background (D : Scalar.Window) (B : Bank → Point → ℂ) (b d e : D.Data) : Prop
+number of parameters: 5
+fields:
+  Froissart.Scalar.Window.Background.real_part : ∀ (s : ↑(Scalar.Band D.H)),
+      (partialWave B 0 ↑s).re = √((↑s - 4) / ↑s) * BoundedHolder.value b s
+  Froissart.Scalar.Window.Background.imaginary_part : ∀ (s : ↑(Scalar.Band D.H)),
+      (partialWave B 0 ↑s).im = Scalar.phaseSq ↑s * (BoundedHolder.value e s + BoundedHolder.value d s)
+constructor:
+  Froissart.Scalar.Window.Background.mk {D : Scalar.Window} {B : Bank → Point → ℂ} {b d e : D.Data}
+    (real_part : ∀ (s : ↑(Scalar.Band D.H)), (partialWave B 0 ↑s).re = √((↑s - 4) / ↑s) * BoundedHolder.value b s)
+    (imaginary_part :
+      ∀ (s : ↑(Scalar.Band D.H)),
+        (partialWave B 0 ↑s).im = Scalar.phaseSq ↑s * (BoundedHolder.value e s + BoundedHolder.value d s)) :
+    D.Background B b d e
+Scalar.Window.corrected_defect : ∀ (D : Scalar.Window) {A : Point → ℂ} {B : Bank → Point → ℂ} {b d e : D.Data} {δ : ℝ},
+  HasBankValues A B →
+    D.Background B b d e →
+      ∀ (hb : ‖b - D.T d‖ ≤ δ) (he : ‖e‖ ≤ δ) (hδ : δ ≤ Scalar.threshold D.T (Scalar.weight D.μ D.H))
+        (s : ↑(Scalar.Band D.H)),
+        have a := partialWave (B + D.trace (Scalar.lift hb he hδ)) 0 ↑s;
+        a.im - ‖a‖ ^ 2 = Scalar.phaseSq ↑s * BoundedHolder.value e s
+Scalar.Window.complete : ∀ (D : Scalar.Window) {A : Point → ℂ} {B : Bank → Point → ℂ} {b d e : D.Data} {δ p : ℝ},
+  0 ≤ p →
+    Amplitude p A B →
+      D.Background B b d e →
+        ‖b - D.T d‖ ≤ δ →
+          ‖e‖ ≤ δ →
+            δ ≤ Scalar.threshold D.T (Scalar.weight D.μ D.H) →
+              ∃ Z,
+                ‖Z‖ ≤ Scalar.radius (Scalar.weight D.μ D.H) δ + ‖d‖ ∧
+                  Amplitude p (A + D.amplitude Z) (B + D.trace Z) ∧
+                    (∀ (s : ↑(Scalar.Band D.H)),
+                        have a := partialWave (B + D.trace Z) 0 ↑s;
+                        a.im - ‖a‖ ^ 2 = Scalar.phaseSq ↑s * BoundedHolder.value e s) ∧
+                      (∀ (l : ℕ),
+                          0 < l → ∀ (s : ℝ), 4 ≤ s → (partialWave (B + D.trace Z) l s).im = (partialWave B l s).im) ∧
+                        ∀ (s : ℝ), D.stop ≤ s → crossSection (B + D.trace Z) s = crossSection B s
+Scalar.Window.mass_nonneg : ∀ (D : Scalar.Window) (Z : D.Data), 0 ≤ D.mass Z
+Scalar.Window.dispersive_left : ∀ (D : Scalar.Window) (Z : D.Data) {t : ℝ},
+  t < 4 → ‖D.dispersive Z ↑t‖ ≤ (4 - t)⁻¹ * D.mass Z
+Scalar.Window.dispersive_right : ∀ (D : Scalar.Window) (Z : D.Data) {s : ℝ},
+  D.stop < s → ‖D.dispersive Z ↑s‖ ≤ (s - D.stop)⁻¹ * D.mass Z
+Scalar.Window.wave_tail : ∀ (D : Scalar.Window) (Z : D.Data) (l : ℕ) {s : ℝ},
+  2 * D.stop ≤ s → ‖partialWave (D.trace Z) l s‖ ≤ 2 * (1 + Real.log s) * D.mass Z / s
+@Scalar.exists_real_profile : ∀ {A : Point → ℂ} {B : Bank → Point → ℂ},
+  HasBankValues A B →
+    ∀ (H : ℝ),
+      ∃ μ,
+        ↑μ ≤ 1 / 2 ∧ ∃ b, ∀ (s : ↑(Scalar.Band H)), (partialWave B 0 ↑s).re = √((↑s - 4) / ↑s) * BoundedHolder.value b s
+'Froissart.Scalar.Window.amplitude_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.sample_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.upperTrace_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.im_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.im_higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.im_sWave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.re_sWave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.high_no_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.high_crossSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.corrected_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.mass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.dispersive_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.dispersive_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Window.wave_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.exists_real_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Scalar.Coupled.cutoff_pos : ∀ {X : Type u_1} {E : Type u_2} {F : Type u_3} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [inst_2 : NormedCommRing E] [inst_3 : NormedAlgebra ℝ E] [inst_4 : NormedAddCommGroup F]
+  [inst_5 : NormedSpace ℝ F] (T : E →L[ℝ] E) (V : E) (U : E →L[ℝ] F) (Q : F →L[ℝ] F →L[ℝ] X) {B L : ℝ},
+  0 < B → 0 < L → 0 < Scalar.Coupled.cutoff T V U Q B L
+@Scalar.Coupled.diagonal_bound : ∀ {X : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] (Q : F →L[ℝ] F →L[ℝ] X) {f : F}
+  {B ε : ℝ}, ‖f‖ ≤ 2 * B * ε → ‖(Q f) f‖ ≤ Scalar.Coupled.ballCoeff Q B * ε ^ 2
+@Scalar.Coupled.diagonal_sub_le : ∀ {X : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] (Q : F →L[ℝ] F →L[ℝ] X)
+  {f g : F} {B ε : ℝ}, ‖f‖ ≤ 2 * B * ε → ‖g‖ ≤ 2 * B * ε → ‖(Q f) f - (Q g) g‖ ≤ 4 * (1 + ‖Q‖) * B * ε * ‖f - g‖
+@Scalar.Coupled.exists_unique_coupled : ∀ {X : Type u_1} {E : Type u_2} {F : Type u_3} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [inst_2 : NormedCommRing E] [inst_3 : NormedAlgebra ℝ E] [inst_4 : NormedAddCommGroup F]
+  [inst_5 : NormedSpace ℝ F] [CompleteSpace E] [CompleteSpace X] (T : E →L[ℝ] E) (V : E) (U : E →L[ℝ] F)
+  (Q : F →L[ℝ] F →L[ℝ] X) (S : Set X),
+  IsClosed S →
+    0 ∈ S →
+      ∀ {B L ε : ℝ},
+        0 < B →
+          0 < L →
+            0 ≤ ε →
+              ε ≤ Scalar.Coupled.cutoff T V U Q B L →
+                ∀ (e : E) (b d : X → E) (base : X → F),
+                  ‖e‖ ≤ L * ε →
+                    (∀ q ∈ Scalar.Coupled.region Q B ε S, ‖b q - T (d q)‖ ≤ L * ε) →
+                      (∀ q ∈ Scalar.Coupled.region Q B ε S, ‖d q‖ ≤ L * ε ^ 2) →
+                        (∀ q ∈ Scalar.Coupled.region Q B ε S, ‖base q‖ ≤ B * ε + L * ε ^ 2) →
+                          (∀ q ∈ Scalar.Coupled.region Q B ε S,
+                              ∀ r ∈ Scalar.Coupled.region Q B ε S,
+                                ‖b q - b r‖ ≤ L * ‖q - r‖ ∧
+                                  ‖d q - d r‖ ≤ L * ‖q - r‖ ∧ ‖base q - base r‖ ≤ L * ‖q - r‖) →
+                            (∀ q ∈ Scalar.Coupled.region Q B ε S,
+                                ∀ (Z : E),
+                                  Scalar.Coupled.SmallLift T V (b q) (d q) e (L * ε) Z →
+                                    (Q (base q + U Z)) (base q + U Z) ∈ S) →
+                              ∃! p,
+                                p.1 ∈ Scalar.Coupled.region Q B ε S ∧
+                                  Scalar.Coupled.SmallLift T V (b p.1) (d p.1) e (L * ε) p.2 ∧
+                                    p.1 = (Q (base p.1 + U p.2)) (base p.1 + U p.2)
+'Froissart.Scalar.Coupled.cutoff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Coupled.diagonal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Coupled.diagonal_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Coupled.exists_unique_coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Scalar.Subtraction.kernel_subtracted : ∀ {y : ℝ},
+  0 < y → ∀ {t : ℝ}, t ≤ 0 → Scalar.Subtraction.kernel y t = (y - t)⁻¹ - y⁻¹ - t / y ^ 2
+@Scalar.Subtraction.kernel_neg : ∀ {a y : ℝ},
+  0 ≤ a →
+    0 < y → ∀ {θ : ℝ}, 0 ≤ θ → Scalar.Subtraction.kernel y (-a * θ) = a ^ 2 / y ^ 3 * Scalar.Subtraction.integrand a y θ
+@Scalar.Subtraction.intervalIntegrable_moment : ∀ {a y : ℝ},
+  0 ≤ a → 0 < y → IntervalIntegrable (Scalar.Subtraction.integrand a y) MeasureTheory.volume 0 1
+@Scalar.Subtraction.kernel_integral : ∀ {a y : ℝ},
+  0 ≤ a → 0 < y → ∫ (t : ℝ) in -a..0, Scalar.Subtraction.kernel y t = a * Scalar.Subtraction.J₂ a y
+@Scalar.Subtraction.paired_integral : ∀ {a y : ℝ},
+  0 ≤ a →
+    0 < y →
+      ∫ (t : ℝ) in -a..0, Scalar.Subtraction.kernel y t + Scalar.Subtraction.kernel y (-a - t) =
+        2 * a * Scalar.Subtraction.J₂ a y
+@Scalar.Subtraction.J₂_log : ∀ {a y : ℝ},
+  0 < a → 0 < y → Scalar.Subtraction.J₂ a y = Real.log (1 + a / y) / a - 1 / y + a / (2 * y ^ 2)
+@Scalar.Subtraction.moment_bounds : ∀ {a y : ℝ},
+  0 ≤ a → 0 < y → 1 / 3 / (1 + a / y) ≤ Scalar.Subtraction.moment a y ∧ Scalar.Subtraction.moment a y ≤ 1 / 3
+@Scalar.Subtraction.J₂_bounds : ∀ {a y : ℝ},
+  0 ≤ a →
+    0 < y → a ^ 2 / (3 * y ^ 2 * (y + a)) ≤ Scalar.Subtraction.J₂ a y ∧ Scalar.Subtraction.J₂ a y ≤ a ^ 2 / (3 * y ^ 3)
+Scalar.Subtraction.J₂_zero : ∀ (y : ℝ), Scalar.Subtraction.J₂ 0 y = 0
+@Scalar.Subtraction.J₂_tendsto : ∀ {y : ℝ},
+  0 < y → Filter.Tendsto (fun a => Scalar.Subtraction.J₂ a y) (nhdsWithin 0 (Set.Ici 0)) (nhds 0)
+@Scalar.Subtraction.moment_diff : ∀ {a a' y : ℝ},
+  0 ≤ a → 0 ≤ a' → 0 < y → |Scalar.Subtraction.moment a y - Scalar.Subtraction.moment a' y| ≤ |a - a'| / (4 * y)
+@Scalar.Subtraction.normalized_identity : ∀ {s : ℝ},
+  4 ≤ s →
+    ∀ (y : ℝ),
+      have v := √((s - 4) / s);
+      v ^ 2 * (s * v * (s - 4) / y ^ 3 * Scalar.Subtraction.moment (s - 4) y) = v * Scalar.Subtraction.J₂ (s - 4) y
+@Scalar.Subtraction.moment_continuous : ∀ {a : ℝ},
+  0 ≤ a → ContinuousOn (fun y => Scalar.Subtraction.moment a y) (Set.Ioi 0)
+structure Froissart.Scalar.Subtraction.RowBound {D : Scalar.Window} (σ : ℝ → D.Data) (Y p M : ℝ) : Prop
+number of parameters: 5
+fields:
+  Froissart.Scalar.Subtraction.RowBound.start : 1 ≤ Y
+  Froissart.Scalar.Subtraction.RowBound.growth : p < 2
+  Froissart.Scalar.Subtraction.RowBound.nonneg : 0 ≤ M
+  Froissart.Scalar.Subtraction.RowBound.bound : ∀ (y : ℝ), Y < y → ‖σ y‖ ≤ M * y ^ p
+  Froissart.Scalar.Subtraction.RowBound.measurable : ∀ (s : ↑(Scalar.Band D.H)),
+      MeasureTheory.AEStronglyMeasurable (fun y => BoundedHolder.value (σ y) s)
+        (MeasureTheory.volume.restrict (Set.Ioi Y))
+constructor:
+  Froissart.Scalar.Subtraction.RowBound.mk {D : Scalar.Window} {σ : ℝ → D.Data} {Y p M : ℝ} (start : 1 ≤ Y)
+    (growth : p < 2) (nonneg : 0 ≤ M) (bound : ∀ (y : ℝ), Y < y → ‖σ y‖ ≤ M * y ^ p)
+    (measurable :
+      ∀ (s : ↑(Scalar.Band D.H)),
+        MeasureTheory.AEStronglyMeasurable (fun y => BoundedHolder.value (σ y) s)
+          (MeasureTheory.volume.restrict (Set.Ioi Y))) :
+    Scalar.Subtraction.RowBound σ Y p M
+@Scalar.Subtraction.RowBound.row_integrable : ∀ {D : Scalar.Window} {Y p M : ℝ} {σ : ℝ → D.Data},
+  Scalar.Subtraction.RowBound σ Y p M →
+    ∀ (s : ↑(Scalar.Band D.H)),
+      MeasureTheory.IntegrableOn (fun y => Scalar.Subtraction.row D σ y s) (Set.Ioi Y) MeasureTheory.volume
+@Scalar.Subtraction.RowBound.integrated : ∀ {D : Scalar.Window} {Y p M : ℝ} {σ : ℝ → D.Data},
+  Scalar.Subtraction.RowBound σ Y p M →
+    Scalar.Subtraction.Both D (fun s => ∫ (y : ℝ) in Set.Ioi Y, Scalar.Subtraction.row D σ y s)
+      (Scalar.Subtraction.supFactor D M * (Y ^ (p - 2) / (2 - p)))
+      (Scalar.Subtraction.seminormFactor D M * (Y ^ (p - 2) / (2 - p)))
+@Scalar.Subtraction.RowBound.seminorm_nonneg : ∀ {D : Scalar.Window} {Y p M : ℝ} {σ : ℝ → D.Data},
+  Scalar.Subtraction.RowBound σ Y p M → 0 ≤ Scalar.Subtraction.seminormFactor D M * (Y ^ (p - 2) / (2 - p))
+@Scalar.Subtraction.RowBound.profile_value : ∀ {D : Scalar.Window} {Y p M : ℝ} {σ : ℝ → D.Data}
+  (h : Scalar.Subtraction.RowBound σ Y p M) (s : ↑(Scalar.Band D.H)),
+  BoundedHolder.value h.profile s = ∫ (y : ℝ) in Set.Ioi Y, Scalar.Subtraction.row D σ y s
+@Scalar.Subtraction.RowBound.profile_norm : ∀ {D : Scalar.Window} {Y p M : ℝ} {σ : ℝ → D.Data}
+  (h : Scalar.Subtraction.RowBound σ Y p M),
+  ‖h.profile‖ ≤ M * D.H ^ 2 / Real.pi * (5 / 3 + D.H / 4) * (Y ^ (p - 2) / (2 - p))
+@Scalar.Subtraction.RowBound.profile_zero : ∀ {D : Scalar.Window} {Y p M : ℝ} {σ : ℝ → D.Data}
+  (h : Scalar.Subtraction.RowBound σ Y p M), BoundedHolder.value h.profile ⟨4, ⋯⟩ = 0
+@Scalar.Subtraction.RowBound.profile_formula : ∀ {D : Scalar.Window} {Y p M : ℝ} {σ : ℝ → D.Data}
+  (h : Scalar.Subtraction.RowBound σ Y p M) (s : ↑(Scalar.Band D.H)),
+  Scalar.phaseSq ↑s * BoundedHolder.value h.profile s =
+    √((↑s - 4) / ↑s) / Real.pi * ∫ (y : ℝ) in Set.Ioi Y, BoundedHolder.value (σ y) s * Scalar.Subtraction.J₂ (↑s - 4) y
+@Scalar.Subtraction.RowBound.profile_sub : ∀ {D : Scalar.Window} {Y p M : ℝ} {σ τ : ℝ → D.Data} {N L : ℝ}
+  (hσ : Scalar.Subtraction.RowBound σ Y p M) (hτ : Scalar.Subtraction.RowBound τ Y p N)
+  (h : Scalar.Subtraction.RowBound (σ - τ) Y p L), hσ.profile - hτ.profile = h.profile
+@Scalar.Subtraction.kernel_bound : ∀ {a y : ℝ},
+  0 < y → ∀ {t : ℝ}, t ∈ Set.Icc (-a) 0 → ‖Scalar.Subtraction.kernel y t‖ ≤ a ^ 2 / y ^ 3
+@Scalar.Subtraction.average : ∀ {a Y p M : ℝ},
+  0 ≤ a →
+    0 < Y →
+      p < 2 →
+        ∀ {σ : ℝ → ℝ},
+          MeasureTheory.AEStronglyMeasurable σ (MeasureTheory.volume.restrict (Set.Ioi Y)) →
+            (∀ (y : ℝ), Y < y → ‖σ y‖ ≤ M * y ^ p) →
+              ∫ (t : ℝ) in -a..0,
+                  ∫ (y : ℝ) in Set.Ioi Y, σ y * (Scalar.Subtraction.kernel y t + Scalar.Subtraction.kernel y (-a - t)) =
+                2 * a * ∫ (y : ℝ) in Set.Ioi Y, σ y * Scalar.Subtraction.J₂ a y
+@Scalar.Subtraction.im_of_row : ∀ {Y p M s : ℝ} {A : Point → ℂ} {B : Bank → Point → ℂ},
+  HasBankValues A B →
+    4 ≤ s →
+      0 < Y →
+        p < 2 →
+          ∀ {σ : ℝ → ℝ},
+            MeasureTheory.AEStronglyMeasurable σ (MeasureTheory.volume.restrict (Set.Ioi Y)) →
+              (∀ (y : ℝ), Y < y → ‖σ y‖ ≤ M * y ^ p) →
+                (∀ t ∈ Set.Icc (4 - s) 0,
+                    (upperTrace B s t).im =
+                      Real.pi⁻¹ *
+                        ∫ (y : ℝ) in Set.Ioi Y,
+                          σ y * (Scalar.Subtraction.kernel y t + Scalar.Subtraction.kernel y (4 - s - t))) →
+                  (partialWave B 0 s).im =
+                    √((s - 4) / s) / Real.pi * ∫ (y : ℝ) in Set.Ioi Y, σ y * Scalar.Subtraction.J₂ (s - 4) y
+@Scalar.Subtraction.RowBound.im_profile : ∀ {Y p M : ℝ} {D : Scalar.Window} {σ : ℝ → D.Data}
+  (h : Scalar.Subtraction.RowBound σ Y p M) {A : Point → ℂ} {B : Bank → Point → ℂ},
+  HasBankValues A B →
+    ∀ (x : ↑(Scalar.Band D.H)),
+      (∀ t ∈ Set.Icc (4 - ↑x) 0,
+          (upperTrace B (↑x) t).im =
+            Real.pi⁻¹ *
+              ∫ (y : ℝ) in Set.Ioi Y,
+                BoundedHolder.value (σ y) x *
+                  (Scalar.Subtraction.kernel y t + Scalar.Subtraction.kernel y (4 - ↑x - t))) →
+        (partialWave B 0 ↑x).im = Scalar.phaseSq ↑x * BoundedHolder.value h.profile x
+'Froissart.Scalar.Subtraction.kernel_subtracted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.kernel_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.intervalIntegrable_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.kernel_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.paired_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.J₂_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.moment_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.J₂_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.J₂_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.J₂_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.moment_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.normalized_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.moment_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.RowBound.row_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.RowBound.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.RowBound.seminorm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.RowBound.profile_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.RowBound.profile_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.RowBound.profile_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.RowBound.profile_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.RowBound.profile_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.im_of_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Scalar.Subtraction.RowBound.im_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel.k_nonneg : ∀ (d : ℝ), 0 ≤ Kernel.k d
+@Kernel.k_zero : ∀ {d : ℝ}, d ≤ 0 → Kernel.k d = 0
+Kernel.k_antitone : AntitoneOn Kernel.k (Set.Ioi 0)
+Kernel.mass_continuous : Continuous Kernel.mass
+Kernel.mass_tendsto : Filter.Tendsto Kernel.mass Filter.atTop (nhds 2)
+@Kernel.mass_deriv : ∀ {d : ℝ}, 0 < d → HasDerivAt Kernel.mass (Kernel.k d) d
+@Kernel.mass_le : ∀ {h : ℝ}, 0 ≤ h → Kernel.mass h ≤ 2 * √h
+@Kernel.integral_positive : ∀ {h : ℝ}, 0 ≤ h → ∫ (d : ℝ) in Set.Ioi 0, Kernel.k (d + h) = 2 - Kernel.mass h
+Kernel.integral_k : ∫ (d : ℝ), Kernel.k d = 2
+Kernel.integrable_k : MeasureTheory.Integrable Kernel.k MeasureTheory.volume
+@Kernel.shift_identity : ∀ {h : ℝ},
+  0 ≤ h →
+    ∀ (x : ℝ),
+      |Kernel.k (x + h) - Kernel.k x| =
+        Kernel.k (x + h) - Kernel.k x + 2 * (Set.Ioi 0).indicator (fun d => Kernel.k d - Kernel.k (d + h)) x
+@Kernel.shift_integral : ∀ {h : ℝ}, 0 ≤ h → ∫ (d : ℝ), |Kernel.k (d + h) - Kernel.k d| = 2 * Kernel.mass h
+@Kernel.shift_bound : ∀ {h : ℝ}, 0 ≤ h → ∫ (d : ℝ), |Kernel.k (d + h) - Kernel.k d| ≤ 4 * √h
+Kernel.envelope_integrable : ∀ (h : ℝ), MeasureTheory.Integrable (Kernel.envelope h) MeasureTheory.volume
+@Kernel.envelope_bound : ∀ {h : ℝ}, h ∈ Set.Icc 0 1 → ∫ (d : ℝ), Kernel.envelope h d ≤ 32 * √h
+@Kernel.cost_exp : ∀ {d p : ℝ}, 1 ≤ p → 0 ≤ d → Kernel.cost d * Real.exp (-(p * d)) ≤ 4
+@Kernel.cost_decay : ∀ {p : ℝ}, 1 ≤ p → ∀ (d : ℝ), Kernel.cost d * Kernel.decay p d ≤ 4 * Kernel.k d
+@Kernel.cost_shift : ∀ {h p : ℝ},
+  p ∈ Set.Icc 1 2 → 0 ≤ h → ∀ (d : ℝ), Kernel.cost d * |Kernel.decay p (d + h) - Kernel.decay p d| ≤ Kernel.envelope h d
+'Froissart.Kernel.k_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.k_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.k_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.mass_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.mass_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.mass_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.integral_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.integral_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.integrable_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.shift_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.shift_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.envelope_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.envelope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.cost_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.cost_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Froissart.Kernel.cost_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
