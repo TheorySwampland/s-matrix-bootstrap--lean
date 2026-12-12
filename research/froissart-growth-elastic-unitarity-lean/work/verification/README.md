@@ -47,3 +47,7 @@ uv run --no-project work/check.py ../work/verification/Core.lean
 ## Optical component
 
 [Seed.lean](Seed.lean) finished at 06:02:31 UTC. The [log](Seed.log) records 233 new axiom queries. Across nine audits 1,473 distinct declarations have only the three standard axioms. See the [fixed background profile](Seed.log#L378), [uniform reserve](Seed.log#L403), [one-component reduction](Seed.log#L517), [forward error](Seed.log#L628), [conditional optical limit](Seed.log#L655), [crossed waves](Seed.log#L1005) and [comparison criterion](Seed.log#L1017). The [assumptions](../COMPONENT.md) remain necessary inputs to this reduction. The public import module also compiled at 06:02:44 UTC.
+
+## Explicit optical amplitude
+
+[Optical.lean](Optical.lean) ran at 06:23:13 UTC. Its [output](Optical.log) contains 331 new axiom checks. All 1,804 distinct declarations in the ten audits use only the three standard axioms. In particular this covers the adapted reciprocal Gaussian argument and the actual sinc endpoint, the [complex Gaussian](Optical.log#L212), [positive order for powers of W](Optical.log#L333), [fixed optical component](Optical.log#L1006), [positive ordinary limit](Optical.log#L1010), and the [conditional conclusion](Optical.log#L1023). The latter has an implicit real constant, its nonnegativity, the [direct sector condition](Optical.log#L1047), an implicit profile and an identification of that profile with the fixed trace. The printed definitions after the checks tie these parameters to the same integral.

@@ -14,7 +14,7 @@ $$
 * `moment_add` 对任意 $n,m\in\mathbb N$ 给出
   $M_{n,n+m}=(-1)^n((n+m)!)^2/(m!(2n+m+1)!)$。
 
-采用半积分约定，展开系数需另乘 $2n+1$。例如 $M_{0,0}=1$，$M_{1,1}=-1/6$。相邻的 [SeedSinc](../draft/SeedSinc.lean) 中 `pair_jet` 和 `hasSum_moment` 使用以上定义和两条结论。[SeedSquare](SEED-SQUARE.md) 负责实级数平方。此处只计算矩，不导出振幅的解析性或全偏波幺正性。
+采用半积分约定，展开系数需另乘 $2n+1$。例如 $M_{0,0}=1$，$M_{1,1}=-1/6$。相邻的 [SeedSinc](../output/Froissart/SeedSinc.lean) 中 `pair_jet` 和 `hasSum_moment` 使用以上定义和两条结论。[SeedSquare](SEED-SQUARE.md) 负责实级数平方。此处只计算矩，不导出振幅的解析性或全偏波幺正性。
 
 ## 推导
 

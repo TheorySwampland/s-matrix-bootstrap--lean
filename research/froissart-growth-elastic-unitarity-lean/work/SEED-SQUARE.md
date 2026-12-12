@@ -1,6 +1,6 @@
 # 种子 sinc 展开的实平方系数
 
-2026-12-12 UTC。首次交付的 `draft/SeedSquare.lean` 共 133 行，公开 10 个定理，命名空间为 `Froissart.SeedSquare`。本端遵守单队列调度，只撰写证明和说明，由主端增量核验。
+2026-12-12 UTC。[SeedSquare](../output/Froissart/SeedSquare.lean) 已编译，命名空间为 `Froissart.SeedSquare`。类型和传递公理见[独立检查](verification/Optical.log)。
 
 ## 原稿位置
 
@@ -54,4 +54,4 @@ $$
 
 ## 核验范围
 
-用精确分数独立比较有限恒等式两边。对 $0\le n\le12$、$0\le m\le16$、$a\in\{0,-2,1,-1/2,7/3\}$，1105 组均相等。此检查只用于核对符号、阶乘次序和零频率。新增模块仍需主端记录实编、`convolution`、`summable_term` 和 `hasSum_square` 的最终类型与传递公理。本结论不包含整题振幅的构造或酉性，也未运行整题 Comparator。
+用精确分数独立比较有限恒等式两边。对 $0\le n\le12$、$0\le m\le16$、$a\in\{0,-2,1,-1/2,7/3\}$，1105 组均相等。此检查只用于核对符号、阶乘次序和零频率。新增模块已实编，检查覆盖 `convolution`、`summable_term` 和 `hasSum_square` 的最终类型与传递公理。本结论不包含整题振幅的构造或酉性，也未运行整题 Comparator。

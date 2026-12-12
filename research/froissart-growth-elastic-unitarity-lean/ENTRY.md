@@ -10,7 +10,7 @@
 
 ### 已有材料
 
-从 [状态](work/STATE.md) 接续。已验的 [光学项归约](work/COMPONENT.md) 给出原题结论，仍需构造同一光学分量并证明列出的输入。查重与外部结论范围见 [上游记录](work/UPSTREAM.md)。[原稿状态](input/manuscript/output/status.md) 标明待独立复核。
+从 [状态](work/STATE.md) 接续。已验的 [光学项](work/OPTICAL.md) 给出同一振幅的全域解析要求和正光学极限。接续时检查直接项的高能界和去权转移跳跃。查重与外部结论范围见 [上游记录](work/UPSTREAM.md)。[原稿状态](input/manuscript/output/status.md) 标明待独立复核。
 
 ### 资源和权限
 

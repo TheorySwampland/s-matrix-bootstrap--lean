@@ -42,7 +42,7 @@ theorem b_step (k : ℕ) : b k = b (k+1) * 4 * ((k : ℝ)+3/2) := by
     Nat.factorial_succ (2*k+1+1),Nat.factorial_succ (2*k+1),Nat.factorial_succ k]
   push_cast
   field_simp
-  <;> ring
+  ring
 
 /-- Move j places towards the common top index without dividing by the input. -/
 theorem b_desc (k j : ℕ) :
@@ -78,7 +78,6 @@ private theorem term_mul (n i j : ℕ) (a : ℝ) :
     pow_add (2*a) (n+n) (2*i+2*j),pow_add (2*a) n n,pow_add (2*a) (2*i) (2*j),
     double_pow a i,double_pow a j]
   field_simp
-  <;> ring
 
 /-- The exact m-th antidiagonal of the product of two real series. -/
 theorem convolution (n m : ℕ) (a : ℝ) :
@@ -92,7 +91,6 @@ theorem convolution (n m : ℕ) (a : ℝ) :
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun ij hij => ?_
       rw [term_mul,Finset.mem_antidiagonal.mp hij]
-      <;> rfl
     _ = _ := by
       have hr : r+r = ((2*(n+m)+1 : ℕ) : ℝ) := by unfold r; push_cast; ring
       rw [← Ring.add_choose_eq m (Commute.all r r),hr,Ring.choose_natCast,
@@ -101,14 +99,13 @@ theorem convolution (n m : ℕ) (a : ℝ) :
       unfold prefactor b
       have h (k : ℕ) : (k.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr k.factorial_ne_zero
       field_simp [h]
-      <;> ring
 
 theorem norm_term_le (n : ℕ) (a : ℝ) (i : ℕ) :
     ‖term n a i‖ ≤ |2*a|^n * ((a^2)^i / i.factorial) := by
   rw [Real.norm_eq_abs,term,abs_div,abs_mul,abs_mul,abs_mul,
     abs_pow,abs_neg,abs_one,one_pow,one_mul,abs_pow,abs_pow,
     pow_mul |a| 2 i,sq_abs,abs_of_nonneg (b_nonneg _),
-    abs_of_nonneg (Nat.cast_nonneg i.factorial),← mul_div_assoc]
+    abs_of_nonneg (Nat.cast_nonneg i.factorial : 0 ≤ (i.factorial : ℝ)),← mul_div_assoc]
   exact div_le_div_of_nonneg_right
     (mul_le_of_le_one_right (by positivity) (b_le_one _)) (Nat.cast_nonneg _)
 

@@ -20,7 +20,7 @@ atlas = 'ResearchAtlas.Atlas0061FroissartGrowthElasticUnitarity.Definition'
 toolchain = 'leanprover/lean4:v4.37.0-rc1'
 port = {'Heine', 'ScalarSeminorm', 'ScalarSum', 'BoundaryParametric',
         'CauchyExtension', 'Ellipse', 'EllipseProjection', 'RatePositive', 'BoundarySeed',
-        'EllipseContinuation'}
+        'EllipseContinuation', 'SeedGaussianReal', 'SeedLevy'}
 imports = re.compile(r'^(?:public\s+)?import\s+(?:all\s+)?([\w.]+)', re.M)
 compiled = {}
 visiting = set()

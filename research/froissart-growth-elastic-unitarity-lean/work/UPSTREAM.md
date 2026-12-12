@@ -49,3 +49,11 @@
 ## 一致延拓的移植
 
 [EllipseContinuation](../output/Froissart/EllipseContinuation.lean) 适配 [lean-DLMF Sums](https://github.com/bjbraams/lean-DLMF/blob/6f0bc49410a9759d879c784235b5f5af2c80f52a/DLMF/Legendre/Sums.lean#L372-L410) 第 372–410、695–715、742–806、826–837 行和 [AnalyticNeumannExpansion](https://github.com/bjbraams/lean-DLMF/blob/6f0bc49410a9759d879c784235b5f5af2c80f52a/DLMF/Legendre/AnalyticNeumannExpansion.lean#L479-L643) 第 479–643 行，保留版权行及 [Apache-2.0 许可](../output/vendor/DLMF.LICENSE)。用锁定题面多项式和本地 Neumann 积分，保留椭圆分离前提。延拓到真实上岸的实线性投影另用 [EllipseExtension](../output/Froissart/EllipseExtension.lean) 和 [EllipseDelayed](../output/Froissart/EllipseDelayed.lean)。含移植的 706 行文件全额扣除，核验见 [类型及公理](verification/SeedReduction.log#L375)。
+
+## 指数平方根与正投影
+
+2026-12-12 UTC 再按定理标识、Froissart、互易高斯与指数平方根的 Lean 表示查重。公开索引未定位可直接导入的 Atlas 61 全题证明。回到锁版本归档识别出以下可用材料。
+
+* [lean-DLMF 互易高斯](https://github.com/bjbraams/lean-DLMF/blob/6f0bc49410a9759d879c784235b5f5af2c80f52a/DLMFMathlib/Analysis/SpecialFunctions/Integrals/ReciprocalExponential.lean#L31-L132) 的实轴证明已移植为 [SeedGaussianReal](../output/Froissart/SeedGaussianReal.lean)，参见[原件哈希、替代入口与范围](SEED-GAUSSIAN.md)。改动导入、命名空间和可见性。以原有多变量全纯积分引理和解析恒等定理延至开右半平面。[实际类型和公理](verification/Optical.log#L212)已核。
+* [TauCeti 的 mul_sinc](https://github.com/TauCetiProject/TauCeti/blob/e0c9948c9a026d0ec4127fb1b9869c43aac2c83c/TauCeti/Analysis/SpecialFunctions/Trigonometric/Sinc.lean#L63-L66) 私有化用于 [SeedLevy](../output/Froissart/SeedLevy.lean)，来源见[正测度](SEED-LEVY.md)。两份文件均保留署名和 Apache-2.0 许可指引，整份从净新增统计中扣除。
+* 球 Bessel 直接平方公式与现有上游的归一化、复阶及端点条件对照见[移位矩](SEED-MOMENT.md)、[实卷积](SEED-SQUARE.md)和[正测度混合](SEED-SINC.md)。实平方和端点已在[锁定版本](verification/Optical.log#L43)核验。
