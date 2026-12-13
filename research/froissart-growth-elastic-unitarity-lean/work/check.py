@@ -36,9 +36,9 @@ with (cache / "queue.lock").open("a") as lock:
         command.extend(args)
     # Only the local queue head takes a ticket on the shared analysis machine.
     # On other machines this private workspace path is absent.
-    shared = Path("/Users/Reiko/Project/Research/research-discussion/zoo/resource")
+    shared = Path.home() / "Project/Research/research-task/.state/lock"
     if shared.is_dir() and Path("/usr/bin/lockf").exists():
-        command = ["/usr/bin/lockf", "-k", str(shared / "ising.lock"),
+        command = ["/usr/bin/lockf", "-k", str(shared / "lean.lock"),
                    "/usr/bin/nice", "-n", "12", "/usr/bin/env", "LEAN_NUM_THREADS=1", *command]
     start = monotonic()
     code = subprocess.call(command, pass_fds=(lock.fileno(),))

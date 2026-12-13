@@ -61,7 +61,7 @@ lake comparator --json
 
 ## 本机分项核验 / Local split comparison
 
-本机由协调端安排分项增量核验。以下命令从单元根执行，每次只启动一个检查。脚本按本机约定使用 `ising.lock`、nice 12 与单线程。已核验的源码和依赖可复用。修改某个模块后，依 `work/source.py --order` 给出的顺序分别重建受影响的依赖和使用方。第一条命令要求其导入已经构建。
+本机由协调端安排分项增量核验。以下命令从单元根执行，每次只启动一个检查。脚本按本机约定使用 `research-task/.state/lock/lean.lock`、nice 12 与单线程。已核验的源码和依赖可复用。修改某个模块后，依 `work/source.py --order` 给出的顺序分别重建受影响的依赖和使用方。第一条命令要求其导入已经构建。
 
 ```sh
 uv run --no-project work/check.py Froissart/Solution.lean

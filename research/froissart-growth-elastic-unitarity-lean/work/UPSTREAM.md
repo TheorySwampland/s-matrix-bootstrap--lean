@@ -1,6 +1,6 @@
 # 查重与复用
 
-2026-12-12 UTC。以 [题面原文](../input/atlas/source/entry.md) 的条件为准。核对了 research-discussion 的 `zoo/lean/review/{solved-core,statement,upstream}.md` 与稍后落盘的 `screen/{core,upstream}.md`。OpenAI math `231fff3d`、Anthropic formal-math `6bb031d7` 与 Google DeepMind formal-papers `6fbdced1` 的默认分支与查重快照相同。本机及公开索引暂未识别等价的完整 Lean 定理。未检出不能证明不存在。
+2026-12-12 UTC。以 [题面原文](../input/atlas/source/entry.md) 的条件为准。核对了 research-task 的 `task/research-swarm/lean/review/{solved-core,statement,upstream}.md` 与稍后落盘的 `screen/{core,upstream}.md`。OpenAI math `231fff3d`、Anthropic formal-math `6bb031d7` 与 Google DeepMind formal-papers `6fbdced1` 的默认分支与查重快照相同。本机及公开索引暂未识别等价的完整 Lean 定理。未检出不能证明不存在。
 
 ## 固定版本
 
