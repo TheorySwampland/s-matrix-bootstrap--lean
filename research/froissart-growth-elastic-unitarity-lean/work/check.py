@@ -34,12 +34,6 @@ with (cache / "queue.lock").open("a") as lock:
             target.parent.mkdir(parents=True, exist_ok=True)
             command.extend(["-o", str(target.with_suffix(".olean")), "-i", str(target.with_suffix(".ilean"))])
         command.extend(args)
-    # Only the local queue head takes a ticket on the shared analysis machine.
-    # On other machines this private workspace path is absent.
-    shared = Path.home() / "Project/Research/research-task/.state/lock"
-    if shared.is_dir() and Path("/usr/bin/lockf").exists():
-        command = ["/usr/bin/lockf", "-k", str(shared / "lean.lock"),
-                   "/usr/bin/nice", "-n", "12", "/usr/bin/env", "LEAN_NUM_THREADS=1", *command]
     start = monotonic()
     code = subprocess.call(command, pass_fds=(lock.fileno(),))
     with (cache / "check.tsv").open("a") as log:
