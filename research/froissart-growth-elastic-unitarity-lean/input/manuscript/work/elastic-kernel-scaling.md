@@ -6,7 +6,7 @@ Status: conditional analytic estimate. This note sharpens the endpoint of the pr
 
 ## Kernel support
 
-Fix $x\in(4,16)$ and put $a=x-4$. In [Kupsch's source](../input/arxiv-0801.4871v3/source/main.tex), equations `el-4`–`el-5`, the physical branch of the elastic kernel is
+Fix $x\in(4,16)$ and put $a=x-4$. In [Kupsch's source](../input/arxiv-0801.4871v3/README.md), equations `el-4`–`el-5`, the physical branch of the elastic kernel is
 
 $$
 K_x(t;t_1,t_2)
@@ -22,7 +22,7 @@ t_\pm=t_1+t_2+\frac{2t_1t_2}{a}
 \pm\frac{2}{a}\sqrt{t_1t_2(t_1+a)(t_2+a)}.
 $$
 
-Indeed these are the roots in $t$ of the quadratic under the square root in `el-5`. Both roots are nonnegative. The physical support is $t>t_+$, not the other component $t<t_-$ where the discriminant is also positive. This branch specification is consistent with the explicit theta-function formulation in [arXiv:2601.22145v1](../input/arxiv-2601.22145v1/source/2PRR.tex), source equations `eq:mandelstam-eqn` and `eq:eta-t-z1-def`.
+Indeed these are the roots in $t$ of the quadratic under the square root in `el-5`. Both roots are nonnegative. The physical support is $t>t_+$, not the other component $t<t_-$ where the discriminant is also positive. This branch specification is consistent with the explicit theta-function formulation in [arXiv:2601.22145v1](../input/arxiv-2601.22145v1/README.md), source equations `eq:mandelstam-eqn` and `eq:eta-t-z1-def`.
 
 Choose
 

@@ -13,7 +13,7 @@ F_s(t)=P_s(t)+\frac1\pi\int_4^\infty\rho_s(x)
 R_q(x,v)=\frac{v^q}{x^q(x-v)}.
 $$
 
-Here $q\ge0$ is fixed, $P_s$ has a fixed finite degree bound in $t$, and the integrals defining the representation converge. The spectral data may be real signed measures; densities are written for convenience. For $q=0$ this is the crossed Cauchy kernel in [Kupsch equation `el-14`](../input/arxiv-0801.4871v3/source/main.tex). For $q>0$ it is the ordinary subtracted version, with subtraction terms included in $P_s$. This representation is a hypothesis of the route; no claim is made here that it has already been proved for every amplitude in $\mathcal A_K$.
+Here $q\ge0$ is fixed, $P_s$ has a fixed finite degree bound in $t$, and the integrals defining the representation converge. The spectral data may be real signed measures; densities are written for convenience. For $q=0$ this is the crossed Cauchy kernel in [Kupsch equation `el-14`](../input/arxiv-0801.4871v3/README.md). For $q>0$ it is the ordinary subtracted version, with subtraction terms included in $P_s$. This representation is a hypothesis of the route; no claim is made here that it has already been proved for every amplitude in $\mathcal A_K$.
 
 The light and heavy split has the form
 

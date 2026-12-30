@@ -12,9 +12,9 @@ a_\ell(s)=\frac{v(s)}4\int_{-1}^1 A(s+i0,t_s(z))P_\ell(z)\,dz,
 \quad t_s(z)=\frac\delta2(z-1).
 $$
 
-[Kupsch](../input/arxiv-0801.4871v3/source/main.tex), immediately after equations `el-4`–`el-6`, states that an $n$-subtracted reconstruction needs separate elastic identities for $0\le\ell<n$. Odd waves vanish here. Thus two subtractions leave only the S wave; three generally leave both spin zero and spin two. His subsection `subt` also emphasizes that the arbitrary-subtraction elastic construction does not by itself bound the physical partial waves.
+[Kupsch](../input/arxiv-0801.4871v3/README.md), immediately after equations `el-4`–`el-6`, states that an $n$-subtracted reconstruction needs separate elastic identities for $0\le\ell<n$. Odd waves vanish here. Thus two subtractions leave only the S wave; three generally leave both spin zero and spin two. His subsection `subt` also emphasizes that the arbitrary-subtraction elastic construction does not by itself bound the physical partial waves.
 
-[Tourkine–Zhiboedov](../input/arxiv-2303.08839v1/source/dispersiveiterations.tex), equations `eq:iterationrho0` and `eq:t-channel-SD-iteration`, separates the single-spectral S-wave update from the double-spectral Mandelstam update. [Gümüş–Leflot–Tourkine–Zhiboedov](../input/arxiv-2601.22145v1/source/2PRR.tex), equation `eq:single-disc-unitarity`, uses the same separation and distinguishes the regular threshold branch. The formulas below are derived directly in the problem's normalization.
+[Tourkine–Zhiboedov](../input/arxiv-2303.08839v1/README.md), equations `eq:iterationrho0` and `eq:t-channel-SD-iteration`, separates the single-spectral S-wave update from the double-spectral Mandelstam update. [Gümüş–Leflot–Tourkine–Zhiboedov](../input/arxiv-2601.22145v1/README.md), equation `eq:single-disc-unitarity`, uses the same separation and distinguishes the regular threshold branch. The formulas below are derived directly in the problem's normalization.
 
 ## Explicit projection for two subtractions
 

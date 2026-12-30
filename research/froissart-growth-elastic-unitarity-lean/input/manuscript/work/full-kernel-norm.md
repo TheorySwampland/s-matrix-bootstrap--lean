@@ -4,7 +4,7 @@ Date: 2026-11-15. Status: complete conditional size estimate; no full amplitude 
 
 Continuation: [weighted-regularity.md](weighted-regularity.md) supplies the variable-exponent Hölder and mixed-increment estimate; [filtered-reconstruction.md](filtered-reconstruction.md) supplies an explicit crossing reconstruction under compatible input hypotheses. The full coupled amplitude and its inelastic margins are still unresolved.
 
-The starting operator is [Kupsch's supplied source](../input/arxiv-0801.4871v3/source/main.tex), equations `el-4`–`el-6`. Fix $4<x\le16$, set $a=x-4$, and write
+The starting operator is [Kupsch's supplied source](../input/arxiv-0801.4871v3/README.md), equations `el-4`–`el-6`. Fix $4<x\le16$, set $a=x-4$, and write
 
 $$
 Q_x[F,G](t)=\int_4^\infty\!dt_1\int_4^\infty\!dt_2\,

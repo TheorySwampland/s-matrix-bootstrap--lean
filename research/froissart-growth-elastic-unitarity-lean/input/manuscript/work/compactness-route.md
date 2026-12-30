@@ -97,7 +97,7 @@ Grid lower bounds with a fixed positive margin, combined with a mesh that makes 
 
 An amplitude may tend to a constant at fixed $t$ for every finite ansatz size and still converge on compact energy intervals to a growing amplitude. That fact alone neither proves nor rules out the proposition. The criterion only needs growth on expanding intervals; it requires a fixed positive lower coefficient and fixed onset energy on those intervals.
 
-The numerical study [Cross-Section Bootstrap, Appendix G.2](../input/arxiv-2506.04313v1/source/main_submit.tex) explicitly describes the finite-size constant asymptotic behavior and a growing intermediate-energy plateau (source lines 1035–1053). It also describes increasing threshold structure (lines 988–1002). These observations do not provide the uniform polynomial bound, uniform regularity, vanishing elastic residual, or fixed-coefficient lower bound required here. The threshold issue is relevant because interior normal-family convergence alone does not prevent a limiting boundary singularity.
+The numerical study [Cross-Section Bootstrap, Appendix G.2](../input/arxiv-2506.04313v1/README.md) explicitly describes the finite-size constant asymptotic behavior and a growing intermediate-energy plateau (source lines 1035–1053). It also describes increasing threshold structure (lines 988–1002). These observations do not provide the uniform polynomial bound, uniform regularity, vanishing elastic residual, or fixed-coefficient lower bound required here. The threshold issue is relevant because interior normal-family convergence alone does not prevent a limiting boundary singularity.
 
 ## Research implication
 

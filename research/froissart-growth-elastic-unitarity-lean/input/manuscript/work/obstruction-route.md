@@ -4,7 +4,7 @@ Status: partial analytic result, 2026-11-15. These arguments do not decide the p
 
 ## Scope
 
-The authoritative question is [Physics Atlas #61](../input/61-froissart-growth-elastic-unitarity.md). The full [entry](../ENTRY.md) and [source description](../input/README.md) were read. No inconsistency was found between the stated Mandelstam domain, the uniform polynomial growth bound, the local boundary Hölder condition, and exact low-energy elastic unitarity. This is a failure to find an immediate obstruction, not a proof that a nonzero amplitude with the desired growth exists.
+The authoritative question is [Physics Atlas #61](../input/61-froissart-growth-elastic-unitarity.md). The full [entry](../../../ENTRY.md) and [source description](../input/README.md) were read. No inconsistency was found between the stated Mandelstam domain, the uniform polynomial growth bound, the local boundary Hölder condition, and exact low-energy elastic unitarity. This is a failure to find an immediate obstruction, not a proof that a nonzero amplitude with the desired growth exists.
 
 The notation used below is
 
@@ -216,6 +216,6 @@ For $n\le1$, the forward polynomial bound itself gives a zero limsup. The coeffi
 
 ## Remaining obstruction
 
-[Kupsch §3.2](../input/arxiv-0801.4871v3/source/main.tex) excludes growing cross sections under an additional globally positive double spectral function. This hypothesis is absent here. [Kupsch §3.3](../input/arxiv-0801.4871v3/source/main.tex) and [Martin–Richard equations (3)–(9)](../input/arxiv-hep-ph0103283v1/source/hel.tex) explain the Gribov conflict between factorized asymptotics continued across the elastic transfer cut and the continued elastic convolution. The forward-only lower bound does not impose that factorization.
+[Kupsch §3.2](../input/arxiv-0801.4871v3/README.md) excludes growing cross sections under an additional globally positive double spectral function. This hypothesis is absent here. [Kupsch §3.3](../input/arxiv-0801.4871v3/README.md) and [Martin–Richard equations (3)–(9)](../input/arxiv-hep-ph0103283v1/README.md) explain the Gribov conflict between factorized asymptotics continued across the elastic transfer cut and the continued elastic convolution. The forward-only lower bound does not impose that factorization.
 
 The conclusions above require a candidate to have infinitely many elastic waves, a nontrivial angular scaling regime, and sufficient nonphysical growth to support its forward weight. They leave room for an amplitude with sign-changing double spectral density and a shrinking angular scale. Neither the positive-transfer bound nor boundary uniqueness upgrades these conditions to a contradiction. The main unresolved step remains simultaneous control of exact elastic completion, crossing, and all-energy/all-spin inelastic inequalities while retaining a positive high-energy coefficient.

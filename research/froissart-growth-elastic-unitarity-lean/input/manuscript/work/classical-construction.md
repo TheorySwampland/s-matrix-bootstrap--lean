@@ -4,7 +4,7 @@ Date: 2026-11-15. Status: exploratory deduction; the proposition remains unresol
 
 ## Source map
 
-The reference is the pinned [Kupsch source](../input/arxiv-0801.4871v3/source/main.tex), arXiv:0801.4871v3.
+The reference is the pinned [Kupsch source](../input/arxiv-0801.4871v3/README.md), arXiv:0801.4871v3.
 
 * Section 4.2, equations `el-4`–`el-15`, gives the quadratic Mandelstam map and its established small-norm construction. The norm in `el-7`–`el-8` and the unsubtracted reconstruction are designed for decreasing spectral data.
 * Section 4.1, equations `a1`–`a6`, describes the extension to one subtraction and the strongest established positive-spectral exact-elastic construction, with forward growth $s(\log s)^{-3}$.

@@ -6,7 +6,7 @@ Related component estimates are now explicit in [filtered-reconstruction.md](fil
 
 Coupling clarification: the profile-norm buffer below is Lipschitz for a single row. Its norm-composition need not be Lipschitz in the full mixed energy Hölder space. The actual [coupled map](coupled-map.md) uses a fixed buffer sized for the entire small ball, avoiding that issue. The rowwise phase estimates remain valid.
 
-The entry, authoritative problem, current status, [full-kernel norm](full-kernel-norm.md), and [conformal spectral filter](conformal-spectral-filter.md) were read. The kernel is the one in [Kupsch equations `el-4`–`el-6`](../input/arxiv-0801.4871v3/source/main.tex).
+The entry, authoritative problem, current status, [full-kernel norm](full-kernel-norm.md), and [conformal spectral filter](conformal-spectral-filter.md) were read. The kernel is the one in [Kupsch equations `el-4`–`el-6`](../input/arxiv-0801.4871v3/README.md).
 
 ## Phase condition for the quadratic map
 

@@ -4,7 +4,7 @@ Date: 2026-11-15. Status: a construction of a seed, not a solution of the resear
 
 Continuation: [seed-finite-energy.md](seed-finite-energy.md) proves absorptive partial-wave positivity at every $s>T$ after enlarging the same background coefficient. Quadratic inequalities near the delayed threshold and the nonlinear elastic completion remain separate.
 
-The construction modifies [Kupsch's formulas `f1`–`f13`](../input/arxiv-0801.4871v3/source/main.tex) directly at unchanged kinematics $s+t+u=4$. An intercept derivative makes its absorption positivity particularly transparent. No affine rescaling of the Mandelstam variables is used.
+The construction modifies [Kupsch's formulas `f1`–`f13`](../input/arxiv-0801.4871v3/README.md) directly at unchanged kinematics $s+t+u=4$. An intercept derivative makes its absorption positivity particularly transparent. No affine rescaling of the Mandelstam variables is used.
 
 ## Parameter and formula
 

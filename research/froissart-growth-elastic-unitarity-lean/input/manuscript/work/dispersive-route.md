@@ -6,8 +6,8 @@ Status: exploratory partial result. This note does not construct an amplitude in
 
 ## Source
 
-* [Tourkine–Zhiboedov, arXiv:2303.08839v1](../input/arxiv-2303.08839v1/source/dispersiveiterations.tex), §2, especially source labels `eq:mandelstam-eqn`, `eq:Phi-fixed-point`, `eq:doublespectraliter`, and `eq:t-channel-SD-iteration`; appendix `app:atkinsonproofd34`.
-* [Gümüş–Leflot–Tourkine–Zhiboedov, arXiv:2601.22145v1](../input/arxiv-2601.22145v1/source/2PRR.tex), §2, source labels `eq:mandelstam-eqn`, `eq:eta-t-z1-def`, and `eq:LeadingLC`; §§6.2–6.3 and §6.6.
+* [Tourkine–Zhiboedov, arXiv:2303.08839v1](../input/arxiv-2303.08839v1/README.md), §2, especially source labels `eq:mandelstam-eqn`, `eq:Phi-fixed-point`, `eq:doublespectraliter`, and `eq:t-channel-SD-iteration`; appendix `app:atkinsonproofd34`.
+* [Gümüş–Leflot–Tourkine–Zhiboedov, arXiv:2601.22145v1](../input/arxiv-2601.22145v1/README.md), §2, source labels `eq:mandelstam-eqn`, `eq:eta-t-z1-def`, and `eq:LeadingLC`; §§6.2–6.3 and §6.6.
 * [Wanders, “The role of the input in Roy's equations for pion-pion scattering,” arXiv:hep-ph/0005042](https://arxiv.org/abs/hep-ph/0005042), consulted at abstract level only. It supports the relevance of finite-energy response to high-energy absorptive input, not an existence theorem for the present all-spin class.
 
 The local versions are the reference baseline. The newer paper's optional planar-cross support condition on multiparticle data is stronger than the four-point assumptions in the research problem; it must not be silently imposed on the target class.
