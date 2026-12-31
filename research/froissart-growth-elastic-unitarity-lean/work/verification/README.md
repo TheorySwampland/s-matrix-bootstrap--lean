@@ -66,4 +66,4 @@ The [configuration](../../output/comparator.json) specifies one theorem and no d
 
 ## Static readback
 
-Run `uv run --no-project python -B work/readback.py` from the unit root. It checks the [39 input files](Input.sha256), the [project source closure](Source.sha256), the 2,088 logged axiom queries, the exact statement, the export roots, the configuration and verdict. With `--exports` it also reads the two cached export files and entry modules to check their binary hashes. This readback launches no Lean process. The source-only [staging script](../restore.py) was tested separately, with no new full build.
+Run `uv run --no-project python -B work/readback.py` from the unit root. It checks the [30 input files](Input.sha256), the [project source closure](Source.sha256), the 2,088 logged axiom queries, the exact statement, the export roots, the configuration and verdict. With `--exports` it also reads the two cached export files and entry modules to check their binary hashes. This readback launches no Lean process. The source-only [staging script](../restore.py) was tested separately, with no new full build.
